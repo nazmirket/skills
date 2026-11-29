@@ -176,7 +176,7 @@ class PackageWiringTest(unittest.TestCase):
             self.assertEqual(codex[key], opencode[key], key)
         entry = opencode["exports"]["./server"]
         self.assertEqual(entry, "./hooks/opencode.js")
-        for path in ("hooks/opencode.js", "hooks/execute.py", "hooks/cleanup.py", "skills/"):
+        for path in ("hooks/opencode.js", "hooks/execute.py", "hooks/cleanup.py", "instructions/AGENTS.md", "skills/"):
             with self.subTest(path=path):
                 self.assertIn(path, opencode["files"])
                 self.assertTrue(exact_path_exists(REPO / path))

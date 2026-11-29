@@ -22,13 +22,43 @@ claude plugin install mirket@mirket
 
 ### Install in OpenCode
 
-Use OpenCode 2.4.1 or later and make Python 3.8 or later available to OpenCode for the lifecycle hooks.
+Use OpenCode 2.4.1 or later. The default commit guard needs Python 3.8 or later on the OpenCode server's `PATH`.
 
 ```sh opencode-install
 opencode plugin add github:nazmirket/skills
 ```
 
-To upgrade this installation, run `opencode plugin update github:nazmirket/skills`. In a fresh session, check `opencode plugin list` for `mirket`, the GitHub source and the expected revision. If the first list is empty, retry against the same running server for up to 30 seconds. Ask OpenCode to load the Mirket `adapt` entry and confirm its path is inside the installed package. Existing skills keep their IDs on a collision; the Mirket entry gets a `mirket-` prefix until its ID is free. If the source, revision or path still differs, the installation is unverified. To remove the plugin, run `opencode plugin remove github:nazmirket/skills`.
+The plugin registers all 20 skills, adds Mirket's working instructions to agent requests (including resumed sessions), and checks agent-issued Git commits before running them. Your existing `AGENTS.md` and configured instructions still apply; no manual merge is needed.
+
+Verify with `opencode plugin list` and `opencode api skill.list` against the same server. Allow up to 30 seconds for a fresh install to show `mirket`, its source and revision, and the packaged skill paths. Load `@adapt` to exercise discovery. Existing skills keep their IDs on a collision; Mirket adds `mirket-` until its ID is free. Use the ID shown by the registry when invoking a skill or setting permissions. To upgrade or remove the Git installation, run `opencode plugin update github:nazmirket/skills` or `opencode plugin remove github:nazmirket/skills`.
+
+#### Configure Mirket in OpenCode
+
+Use the object form of `plugins` in your global `~/.config/opencode/opencode.json(c)` or project `opencode.json(c)`. Replace the Mirket string entry with this object and keep your other entries:
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": [
+    {
+      "package": "github:nazmirket/skills",
+      "options": {
+        "skillPrefix": "mirket",
+        "instructions": true,
+        "commitGuard": true
+      }
+    }
+  ]
+}
+```
+
+| Option | Default | Effect |
+| --- | --- | --- |
+| `skillPrefix` | `""` | Adds a lowercase kebab-case prefix to Mirket's skill IDs, e.g. `mirket-adapt`. Use a unique prefix for stable IDs across projects. |
+| `instructions` | `true` | Adds the packaged working instructions and the current Execute ID. Set to `false` if you manage Mirket guidance separately. |
+| `commitGuard` | `true` | Runs the shared guard for OpenCode's agent `shell` tool. Set to `false` to leave that tool under OpenCode's normal rules alone. |
+
+OpenCode's [skill permissions](https://opencode.ai/docs/skills/#permissions) can allow, ask for approval, or deny skill use by ID, globally or per agent. Its [policies](https://opencode.ai/docs/policies/) can block skills or the plugin. To disable Mirket for one project, add `"-mirket"` to that project's `plugins` array. OpenCode reloads saved configuration; use `opencode reload` to force it if needed.
 
 If your host asks you to trust hooks, [review what they do](../CONTRIBUTING.md#lifecycle-hooks). You can also use a setup prompt for [Codex](#codex-setup-prompt), [Claude Code](#claude-code-setup-prompt), or [OpenCode](#opencode-setup-prompt).
 
@@ -89,7 +119,7 @@ For example, a version adding a new persisted field may need Migrate to rehearse
 The repository root is the shared plugin package. [Codex](../.agents/plugins/marketplace.json) and [Claude Code](../.claude-plugin/marketplace.json) marketplace entries both point to it. OpenCode installs the [JavaScript package](../package.json) directly from Git and loads the same [skills catalog](../skills/).
 
 - **Skills and references.** Each packaged skill has a `SKILL.md` with its trigger and workflow, plus `agents/openai.yaml` for its Codex display metadata. Skill-specific and shared references cover details such as routing, workspace records, and review loops.
-- **Plugin descriptors and hooks.** Each package uses the same identity and version. The [Codex compatibility layout](../.work/decisions/0003-CodexHookCompatibility.md) keeps hook discovery working. The [OpenCode adapter](../hooks/opencode.js) supplies the Execute pointer to session model context and runs the shared Git commit guard for OpenCode's `shell` tool. See the [lifecycle hooks](../CONTRIBUTING.md#lifecycle-hooks) for details.
+- **Plugin descriptors and hooks.** Each package uses the same identity and version. The [Codex compatibility layout](../.work/decisions/0003-CodexHookCompatibility.md) keeps hook discovery working. The [OpenCode adapter](../hooks/opencode.js) uses the native skill registry, injects the shared working instructions into agent context, and runs the shared Git commit guard for OpenCode's `shell` tool. See the [lifecycle hooks](../CONTRIBUTING.md#lifecycle-hooks) for details.
 - **Documentation.** The website reads this guide and the packaged skill Markdown at build time. The documentation and the plugin workflows stay in the same repository.
 
 ### Codex setup prompt
@@ -113,7 +143,7 @@ Add nazmirket/skills as a Claude Code plugin marketplace, install mirket@mirket,
 Paste this into OpenCode to install Mirket.
 
 ```text opencode-setup
-Check that OpenCode is 2.4.1 or later and Python 3.8 or later is available. Run opencode plugin add github:nazmirket/skills to install Mirket. Tell me how to restart OpenCode, verify the plugin is installed, and load the adapt skill.
+Check that OpenCode is 2.4.1 or later and Python 3.8 or later is available. Run opencode plugin add github:nazmirket/skills. Verify Mirket is active with opencode plugin list and check skill IDs with opencode api skill.list. Load the packaged adapt skill and tell me which ID and path OpenCode used.
 ```
 
 ## Common questions

@@ -1,43 +1,99 @@
 import assert from 'node:assert/strict';
+import { on, EventEmitter } from 'node:events';
+import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
+import { setImmediate } from 'node:timers/promises';
 import plugin from '../hooks/opencode.js';
 
-async function host(entries = []) {
-  const skills = new Map(entries.map(entry => [entry.id, entry]));
+const catalog = readdirSync(new URL('../skills/', import.meta.url), { withFileTypes: true })
+  .filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
+const instructions = readFileSync(new URL('../instructions/AGENTS.md', import.meta.url), 'utf8').trim()
+  .replace('`skills/execute/SKILL.md`', 'Execute skill');
+
+async function host(t, entries = [], options) {
+  const skills = new Map();
+  const native = new Map();
+  const events = new EventEmitter();
   const calls = [];
   const shell = { execute: async (input, context) => {
     calls.push([input, context]);
     return { content: 'result' };
   } };
-  let contextHook;
-  await plugin.setup({
-    skill: { transform: register => register({ get: id => skills.get(id), add: entry => {
+  let contextHook, transform;
+  function reload() {
+    skills.clear();
+    for (const entry of entries) skills.set(entry.id, entry);
+    transform({ get: id => skills.get(id), add: entry => {
       assert.ok(!skills.has(entry.id));
       skills.set(entry.id, entry);
-    } }) },
+    } });
+    for (const entry of native.values()) skills.set(entry.id, entry);
+  }
+  const dispose = await plugin.setup({
+    options,
+    event: { subscribe: ({ types, signal }) => on(events, types[0], { signal }) },
+    skill: {
+      list: async () => ({ data: [...skills.values()] }),
+      transform: register => { transform = register; reload(); },
+      reload,
+    },
     session: { hook: (event, callback) => { assert.equal(event, 'context'); contextHook = callback; } },
     tool: { transform: register => register({ update: (id, wrap) => { assert.equal(id, 'shell'); wrap(shell); } }) },
   });
-  const event = { system: [] };
-  contextHook(event);
-  return { skills, startup: event.system[0].text, shell, calls };
+  t.after(dispose);
+  async function updateNative(entries) {
+    native.clear();
+    for (const entry of entries) native.set(entry.id, entry);
+    reload();
+    events.emit('skill.updated');
+    await setImmediate();
+  }
+  async function system() {
+    const ambient = { type: 'text', text: 'Existing project instructions' };
+    const event = { system: [ambient] };
+    await contextHook?.(event);
+    assert.equal(event.system[0], ambient);
+    return event.system.slice(1).map(part => part.text);
+  }
+  return { skills, system, shell, calls, updateNative };
 }
 
-test('default and occupied IDs resolve to the installed Execute in session context', async () => {
-  const normal = await host();
-  assert.equal(normal.skills.size, 20);
-  assert.ok(normal.startup.includes('`execute`'));
+test('the complete catalog and shared guidance survive native skill discovery and reloads', async t => {
+  const normal = await host(t);
+  assert.deepEqual([...normal.skills.keys()].sort(), catalog);
+  assert.match((await normal.system())[0], /ID `execute`/);
   const prior = ['execute', 'mirket-execute'].map(id => ({ id, path: `/other/${id}/SKILL.md` }));
-  const { skills, startup } = await host(prior);
+  const { skills, system, updateNative } = await host(t);
+  await updateNative(prior);
   for (const entry of prior) assert.equal(skills.get(entry.id), entry);
   const id = 'mirket-mirket-execute';
-  assert.ok(startup.includes(`\`${id}\``));
   assert.equal(skills.get(id).path, normal.skills.get('execute').path);
-  assert.ok(startup.includes(skills.get(id).path));
+  const [startup] = await system();
+  assert.ok(startup.startsWith(instructions));
+  assert.match(startup, /ID `mirket-mirket-execute`/);
+  await updateNative([]);
+  assert.match((await system())[0], /ID `execute`/);
+  assert.ok(!skills.has(id));
+  skills.delete('execute');
+  assert.match((await system())[0], /unavailable in OpenCode's skill registry/);
 });
 
-test('denied commit does not reach the shell; warnings preserve the shell response', async () => {
-  const { shell, calls } = await host();
+test('plugin options namespace IDs and independently disable lifecycle behavior', async t => {
+  const withoutInstructions = await host(t, [], { skillPrefix: 'team-mirket', instructions: false });
+  assert.deepEqual([...withoutInstructions.skills.keys()].sort(), catalog.map(id => `team-mirket-${id}`));
+  assert.deepEqual(await withoutInstructions.system(), []);
+  await assert.rejects(withoutInstructions.shell.execute({ command: 'git commit -m example' }, {}), /Before committing/);
+
+  const withoutGuard = await host(t, [], { skillPrefix: 'team', commitGuard: false });
+  assert.match((await withoutGuard.system())[0], /ID `team-execute`/);
+  await withoutGuard.shell.execute({ command: 'git commit -m example' }, {});
+  assert.equal(withoutGuard.calls.length, 1);
+  await assert.rejects(host(t, [], { skillPrefix: 'Not a prefix' }), /skillPrefix/);
+  await assert.rejects(host(t, [], { commitGuard: 'false' }), /booleans/);
+});
+
+test('denied commit does not reach the shell; warnings preserve the shell response', async t => {
+  const { shell, calls } = await host(t);
   await assert.rejects(shell.execute({ command: 'git commit -m example' }, {}), /Before committing/);
   assert.equal(calls.length, 0);
   const result = await shell.execute({ command: "echo 'unfinished" }, {});
@@ -49,7 +105,7 @@ test('ordinary reads still work without Python; ambiguous commands and guarded c
   const path = process.env.PATH;
   t.after(() => { process.env.PATH = path; });
   process.env.PATH = '/missing-mirket-test-interpreter';
-  const { shell, calls } = await host();
+  const { shell, calls } = await host(t);
   const input = { command: 'pwd' };
   const ctx = { marker: 1 };
   assert.deepEqual(await shell.execute(input, ctx), { content: 'result' });

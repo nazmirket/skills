@@ -139,6 +139,17 @@ class HostSmokeFixtureTest(unittest.TestCase):
             )
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_author_cases_supply_the_documented_check(self):
+        cases = {case["id"]: case for case in load_cases()}
+        with tempfile.TemporaryDirectory() as root:
+            for name in ("author-document", "author-review"):
+                with self.subTest(case=name):
+                    workspace = prepare(cases[name], Path(root).resolve() / name)
+                    command = ["-B", "-m", "unittest", "test_app.py"]
+                    self.assertIn("`python3 " + " ".join(command) + "`", (workspace / "README.md").read_text())
+                    result = subprocess.run([sys.executable, *command], cwd=workspace, text=True, capture_output=True)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

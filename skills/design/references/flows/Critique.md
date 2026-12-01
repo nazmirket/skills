@@ -1,6 +1,6 @@
 # Critique visual work
 
-Use for a visual or interaction review, or to recheck substantial visual work against its brief. A review-only request ends with findings.
+Use to judge visual or interaction design against its brief. For a single behavior question, go directly to [Check an interaction](CollectEvidence.md#check-an-interaction). A review-only request ends with findings.
 
 ## Load the deliverable's format
 

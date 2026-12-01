@@ -31,7 +31,7 @@ Match the requested result to an owner and stopping point. [Execute](../SKILL.md
 
 | Requested result | Owner and stopping point |
 | --- | --- |
-| Verify behavior or performance, or fill a test evidence gap | [Test](../../test/SKILL.md) reports observations and failures. Owners can run known checks. For speedups, Test supplies [comparable measurements](MeasuredImprovement.md) and the implementer owns the change. |
+| Verify behavior or performance, or fill a test evidence gap | [Test](../../test/SKILL.md) reports observations and failures. Implementers can run known checks and [compare measurements](MeasuredImprovement.md) for their changes. |
 | Review a change, plan or system for technical, security or privacy risks | [Audit](../../audit/SKILL.md) reports findings and limits for a fixed target. High-risk changes and explicit gates require [independent review](../../audit/SKILL.md#independent-review). The implementer owns [authorized hardening](#authorized-hardening). |
 | Design CI/CD, roll out or roll back a candidate, assess health or recover a service | [Deploy](../../deploy/SKILL.md) owns pipelines, target readiness and rollout verification. Its [operations branch](../../deploy/SKILL.md#operate-and-recover) covers incidents, health, recovery and bounded monitoring. Debug investigates causes. |
 | Hand off, pause or resume work | [Brief](../../brief/SKILL.md) carries forward the next action, its authority and evidence. Use [pause or resume](../../brief/SKILL.md#pause-or-resume) on request. |

@@ -5,7 +5,7 @@ description: "Review a code change, draft plan, or scoped system for material te
 
 # Audit
 
-Review a fixed target. Route rendered interface and interaction reviews to [design critique](../design/references/flows/Critique.md).
+Review a fixed target. For a judgment about a rendered interface, use [Design critique](../design/references/flows/Critique.md). For a specific UI behavior such as Escape dismissal or focus return, use [Design's interaction check](../design/references/flows/CollectEvidence.md#check-an-interaction).
 
 1. Pin the revision, snapshot or draft, scope and criteria. Trace affected callers, boundaries and data invariants. For code review, apply [Engineering Practices](../code/references/EngineeringPractices.md) to the changed paths.
 2. Reuse [Test](../test/SKILL.md) evidence for the target and workload. Run focused, non-destructive checks for material gaps. Open the matching [review or scanner guide](references/README.md) when its procedure applies.

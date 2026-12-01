@@ -1,6 +1,7 @@
 """Validate distribution contracts without claiming live host behavior."""
 
 import html
+from functools import lru_cache
 import json
 import os
 from pathlib import Path
@@ -27,12 +28,12 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def exact_path_exists(path):
+def exact_path_exists(path, list_names=os.listdir):
     """Check spelling on case-insensitive filesystems too; do not resolve it away."""
     path = Path(os.path.abspath(path))
     current = Path(path.anchor)
     for part in path.parts[1:]:
-        if not current.is_dir() or part not in {entry.name for entry in current.iterdir()}:
+        if not current.is_dir() or part not in list_names(current):
             return False
         current /= part
     return current.exists()
@@ -179,7 +180,7 @@ class PackageWiringTest(unittest.TestCase):
             self.assertEqual(codex[key], opencode[key], key)
         entry = opencode["exports"]["./server"]
         self.assertEqual(entry, "./hooks/opencode.js")
-        for path in ("hooks/opencode.js", "hooks/execute.py", "hooks/cleanup.py", "instructions/AGENTS.md", "skills/"):
+        for path in ("hooks/opencode.js", "hooks/cleanup.py", "instructions/AGENTS.md", "skills/"):
             with self.subTest(path=path):
                 self.assertIn(path, opencode["files"])
                 self.assertTrue(exact_path_exists(REPO / path))
@@ -255,6 +256,7 @@ class PackageWiringTest(unittest.TestCase):
                         display_names.add(value)
 
     def test_local_markdown_links_have_exact_paths_and_valid_anchors(self):
+        list_names = lru_cache(maxsize=None)(os.listdir)
         for path in markdown_sources():
             markdown = "\n".join(prose_lines(path.read_text(encoding="utf-8")))
             for target in markdown_links(markdown):
@@ -262,7 +264,7 @@ class PackageWiringTest(unittest.TestCase):
                     continue
                 destination = path.parent / unquote(target.path) if target.path else path
                 with self.subTest(source=path.relative_to(REPO), target=target.geturl()):
-                    self.assertTrue(exact_path_exists(destination), f"Missing or incorrectly cased path: {destination}")
+                    self.assertTrue(exact_path_exists(destination, list_names), f"Missing or incorrectly cased path: {destination}")
                     if target.fragment and destination.suffix.lower() == ".md":
                         self.assertIn(unquote(target.fragment), heading_anchors(destination.read_text(encoding="utf-8")))
 

@@ -1,17 +1,17 @@
 ---
 name: preflight
-description: "Use when asked to check environment readiness, when a tool fails to run, or when evidence points to a setup blocker."
+description: "Check environment readiness or diagnose a missing capability that blocks the task."
 ---
 
 # Preflight
 
 ## Diagnose the blocker
 
-Identify the target and required capabilities, using existing [tool requirements](../equip/SKILL.md) where available. Check the configuration that actually governs execution, such as the container, lockfile or CI job. Inspect relevant capabilities without exposing secrets. Flag conflicts that affect feasibility or requirements. Block only dependent work and report what is ready, missing, incompatible or unknown.
+Identify the target and required capabilities, using existing [tool requirements](../equip/SKILL.md) where available. If an approved, equivalent tool already answers the question, the task owner can use it directly. Otherwise inspect the configuration that governs execution, such as the container, lockfile or CI job. Report what is ready, missing, incompatible or unknown without exposing secrets.
 
 ## Use equivalent evidence
 
-Use an authorized fallback directly if it proves the same requirement, such as a host browser exercising the same build. Ask before substituting weaker or uncertain evidence. Give the verifier the working browser and [interaction check](../design/references/flows/CollectEvidence.md#check-an-interaction) for keyboard behavior. Report where the check ran. Label a matched local run as local and keep CI execution unverified.
+For keyboard behavior, a host browser exercising the same build can run the [interaction check](../design/references/flows/CollectEvidence.md#check-an-interaction). Ask before substituting weaker or uncertain evidence. Report where the check ran: a matched local run can verify behavior while CI execution remains unverified.
 
 ## Set up and hand back
 

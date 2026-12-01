@@ -10,8 +10,6 @@ Extend the skill that owns the result. Each has a lowercase name, a clear trigge
 
 The [other-agent guide](docs/OtherAgents.md) uses `npx skills add`, which copies individual skill directories. Keep skill links within the catalog and shared skill references in [Execute](skills/execute/references/Routing.md). The old root reference paths still point to the maintained guides. Keep the [catalog license](skills/execute/LICENSE) and [standalone Design license](skills/design/LICENSE) identical to the [root license](LICENSE).
 
-The catalog has 20 skills. Search owns external research, including papers and technical documentation. Adapt owns internal orientation. Execute owns authorized implementation of settled requirements when no specialist owns the result. Ship supports product decisions and readiness; Market owns marketing strategy and communications; Code supplies stack guidance to the current task. Audit owns security and privacy findings, Architect owns design-time threat modeling, and the implementer owns authorized hardening. The task owner prepares and publishes versioned artifacts when authorized. Migrate owns persistent-state transitions; Deploy owns environment rollout, service health, incidents, and recovery.
-
 Write original guidance from project requirements, research and observed behavior. Package usable procedures, decision criteria and examples in the skill catalog. All links in skill guidance must resolve inside the catalog. Design can also install on its own, so keep its references and capture helper inside its folder. Check version-sensitive advice against the installed stack or primary sources during authoring. Preserve applicable license notices. The root license is included in the plugin package.
 
 ## Markdown filenames
@@ -30,7 +28,7 @@ For changes to Design’s capture helper, run `node --test tests/design_capture.
 
 Package checks include exact-case paths and heading anchors, reachability of reference guides and Design’s capture helper and data fixture from skill entry points, routing labels, catalog/display metadata, host manifest identity, the packaged license and identical optional global instructions. Use the behavioral fixtures to record actual owners, permitted writes, stopping behavior and reused evidence. A fixture prepared with unverified results is not a passing evaluation. For blind routing, use unpublished evaluator-owned cases, keep results in an evaluator-only directory and report explicit invocation separately.
 
-For documentation or catalog changes, also run `npm run docs:diagrams`, `npm run build`, and `npm run seo:check` in `website/`, then inspect changed pages at desktop and narrow mobile widths using the [full-surface capture standard](skills/design/references/tools/Screenshot.md). Update source Markdown rather than copying skill prose into the website.
+In `website/`, run `npm run docs:diagrams` when the diagram data or generator changes. Run `npm run build` and `npm run seo:check` when an export input changes, including site code, public docs rendered on the site, skill entry points or display metadata. Inspect changed pages at desktop and narrow mobile widths using the [capture standard](skills/design/references/tools/Screenshot.md). A reference guide linked to GitHub is not a website build input. Update source Markdown rather than copying skill prose into the website.
 
 ## Release and installation checks
 

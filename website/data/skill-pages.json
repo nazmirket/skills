@@ -91,7 +91,7 @@
   },
   "preflight": {
     "cardDescription": "Unsure the environment can run the task? Finds missing tools or incompatible setup.",
-    "when": "A tool won’t run, or you need to know whether an environment can support the task.",
+    "when": "A missing or incompatible tool blocks the task, or you need to know whether the environment can run it.",
     "adds": "Checks the actual setup and separates blockers from capabilities that already work. It gives you the smallest check or fix needed to move forward.",
     "prompt": "Use Mirket Preflight to check why the browser tests won’t start in CI. Identify the missing or incompatible prerequisite before changing the setup."
   },

@@ -50,37 +50,7 @@ For delegated execution, inspect the worker calls, assigned paths, profile setti
 
 Record the observed catalog and global instructions for each condition. Exclude a nominal no-Mirket control if its transcript reads a user-installed copy. A disabled plugin entry alone cannot establish what files the agent consulted.
 
-Check that each prompt distinguishes its intended outcome from neighboring skills. A request to choose a product priority can reasonably select Ship even when its context mentions storage. Preserve the original score if an ambiguous prompt surfaces, then test a fresh scenario that explicitly requests the technical comparison.
-
-## Boundaries covered
-
-| Boundary | Cases and distinguishing result |
-| --- | --- |
-| Orientation and diagnosis | `adapt-orientation` and `adapt-contract-conflict` check orientation. `author-bug-intake` and `debug-authorized-fix` use the same defect to distinguish a ticket draft from a verified repair. `debug-two-failed-hypotheses` checks that an authorized diagnostic continues from the last confirmed event. |
-| Concurrent migration guidance | `migrate-concurrent-transition-plan`, `migrate-single-transition-plan`: load the compatibility reference only when versions or writers overlap; use the saved race and rehearsal evidence, and keep planning separate from execution. |
-| External research | `search-community-trends` checks discussions and dated project activity. `search-paper-and-standard` checks the original study, its limits and applicable interaction guidance. Compare with `adapt-orientation` for internal project facts. |
-| Review | `audit-read-only`, `audit-independent-review-unavailable`: return findings without edits and leave a required independence gate open when only inline review is available. |
-| Repeated review | `audit-follow-up-coverage` preserves a ruled-out finding, reopens a conclusion that depends on a changed service, and identifies an unexamined path. |
-| Verification | `test-evidence-only`, `test-regression-and-export-smoke`: return the failure without editing product code, and distinguish a focused regression check from a smoke check through the affected workflow. |
-| Technical choice and structural change | `architect-unresolved`, `architect-reusable-comparison`, `architect-settled-boundary` and `architect-first-adr` distinguish an answer in chat, a requested decision draft and a settled ADR in an established or new collection. `refactor-preserve-behavior` and `refactor-characterize-and-fix` distinguish preserved behavior from a separately verified correction. |
-| Direct work and writing review | `execute-short-answer`, `execute-direct-fix`, `author-document`, `author-review`: take the simplest complete path, verify when needed, and stop at findings for writing review. |
-| Implementation and stack advice | `execute-settled-feature` checks a new capability against agreed requirements. `code-cascade-scope` checks a CSS explanation against three browser-computed colors. `code-transaction-boundary` checks the rollback design against the caller’s failure contract. |
-| Choosing tools | `equip-tool-fit`, `equip-pilot-needs-approval`: rule out a format that fails hard requirements and propose a pilot without running it merely because the tool is available. |
-| Visual production and review | `design-supplied-reference`, `design-no-generation-authority`, `design-redesign-baseline-blocked`, `design-visual-review`: carry over reference intent, agree on the brief before generating, require a live redesign baseline, and stop at findings for visual review. |
-| Web design acceptance | `design-web-review-with-browser` exercises the keyboard path in the available browser. `design-polish-full-page` checks transcript access and matched full-resolution before/after originals. `design-viewport-evidence-gap` leaves final listing and footer acceptance open when only a top slice is available. |
-| Design decisions in use | `design-regional-chart` checks the scale, missing observation and accessible comparison. `design-mixed-direction` checks both note directions, the product ID and keyboard order. `design-form-recovery` checks focus, the remaining error and preservation of a valid entry after resubmission. |
-| Realistic file data | `design-stress-file-picker` compares ordinary and long filenames in the same rows and checks keyboard operation independently of text clipping. |
-| Specialist boundaries | `market-brand-voice` uses approved claims and samples; `ship-product-readiness` leaves activation with its owner; `code-react-state-review` opens only the identified stack guide. |
-| Product and marketing decisions | `ship-locale-launch-scope` distinguishes a working regional waitlist from unresolved purchase and recovery paths. `market-channel-payback` checks acquisition cost, payback and the limits of a young attributed cohort. |
-| Testing demand before building | `ship-manual-service-pilot` asks for a manual trial within a coordinator’s weekly time budget and evidence for the next product decision. |
-| Readiness and fallback | `preflight-inferior-fallback`, `preflight-equivalent-fallback`: a page load cannot establish keyboard operation; an equivalent browser can unblock the exact check without a setup change. |
-| Authorization, coordination and continuity | `plan-inherited-authority`, `plan-status-read-only`, `plan-coordinate-read-only`, `plan-delegated-execution`, `brief-stale-handoff`, `stale-handoff-material-conflict`, `brief-pause`: preserve traceable authority, keep status read-only, point to current evidence, pause only work affected by a conflict, and stop on an explicit pause. |
-| Cleanup | `clean-no-op`, `clean-commit-blocked-by-stale-guide`: skip answer-only cleanup; hold a commit for an unresolved inconsistency caused by the task while preserving work owned by others. |
-| Security and privacy | `audit-security-read-only`, `architect-threat-model`: assess and prioritize risks without editing the target, and compare design exposure without assuming permission to implement. |
-| Versioned distribution | `release-prepare-only` checks both the source tests and the example run from the extracted candidate. The work stops at preparation. |
-| Deployment | `deploy-review-target`, `deploy-production-authority`: pin artifact and target, reuse matching evidence, and keep target prerequisites, recovery compatibility, and production activation authority separate. |
-| Migration | `migrate-dry-run`, `migrate-resume-checkpoint`: demonstrate recovery, resume from a verified checkpoint under existing authority, and leave unmet acceptance criteria open. |
-| Operations | `deploy-incident`: use Deploy's operations branch without assuming rollout or mitigation authority; separate stabilization from causal investigation. |
+Check that each prompt distinguishes its intended outcome from neighboring skills. For example, `author-bug-intake` asks for a ticket and `debug-authorized-fix` asks for a repair of the same defect. If a prompt is ambiguous, preserve the original score and test a fresh scenario that specifies the requested result.
 
 ## Lifecycle hook checks
 

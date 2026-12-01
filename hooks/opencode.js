@@ -9,15 +9,35 @@ const cleanupPath = fileURLToPath(new URL("./cleanup.py", import.meta.url));
 // Exact commands only. Shell syntax, wrappers and other inputs stay with the shared guard.
 const ordinaryReads = new Set(["pwd", "ls", "git status", "git status --short", "git status --short --branch"]);
 
-function readOptions({ skillPrefix = "", instructions = true, commitGuard = true } = {}) {
+function readOptions({ skillPrefix = "", instructions = true, commitGuard = true, rootDelegation = true } = {}) {
   if (typeof skillPrefix !== "string" || (skillPrefix !== "" && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(skillPrefix))) {
     throw new Error("Mirket option skillPrefix must be empty or lowercase kebab-case.");
   }
-  if (typeof instructions !== "boolean" || typeof commitGuard !== "boolean") {
-    throw new Error("Mirket options instructions and commitGuard must be booleans.");
+  if ([instructions, commitGuard, rootDelegation].some((option) => typeof option !== "boolean")) {
+    throw new Error("Mirket options instructions, commitGuard and rootDelegation must be booleans.");
   }
-  return { skillPrefix, instructions, commitGuard };
+  return { skillPrefix, instructions, commitGuard, rootDelegation };
 }
+
+async function sessionRole(session, sessionID) {
+  try {
+    const info = await session.get({ sessionID });
+    if (sessionID && info?.id === sessionID) return info.parentID ? "child" : "root";
+  } catch {
+    // Missing lineage blocks delegation only; other work can continue.
+  }
+  return "unknown";
+}
+
+const delegationGuidance = {
+  root: [
+    "You own the user's task and the final answer. Do simple or tightly coupled work directly. Reassess as the task changes. Within host permissions, use the native subagent tool without waiting to be asked when splitting work clearly saves time or effort, including the cost of coordination and verification.",
+    "Give each child a purpose, scope, allowed actions and acceptance check. Run independent assignments concurrently when useful. Match model and effort to quality: use strong reasoning for creative or judgment-heavy work and lighter settings for mechanical work with reliable checks. When the host does not permit an override, choose a capable existing worker or keep the work yourself.",
+    "Coordinate all children yourself. Relay changed facts or interfaces to affected children, and follow up in the same session for corrections. Verify each deliverable before retiring its assignment. Verify the integrated outcome before answering the user.",
+  ].join("\n"),
+  child: "You are a subagent working for the parent session. Complete only your assigned work. Report results, evidence, blockers and changes that affect other work only to the parent. Never contact peers or delegate. After reporting, stop and await any correction from the parent. Your assignment ends once the parent verifies it.",
+  unknown: "Session ancestry could not be verified. Continue the work in this session without delegating.",
+};
 
 function loadSkills() {
   return readdirSync(skillsDirectory, { withFileTypes: true })
@@ -72,8 +92,11 @@ function guardShell(execute) {
 
 export default {
   id: "mirket",
-  async setup({ options, event, skill, session, tool }) {
-    const { skillPrefix, instructions, commitGuard } = readOptions(options);
+  async setup(ctx) {
+    const { event, skill, session, tool } = ctx;
+    const options = readOptions(ctx.options);
+    const { skillPrefix, instructions, commitGuard } = options;
+    const executePath = join(skillsDirectory, "execute", "SKILL.md");
     const catalog = loadSkills();
     const catalogPaths = new Set(catalog.map((entry) => entry.path));
     let occupied = new Set();
@@ -93,7 +116,6 @@ export default {
     if (instructions) {
       const guidance = readFileSync(instructionsPath, "utf8").trim()
         .replace("`skills/execute/SKILL.md`", "Execute skill");
-      const executePath = join(skillsDirectory, "execute", "SKILL.md");
       await session.hook("context", async (request) => {
         // Transforms can replay or be overridden; resolve against the current registry.
         const { data } = await skill.list();
@@ -110,6 +132,23 @@ export default {
         editor.update("shell", (shell) => {
           shell.execute = guardShell(shell.execute);
         });
+      });
+    }
+
+    if (options.rootDelegation) {
+      await session.hook("context", async (request) => {
+        if (!instructions && !request.tools.subagent) return;
+        const role = await sessionRole(session, request.sessionID);
+        if (role !== "root") delete request.tools.subagent;
+        if (instructions) request.system.push({ type: "text", text: delegationGuidance[role] });
+      });
+      await ctx.permission.hook("evaluate", async (check) => {
+        if (check.action !== "subagent") return;
+        const role = await sessionRole(session, check.sessionID);
+        if (role !== "root") {
+          check.effect = "deny";
+          check.message = role === "child" ? "Only the root session can delegate. Report the remaining work to the parent." : delegationGuidance.unknown;
+        }
       });
     }
 

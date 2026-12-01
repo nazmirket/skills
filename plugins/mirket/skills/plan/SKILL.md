@@ -24,9 +24,11 @@ For a plan-only request, use read-only checks and stop at the plan. Implement, b
 
 ## Coordinate workers
 
-- When authorized and supported, the root delegates directly on request or where parallel work saves time or adds independent evidence. Only the root spawns workers. Keep coupled edits together. If requested delegation is unavailable, report the limit and continue within authority. Keep required independence and isolation gates open.
-- Set the assignment's authority, outcome, interface and integration order before dispatch. Bounded read-only investigation can start earlier. Use [Brief](../brief/SKILL.md) to communicate scope, guidance, deliverable and checks. Give concurrent writers exclusive paths or isolated workspaces and sequence shared writes. Match available model capability to the work, with a strong model for creative work and sufficient reasoning for consequential decisions.
-- Workers report results, checks and blockers to the root and flag boundary changes before acting. The root resolves conflicts, updates shared progress and verifies the integrated result.
+- The root owns the task throughout. Do simple or tightly coupled work directly. Reassess at milestones and when dependencies change. Within existing authority, delegate without waiting to be asked when a bounded assignment clearly saves time or effort after briefing, coordination and verification. Run independent assignments concurrently when that helps. If requested delegation is unavailable, report the limit and keep required independence or isolation gates open.
+- Only the root creates workers. Give each one a purpose, allowed actions, owned scope, deliverable and acceptance check. Use [Brief](../brief/SKILL.md) for the handoff. Give concurrent writers exclusive paths or isolated workspaces; sequence dependent edits.
+- Choose the model and reasoning effort for the quality the assignment needs, within host controls. Use a strong reasoning model and high effort for creative work or consequential judgment. A lighter model or lower effort suits mechanical refactors and high-volume transformations with reliable checks. Volume alone is no reason to lower capability. If the available worker cannot meet the quality bar, keep that work with the root.
+- Workers report results, evidence, blockers and changed assumptions only to the root. They never delegate or contact peers. The root promptly relays changes to affected workers, resolves conflicts and rechecks work that relied on an old assumption.
+- Check each deliverable against its acceptance criteria. Return corrections to the same worker while the assignment is open. Once verified, close the worker if the host supports it; otherwise leave it idle. The root verifies the combined result and delivers the final answer.
 
 ## Track authorized work
 

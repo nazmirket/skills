@@ -16,8 +16,8 @@ Verify state and authority for the next action. Correct routine drift within sco
 ## Adapt to the target
 
 - **Future session.** Include task identity, status and workspace or plan location.
-- **Worker.** Specify owned scope, deliverable and relevant dependencies. Report routine corrections.
-- **Coordination update.** Give affected recipients the change, impact and next action. Flag unconfirmed delivery.
+- **Worker.** Specify owned scope, deliverable, dependencies and acceptance check. Return evidence and changes that affect other assignments to the root.
+- **Coordination update.** Give affected recipients the change, impact and next action. For changes between worker assignments, the root relays the update. Flag unconfirmed delivery.
 
 Use the coordination channel for immediate work. Save a requested or reusable handoff to its designated location or as a [numbered brief](../execute/references/Workspace.md#numbered-records) in `.work/briefs/`. Get authorization before sending outside the task.
 

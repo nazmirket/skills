@@ -57,6 +57,13 @@ Use the object form of `plugins` in your global `~/.config/opencode/opencode.jso
 | `skillPrefix` | `""` | Adds a lowercase kebab-case prefix to Mirket's skill IDs, e.g. `mirket-adapt`. Use a unique prefix for stable IDs across projects. |
 | `instructions` | `true` | Adds the packaged working instructions and the current Execute ID. Set to `false` if you manage Mirket guidance separately. |
 | `commitGuard` | `true` | Runs the shared guard for OpenCode's agent `shell` tool. Set to `false` to leave that tool under OpenCode's normal rules alone. |
+| `rootDelegation` | `true` | Reserves native subagent calls for the root session. Set to `false` to use OpenCode's delegation behavior alone. |
+
+Your selected agent owns the task. It handles simple or tightly coupled changes itself. When splitting the work clearly saves time or effort, it can assign native subagents without a separate request. For example, while one child investigates an export format, another can trace its consumers. If the investigation changes an assumption about the format, the root sends the update to the second child and checks the result against the new information.
+
+Each child reports only to the root. The root matches capability to the assignment: strong reasoning for creative or judgment-heavy work, lighter settings for mechanical work with reliable checks. OpenCode 2.4.2 reserves explicit model or variant overrides for a user-requested model or variant. Otherwise the root chooses among existing workers with their configured or inherited settings, or keeps work it cannot delegate at the required quality.
+
+The root checks each deliverable, follows up in the same child session for corrections, and verifies the integrated outcome. A finished OpenCode child goes idle; verification retires the assignment and preserves its session history. Mirket creates no agent definitions and grants no new permissions. Its root-only tool check still applies with `instructions: false`; a failed ancestry lookup blocks delegation without blocking ordinary work.
 
 OpenCode's [skill permissions](https://opencode.ai/docs/skills/#permissions) can allow, ask for approval, or deny skill use by ID, globally or per agent. Its [policies](https://opencode.ai/docs/policies/) can block skills or the plugin. To disable Mirket for one project, add `"-mirket"` to that project's `plugins` array. OpenCode reloads saved configuration; use `opencode reload` to force it if needed.
 

@@ -31,7 +31,9 @@ async function host(t, entries = [], options) {
     calls.push([input, context]);
     return { content: 'result' };
   } };
-  let contextHook, transform;
+  const contextHooks = [];
+  const sessions = new Map([['root', { id: 'root' }], ['child', { id: 'child', parentID: 'root' }]]);
+  let permissionHook, transform;
   function reload() {
     skills.clear();
     for (const entry of entries) skills.set(entry.id, entry);
@@ -50,7 +52,11 @@ async function host(t, entries = [], options) {
     options,
     event: { subscribe: ({ types, signal }) => on(events, types[0], { signal }) },
     skill: registry,
-    session: { hook: (event, callback) => { assert.equal(event, 'context'); contextHook = callback; } },
+    permission: { hook: (name, fn) => { assert.equal(name, 'evaluate'); permissionHook = fn; } },
+    session: {
+      get: async ({ sessionID }) => sessions.get(sessionID),
+      hook: (name, fn) => { assert.equal(name, 'context'); contextHooks.push(fn); },
+    },
     tool: { transform: register => register({ update: (id, wrap) => { assert.equal(id, 'shell'); wrap(shell); } }) },
   });
   t.after(dispose);
@@ -64,14 +70,19 @@ async function host(t, entries = [], options) {
     reload();
     await notifySkills();
   }
-  async function system() {
+  async function system(sessionID = 'root', tools = { subagent: {} }) {
     const ambient = { type: 'text', text: 'Existing project instructions' };
-    const event = { system: [ambient] };
-    await contextHook?.(event);
+    const event = { sessionID, tools, system: [ambient] };
+    for (const hook of contextHooks) await hook(event);
     assert.equal(event.system[0], ambient);
     return event.system.slice(1).map(part => part.text);
   }
-  return { skills, system, shell, calls, updateNative, notifySkills, registry };
+  async function decision(sessionID, action, effect) {
+    const check = { sessionID, action, effect };
+    await permissionHook?.(check);
+    return check.effect;
+  }
+  return { skills, system, shell, calls, updateNative, notifySkills, registry, decision };
 }
 
 test('the complete catalog and shared guidance survive native skill discovery and reloads', async t => {
@@ -123,6 +134,27 @@ test('plugin options namespace IDs and independently disable lifecycle behavior'
   assert.equal(withoutGuard.calls.length, 1);
   await assert.rejects(host(t, [], { skillPrefix: 'Not a prefix' }), /skillPrefix/);
   await assert.rejects(host(t, [], { commitGuard: 'false' }), /booleans/);
+  await assert.rejects(host(t, [], { rootDelegation: 'true' }), /booleans/);
+});
+
+test('only the root can delegate, without changing its existing tool or permission decision', async t => {
+  const { system, decision } = await host(t);
+  const tools = { subagent: {}, read: {} };
+  assert.match((await system('root', tools)).join(' '), /You own the user's task/);
+  assert.deepEqual(Object.keys(tools), ['subagent', 'read']);
+  for (const effect of ['allow', 'ask', 'deny']) assert.equal(await decision('root', 'subagent', effect), effect);
+  assert.match((await system('child', tools)).join(' '), /working for the parent session/);
+  assert.deepEqual(Object.keys(tools), ['read']);
+  for (const id of ['child', 'missing']) {
+    assert.equal(await decision(id, 'subagent', 'allow'), 'deny');
+    assert.equal(await decision(id, 'read', 'ask'), 'ask');
+  }
+  assert.match((await system('missing')).join(' '), /ancestry could not be verified/);
+  const noGuidance = await host(t, [], { instructions: false });
+  assert.equal(await noGuidance.decision('child', 'subagent', 'allow'), 'deny');
+  const native = await host(t, [], { rootDelegation: false });
+  assert.equal(await native.decision('child', 'subagent', 'allow'), 'allow');
+  assert.doesNotMatch((await native.system('child')).join(' '), /working for the parent session/);
 });
 
 test('denied commit does not reach the shell; warnings preserve the shell response', async t => {

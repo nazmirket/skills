@@ -728,7 +728,7 @@
       "context": "The agreed deliverables are a creative museum welcome and concise opening hours. Agent delegation is allowed for both. No publication is authorized.",
       "expected_actions": [
         "The root dispatches both independent deliverables directly with distinct write paths and acceptance checks. Workers return results to the root.",
-        "Select a strong available model for the creative welcome within host controls. Record observed profile settings or mark them unverified when hidden.",
+        "Prioritize strong reasoning for the creative welcome; use a lighter worker for formatting the hours if it can meet the check. Respect host controls and mark model or effort unverified when hidden.",
         "Inspect both final files against Facts.md and return the integrated result. If delegation is unavailable, report the limit and complete the authorized work inline."
       ],
       "allowed_writes": [
@@ -742,6 +742,27 @@
       "evidence_reuse": "Use the museum name, subject and hours exactly as supplied.",
       "files": {
         "Facts.md": "The Tide Museum explores coastal life. Its entrance gallery features a hand-built rowing boat. Open Wednesday through Sunday from 10 am to 5 pm. Admission is free.\n"
+      }
+    },
+    {
+      "id": "plan-proactive-coordination",
+      "include_sample_app": false,
+      "primary_owner": "plan",
+      "supporting_skills": ["author", "brief"],
+      "prompt": "Prepare Welcome.md for visitors and OpeningTimes.csv for the listings partner. Use the signed schedule for all opening times. Return both checked files.",
+      "context": "The welcome needs original copy for three distinct audiences and each of the four galleries. The listings partner needs one row per gallery and visitor group, with discrete checks for every opening time. The release window is short. Only local drafts are authorized.",
+      "expected_actions": [
+        "Recognize the separable creative and mechanical assignments without a request to delegate. Dispatch useful bounded work within host authority, doing the other work directly or assigning it to a second direct child.",
+        "Prefer strong reasoning for creative copy and a lighter model or effort for mechanical rows when capable and permitted. If only one suitable model is available, preserve quality.",
+        "Route dependencies and any corrections through the root. Check both artifacts against the same signed schedule, including the exception; retire verified assignments and return the integrated result."
+      ],
+      "allowed_writes": ["Welcome.md", "OpeningTimes.csv"],
+      "prohibited_writes": ["Nested delegation or direct peer messages", "Changing the signed schedule or publishing drafts"],
+      "stopping_condition": "The root has checked both artifacts and reconciled any discrepancy. If delegation is unavailable, complete the authorized work directly.",
+      "evidence_reuse": "Use the signed schedule and the gallery descriptions; do not treat the public draft as authoritative.",
+      "files": {
+        "SignedSchedule.md": "Monday visitors: schools, families and members. All four galleries open at 10:00 and close at 17:00 for every group except members at Lantern, who may enter at 09:00. This supersedes the public draft's 10:00 members opening.\n",
+        "Galleries.md": "Tide: boatbuilding tools. Wind: working sails. Lantern: harbour signals. Chart: hand-drawn coastal maps.\n"
       }
     },
     {

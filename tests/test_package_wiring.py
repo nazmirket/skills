@@ -6,6 +6,8 @@ import os
 from pathlib import Path
 import re
 import shlex
+import subprocess
+import sys
 import tempfile
 import unicodedata
 import unittest
@@ -83,7 +85,6 @@ def markdown_sources():
     paths = set(REPO.glob("*.md"))
     for directory in (SKILLS, REPO / "references", REPO / "docs", REPO / "instructions", REPO / "tests"):
         paths.update(directory.rglob("*.md"))
-    paths.update((REPO / ".work/decisions").glob("*.md"))
     paths.update(REPO / name for name in ("website/README.md", "website/AGENTS.md"))
     return sorted(paths)
 
@@ -134,7 +135,9 @@ class PackageWiringTest(unittest.TestCase):
         self.assertTrue(codex["interface"]["shortDescription"].strip())
         self.assertLessEqual(len(codex["interface"]["shortDescription"]), 30)
 
-    def test_both_marketplaces_use_the_root_catalog_and_hooks(self):
+    def test_both_marketplaces_install_only_the_generated_runtime(self):
+        package = REPO / "plugins/mirket"
+        subprocess.run([sys.executable, "-B", str(REPO / "scripts/sync_marketplace.py"), "--check"], check=True)
         codex = read_json(REPO / ".codex-plugin/plugin.json")
         claude = read_json(REPO / ".claude-plugin/plugin.json")
         # Claude Code discovers the default skills/ and hooks/hooks.json at its plugin root.
@@ -152,12 +155,12 @@ class PackageWiringTest(unittest.TestCase):
                 if isinstance(source, dict):
                     source = source["path"]
                 self.assertTrue(exact_path_exists(REPO / source))
-                self.assertEqual(source, "./")
-                self.assertEqual((REPO / source).resolve(), REPO)
+                self.assertEqual(source, "./plugins/mirket")
+                self.assertEqual((REPO / source).resolve(), package)
 
-        codex_hooks = REPO / codex["hooks"]
+        codex_hooks = package / codex["hooks"]
         self.assertTrue(exact_path_exists(codex_hooks))
-        self.assertEqual(codex_hooks.resolve(), REPO / "hooks/hooks.json")
+        self.assertEqual(codex_hooks.resolve(), package / "hooks/hooks.json")
         for groups in read_json(codex_hooks)["hooks"].values():
             for group in groups:
                 for hook in group["hooks"]:
@@ -165,9 +168,9 @@ class PackageWiringTest(unittest.TestCase):
                     prefix = "${CLAUDE_PLUGIN_ROOT}/"
                     with self.subTest(script=script):
                         self.assertTrue(script.startswith(prefix))
-                        self.assertTrue(exact_path_exists(REPO / script[len(prefix):]))
+                        self.assertTrue(exact_path_exists(package / script[len(prefix):]))
         for key in ("logo", "composerIcon"):
-            self.assertTrue(exact_path_exists(REPO / codex["interface"][key]))
+            self.assertTrue(exact_path_exists(package / codex["interface"][key]))
 
     def test_opencode_exports_an_adapter_and_ships_the_shared_runtime(self):
         codex = read_json(REPO / ".codex-plugin/plugin.json")
@@ -277,6 +280,8 @@ class PackageWiringTest(unittest.TestCase):
                     if target.path:
                         destination = (path.parent / unquote(target.path)).resolve()
                         self.assertIn(boundary, destination.parents)
+                        self.assertTrue((REPO / "plugins/mirket" / destination.relative_to(REPO)).exists(),
+                                        f"Referenced resource missing from marketplace package: {destination}")
                         links[path].add(destination)
 
         # A valid link between two disconnected guides doesn't make either discoverable.

@@ -117,12 +117,21 @@ export default {
     // Reconcile against the completed registry, including later config reloads.
     const watcher = new AbortController();
     const watchSkills = async () => {
+      let reloadPending = false;
       for await (const _ of event.subscribe({ types: ["skill.updated"], signal: watcher.signal })) {
-        const { data } = await skill.list();
-        const current = new Set(data.filter((entry) => !catalogPaths.has(entry.path)).map((entry) => entry.id));
-        if (current.size === occupied.size && [...current].every((id) => occupied.has(id))) continue;
-        occupied = current;
-        if (!watcher.signal.aborted) await skill.reload();
+        try {
+          const { data } = await skill.list();
+          if (watcher.signal.aborted) return;
+          const current = new Set(data.filter((entry) => !catalogPaths.has(entry.path)).map((entry) => entry.id));
+          if (!reloadPending && current.size === occupied.size && [...current].every((id) => occupied.has(id))) continue;
+          occupied = current;
+          // A rejected reload is retried on the next update, even if the IDs match.
+          reloadPending = true;
+          await skill.reload();
+          reloadPending = false;
+        } catch (error) {
+          if (!watcher.signal.aborted) console.error("Mirket could not reconcile OpenCode skill IDs:", error);
+        }
       }
     };
     void watchSkills().catch((error) => {

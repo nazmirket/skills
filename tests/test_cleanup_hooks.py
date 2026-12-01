@@ -14,7 +14,6 @@ from unittest.mock import patch
 
 HOOK = Path(__file__).resolve().parents[1] / "hooks/cleanup.py"
 CLEAN = HOOK.parent.parent / "skills/clean/SKILL.md"
-REPOSITORY = shlex.quote(str(HOOK.parents[1]))
 
 
 def invoke(payload, *, env=None):
@@ -59,6 +58,13 @@ def transport_environment():
 
 
 class CleanupHooksTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        fixture = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(fixture.cleanup)
+        subprocess.run(["git", "init", "-q", fixture.name], check=True)
+        cls.repository = shlex.quote(fixture.name)
+
     def test_package_does_not_register_a_stop_hook(self):
         hooks = json.loads((HOOK.parent / "hooks.json").read_text())["hooks"]
         self.assertNotIn("Stop", hooks)
@@ -98,8 +104,8 @@ class CleanupHooksTest(unittest.TestCase):
 
     def test_acknowledged_commits_are_neutral_not_allowed(self):
         commands = (
-            f"MIRKET_CLEANUP_DONE=1 git -C {REPOSITORY} commit -m first",
-            f"env MIRKET_CLEANUP_DONE=1 git -C {REPOSITORY} -C . commit -m first",
+            f"MIRKET_CLEANUP_DONE=1 git -C {self.repository} commit -m first",
+            f"env MIRKET_CLEANUP_DONE=1 git -C {self.repository} -C . commit -m first",
         )
         for command in commands:
             with self.subTest(command=command):
@@ -123,7 +129,7 @@ class CleanupHooksTest(unittest.TestCase):
 
     def test_transport_settings_cannot_hide_other_git_overrides(self):
         base = transport_environment()
-        command = f"MIRKET_CLEANUP_DONE=1 git -C {REPOSITORY} commit -m first"
+        command = f"MIRKET_CLEANUP_DONE=1 git -C {self.repository} commit -m first"
         for name, value in (
             ("GIT_INDEX_FILE", "other-index"),
             ("GIT_DIR", "other-repository"),
@@ -168,7 +174,7 @@ class CleanupHooksTest(unittest.TestCase):
         marker = "inert-test-helper-value"
         env["GIT_CONFIG_VALUE_1"] = marker
         env["PATH"] = os.defpath
-        command = f"MIRKET_CLEANUP_DONE=1 git -C {REPOSITORY} commit -m first"
+        command = f"MIRKET_CLEANUP_DONE=1 git -C {self.repository} commit -m first"
         payload = {"hook_event_name": "PreToolUse", "tool_name": "Bash", "tool_input": {"command": command}}
         with patch.dict(os.environ, env, clear=True), patch("subprocess.run") as run:
             run.side_effect = [
@@ -190,7 +196,7 @@ class CleanupHooksTest(unittest.TestCase):
     def test_quoted_and_escaped_operators_are_commit_arguments(self):
         for message in ("'|'", r"\;", '"("'):
             with self.subTest(message=message):
-                self.assertEqual(before_shell(f"MIRKET_CLEANUP_DONE=1 git -C {REPOSITORY} commit -m {message} --allow-empty"), {})
+                self.assertEqual(before_shell(f"MIRKET_CLEANUP_DONE=1 git -C {self.repository} commit -m {message} --allow-empty"), {})
 
     def test_supported_commit_previews_do_not_need_cleanup_or_a_target(self):
         for command in (
@@ -433,7 +439,7 @@ class CleanupHooksTest(unittest.TestCase):
         for command in ("git add -f .work/a && MIRKET_CLEANUP_DONE=1 git commit -m x",
                         "cd other && MIRKET_CLEANUP_DONE=1 git commit -m x",
                         "MIRKET_CLEANUP_DONE=1 git commit -m x && MIRKET_CLEANUP_DONE=1 git commit -m y",
-                        f"git commit --dry-run && MIRKET_CLEANUP_DONE=1 git -C {REPOSITORY} commit -m x"):
+                        f"git commit --dry-run && MIRKET_CLEANUP_DONE=1 git -C {self.repository} commit -m x"):
             with self.subTest(command=command):
                 self.assertTrue(denied(before_shell(command)))
 

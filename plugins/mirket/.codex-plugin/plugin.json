@@ -1,0 +1,14 @@
+{
+  "name": "mirket",
+  "version": "1.0.5",
+  "description": "20 composable workflows for research, product management, marketing, design, development, verification and operations.",
+  "license": "MIT",
+  "skills": "./skills/",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "Mirket",
+    "shortDescription": "Product development workflows",
+    "logo": "./assets/mirket.png",
+    "composerIcon": "./assets/mirket.png"
+  }
+}

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { on, EventEmitter } from 'node:events';
 import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
@@ -9,6 +10,17 @@ const catalog = readdirSync(new URL('../skills/', import.meta.url), { withFileTy
   .filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
 const instructions = readFileSync(new URL('../instructions/AGENTS.md', import.meta.url), 'utf8').trim()
   .replace('`skills/execute/SKILL.md`', 'Execute skill');
+
+test('README links and images resolve from the OpenCode package', () => {
+  const root = new URL('../', import.meta.url);
+  const [pack] = JSON.parse(execFileSync('npm', ['pack', '--dry-run', '--json', '--offline', '--ignore-scripts'], { cwd: root }));
+  const shipped = new Set(pack.files.map(file => file.path));
+  const readme = readFileSync(new URL('README.md', root), 'utf8');
+  for (const [, url] of readme.matchAll(/(?:\]\(|\bsrc=")([^\s)"]+)/g)) {
+    if (url.startsWith('https://') || url.startsWith('#')) continue;
+    assert.ok(shipped.has(url.split('#')[0]), `Missing README target: ${url}`);
+  }
+});
 
 async function host(t, entries = [], options) {
   const skills = new Map();
@@ -29,24 +41,28 @@ async function host(t, entries = [], options) {
     } });
     for (const entry of native.values()) skills.set(entry.id, entry);
   }
+  const registry = {
+    list: async () => ({ data: [...skills.values()] }),
+    transform: register => { transform = register; reload(); },
+    reload,
+  };
   const dispose = await plugin.setup({
     options,
     event: { subscribe: ({ types, signal }) => on(events, types[0], { signal }) },
-    skill: {
-      list: async () => ({ data: [...skills.values()] }),
-      transform: register => { transform = register; reload(); },
-      reload,
-    },
+    skill: registry,
     session: { hook: (event, callback) => { assert.equal(event, 'context'); contextHook = callback; } },
     tool: { transform: register => register({ update: (id, wrap) => { assert.equal(id, 'shell'); wrap(shell); } }) },
   });
   t.after(dispose);
+  async function notifySkills() {
+    events.emit('skill.updated');
+    await setImmediate();
+  }
   async function updateNative(entries) {
     native.clear();
     for (const entry of entries) native.set(entry.id, entry);
     reload();
-    events.emit('skill.updated');
-    await setImmediate();
+    await notifySkills();
   }
   async function system() {
     const ambient = { type: 'text', text: 'Existing project instructions' };
@@ -55,7 +71,7 @@ async function host(t, entries = [], options) {
     assert.equal(event.system[0], ambient);
     return event.system.slice(1).map(part => part.text);
   }
-  return { skills, system, shell, calls, updateNative };
+  return { skills, system, shell, calls, updateNative, notifySkills, registry };
 }
 
 test('the complete catalog and shared guidance survive native skill discovery and reloads', async t => {
@@ -77,6 +93,23 @@ test('the complete catalog and shared guidance survive native skill discovery an
   skills.delete('execute');
   assert.match((await system())[0], /unavailable in OpenCode's skill registry/);
 });
+
+for (const operation of ['list', 'reload']) {
+  test(`skill collisions recover after a failed ${operation}`, async t => {
+    const { skills, updateNative, notifySkills, registry, system } = await host(t);
+    const prior = [{ id: 'execute', path: '/project/skills/execute/SKILL.md' }];
+    const report = t.mock.method(console, 'error', () => {});
+    t.mock.method(registry, operation, async () => { throw new Error('registry unavailable'); }, { times: 1 });
+    await updateNative(prior);
+    assert.equal(report.mock.callCount(), 1);
+    await notifySkills();
+    assert.equal(skills.get('execute'), prior[0]);
+    assert.match((await system())[0], /ID `mirket-execute`/);
+    await updateNative([]);
+    assert.match((await system())[0], /ID `execute`/);
+    assert.ok(!skills.has('mirket-execute'));
+  });
+}
 
 test('plugin options namespace IDs and independently disable lifecycle behavior', async t => {
   const withoutInstructions = await host(t, [], { skillPrefix: 'team-mirket', instructions: false });

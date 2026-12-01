@@ -116,10 +116,10 @@ For example, a version adding a new persisted field may need Migrate to rehearse
 
 ## Architecture
 
-The repository root is the shared plugin package. [Codex](../.agents/plugins/marketplace.json) and [Claude Code](../.claude-plugin/marketplace.json) marketplace entries both point to it. OpenCode installs the [JavaScript package](../package.json) directly from Git and loads the same [skills catalog](../skills/).
+The shared [skills catalog](../skills/) lives at the repository root. The [Codex](../.agents/plugins/marketplace.json) and [Claude Code](../.claude-plugin/marketplace.json) marketplaces install its runtime-only copy in `plugins/mirket/`. OpenCode installs the [JavaScript package](../package.json) directly from Git. Both distribution paths exclude the project workspace and evaluation fixtures.
 
 - **Skills and references.** Each packaged skill has a `SKILL.md` with its trigger and workflow, plus `agents/openai.yaml` for its Codex display metadata. Skill-specific and shared references cover details such as routing, workspace records, and review loops.
-- **Plugin descriptors and hooks.** Each package uses the same identity and version. The [Codex compatibility layout](../.work/decisions/0003-CodexHookCompatibility.md) keeps hook discovery working. The [OpenCode adapter](../hooks/opencode.js) uses the native skill registry, injects the shared working instructions into agent context, and runs the shared Git commit guard for OpenCode's `shell` tool. See the [lifecycle hooks](../CONTRIBUTING.md#lifecycle-hooks) for details.
+- **Plugin descriptors and hooks.** Each package uses the same identity and version. The [Codex compatibility layout](decisions/0003-CodexHookCompatibility.md) keeps hook discovery working. The [OpenCode adapter](../hooks/opencode.js) uses the native skill registry, injects the shared working instructions into agent context, and runs the shared Git commit guard for OpenCode's `shell` tool. See the [lifecycle hooks](../CONTRIBUTING.md#lifecycle-hooks) for details.
 - **Documentation.** The website reads this guide and the packaged skill Markdown at build time. The documentation and the plugin workflows stay in the same repository.
 
 ### Codex setup prompt

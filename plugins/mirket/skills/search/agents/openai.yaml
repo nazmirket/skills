@@ -1,0 +1,3 @@
+interface:
+  display_name: "Search"
+  short_description: "Check claims in papers, documentation and practitioner sources"

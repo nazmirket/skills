@@ -5,7 +5,7 @@ description: "Use for marketing strategy, positioning, brand voice, messaging, c
 
 # Market
 
-Market owns marketing strategy, messaging, claims and measurement, including the intent behind commissioned writing or visuals. Start with the audience, objective, offer, proof and channel. Use established product and brand decisions to shape a promise, next action and measure of success. Flag material assumptions. The human decides disputed promises, spend and offer changes.
+Use this guidance for marketing strategy, messaging, claims and measurement, including the intent behind commissioned writing or visuals. Start with the audience, objective, offer, proof and channel. Use established product and brand decisions to shape a promise, next action and measure of success. Flag material assumptions. The human decides disputed promises, spend and offer changes.
 
 | Requested result | First guide |
 | --- | --- |
@@ -18,6 +18,6 @@ Market owns marketing strategy, messaging, claims and measurement, including the
 | Search visibility or editorial discovery | [Discovery and SEO](references/DiscoveryAndSeo.md) |
 | Funnel, attribution or experiment measurement | [Measure results](references/Measurement.md) |
 
-Follow the guide for the requested result. Add another when a separate decision needs it. [Search](../search/SKILL.md) supplies external evidence, [Ship](../ship/SKILL.md) supports product decisions and readiness, [Design](../design/SKILL.md) owns visual identity and [Author](../author/SKILL.md) owns general writing.
+Follow the guide for the requested result. Add another when a separate decision needs it. Use [Search](../search/SKILL.md) for external evidence, [Ship](../ship/SKILL.md) for product decisions and readiness, [Design](../design/SKILL.md) for visual identity and [Author](../author/SKILL.md) for general writing.
 
 Return the requested material, its evidence and the decision or signal that would change it. Sending, publishing, spending and collecting new personal data each require authority beyond drafting or planning.

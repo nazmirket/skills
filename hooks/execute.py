@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Point the session to the installed Execute skill."""
+"""Point the session to the installed workflow and design guidance."""
 
 import json
 from pathlib import Path
 import sys
 
-EXECUTE = Path(__file__).resolve().parents[1] / "skills" / "execute" / "SKILL.md"
+SKILLS = Path(__file__).resolve().parents[1] / "skills"
+EXECUTE = SKILLS / "execute" / "SKILL.md"
+DESIGN = SKILLS / "design" / "SKILL.md"
 
 
 def handle(payload):
@@ -13,7 +15,10 @@ def handle(payload):
         return {}
     return {"hookSpecificOutput": {
         "hookEventName": "SessionStart",
-        "additionalContext": f"Apply `execute` throughout this session ({EXECUTE}). Reuse guidance in context and choose one owner per outcome.",
+        "additionalContext": (
+            f"The root agent owns the task. Use Mirket Execute ({EXECUTE}) for general guidance. "
+            f"Before visual work or UI changes, load Design ({DESIGN}) and read the applicable guide before editing."
+        ),
     }}
 
 

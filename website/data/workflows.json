@@ -1,18 +1,18 @@
 {
   "routing": {
-    "title": "One owner. Help when it matters.",
+    "title": "Your agent owns the task",
     "figure": "01",
     "label": "THE WORKING RULE",
     "asset": "mirket-loop.svg",
     "start": {
       "label": "Start with your outcome",
-      "detail": "One skill owns the result and takes the simplest path that can deliver it."
+      "detail": "Your agent takes the simplest path that delivers the result."
     },
     "branchCue": "ONLY WHEN NEEDED",
     "branches": [
       {
-        "label": "Need separate expertise?",
-        "detail": "Bring in one skill for the specific question or check. The original owner keeps the task."
+        "label": "Need specific guidance?",
+        "detail": "Use the relevant methods, references, or checks. Combine skills when they help."
       },
       {
         "label": "Decision changes scope?",
@@ -34,7 +34,7 @@
       {
         "skill": "debug",
         "label": "Debug",
-        "role": "OWNS THE FIX",
+        "role": "GUIDES DIAGNOSIS",
         "detail": "Reproduce the timeout and trace one database query per row."
       },
       {
@@ -46,7 +46,7 @@
       {
         "skill": "test",
         "label": "Test",
-        "role": "CHECKS THE RESULT",
+        "role": "GUIDES VERIFICATION",
         "detail": "Rerun the same fixture. Verify the timeout is gone and compare the CSV byte for byte."
       }
     ],

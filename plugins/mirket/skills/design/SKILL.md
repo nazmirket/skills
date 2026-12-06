@@ -1,17 +1,21 @@
 ---
 name: design
-description: "Use to create, implement, redesign, polish or critique visual work, replace generic AI styling, and verify UI interactions, including keyboard access, form recovery, websites, mockups, brands, art, motion, slides and prototypes."
+description: "Required before creating or changing interfaces or visual artifacts, including code-first frontend work, components, layout, styling, interaction, motion and accessibility. Use for design critique, interface polish and visual or interaction verification."
 ---
 
 # Design
 
-Design owns visual artifacts and interface interactions. For creative work, agree on the intended effect and what the identity must preserve. Choose composition and treatment within that brief. Inspect the result in its intended medium.
+Apply Design before writing UI code or making visual changes, including in delegated work. Use it to decide the design and how to verify it. Combine it with engineering or other guidance for the rest of the task.
 
-Match the [capture](references/tools/Screenshot.md) to the claim. Page critiques and layout changes require the full page at the intended CSS viewport and at least 2× native density. A component-only question can use the complete component in context at native resolution in the exact state under review. Limit the verdict to what the evidence shows.
+1. **Ground each material design decision.** Use [Choose a design reference](references/flows/ChooseReference.md) for a new or materially changed visual direction, layout or interaction. Inspect the approved target or the closest working product pattern. Identify the user task, what must carry over and what could break. Use an outside example or a platform pattern when a material choice remains open. A settled direction needs no new brief or mockup.
+2. **Read the relevant guide before editing.** For a web page, component or feature, open [Web Design](references/formats/WebDesign.md) and follow its decision table to the checks and patterns the change needs. For a known behavior-only repair, use the [focused interaction check](references/flows/CollectEvidence.md#check-an-interaction) and the applicable [web pattern](references/formats/WebPatterns.md) or [native format guide](references/formats/README.md). For other work use the matching format, [craft guide](references/concepts/README.md) or [style reference](references/styles/README.md). Reuse guidance already in context.
+3. **Build around real use.** Start with real or clearly marked representative content, a visible priority, recognizable controls and reachable states. Use the project's visual language. When direction is open, draw a distinctive choice from the subject. Check for [generic treatments that obscure the task](references/flows/Polish.md#remove-generic-styling) before carrying a composition across a page or product.
+4. **Review the result in use.** Verify the real action and the changed input, state or width, including consequential failure or recovery. For visual work, inspect the render and fix material findings before calling it polished. Use [Critique](references/flows/Critique.md) for substantial work. Match [visual evidence](references/tools/Screenshot.md) to the claim: full page at the intended CSS viewport and native 2× or greater density for page layout, complete component in context at native resolution for a local claim. A behavior-only fix needs observed behavior. Report any material check you could not perform.
 
 | Requested result | Start here |
 | --- | --- |
 | New direction, artifact, interface concept or implementation from a visual target | [Create](references/flows/Create.md) |
+| Resize, crop or export approved artwork to exact specifications | [Image](references/concepts/Image.md) or [Vector Design](references/formats/VectorDesign.md). Preserve the source, use a deterministic edit or export, and reopen the output to check the requested geometry or format. |
 | Compare visual or interaction approaches | [Prototype a comparison](references/flows/Create.md#compare-approaches-without-changing-production) |
 | Change an existing interface's direction | [Redesign](references/flows/Redesign.md) |
 | Improve an established direction or remove generic AI styling | [Polish](references/flows/Polish.md) |
@@ -22,4 +26,4 @@ Match the [capture](references/tools/Screenshot.md) to the claim. Page critiques
 | Explain audience, intent or problem | [Understand](references/flows/Understand.md) |
 | Agree what the design must achieve and preserve | [Author Brief](references/flows/AuthorBrief.md) |
 
-Add a flow only for a distinct result. Use [formats](references/formats/README.md) for acceptance and handoff, [concepts](references/concepts/README.md) for craft, and [styles](references/styles/README.md) when choosing a treatment. Keep temporary evidence in the project's ignored scratch area and deliver requested artifacts to their designated destination.
+Follow the flow that fits the requested work and use other guides as needed. Keep temporary evidence in the project's ignored scratch area and deliver requested artifacts to their designated destination.

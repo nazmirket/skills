@@ -5,7 +5,7 @@ description: "Use to find the cause of a concrete failure or unexpected behavior
 
 # Debug
 
-[Author](../author/references/IssueTriage.md) owns ticket drafts. During incidents, give [Deploy](../deploy/SKILL.md#operate-and-recover) causal evidence and any authorized fix.
+Use [issue triage](../author/references/IssueTriage.md) for ticket drafts. During incidents, carry causal evidence and any authorized fix into the [operations workflow](../deploy/SKILL.md#operate-and-recover).
 
 ## Find the cause
 

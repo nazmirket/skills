@@ -8,6 +8,8 @@ Assign roles to display type, headings, body, labels and data. Make adjacent rol
 
 Use an established face when it carries the identity. Introduce a display face only if its letterforms do work the brief needs, such as distinguishing the title of a publication from dense catalog entries. Check permitted use, available weights and glyph coverage before committing to it.
 
+Use the project's type scale. If there is none, define roles from real samples at the intended size before adding new sizes or weights. A headline, paragraph, form hint and data value have different jobs. In long reading, adjust measure and line height together; in dense tools, keep controls and numbers scannable while preserving legibility and zoom. Treat line length, case and tracking as choices to verify on the actual typeface and language.
+
 ## Check real text
 
 For mixed scripts, inspect both glyph shaping and [directional isolation](Responsive.md#check-mixed-direction-content). Use the actual fallback fonts at the intended size.
@@ -16,4 +18,4 @@ Compare an ordinary sample, long text, and a dense or localized case at the targ
 
 For a short headline on the web, try `text-wrap: balance` against ordinary wrapping at the first awkward width. Keep the natural wrap when it reads better or the feature is unavailable. Avoid hard-coded line breaks that split translated text. In a data row, check whether units, signs and decimals still belong to the correct value.
 
-Inspect the same heading and nearby action during a cold font load and with the custom font blocked. If wrapping moves the action or clips a label, select a closer local fallback. When the stack supports font metric overrides, fit its size and line metrics to the actual face. Check the rendered fallback and loaded state with zoom and real text.
+Inspect the same heading and nearby action during a cold font load and with the custom font blocked. If wrapping moves the action or clips a label, select a closer local fallback. When appropriate for the supported browsers, `font-size-adjust` can improve apparent size; font-face metric overrides can reduce line-box changes. Neither guarantees identical line breaks. Compare the rendered fallback and loaded state with zoom and real text.

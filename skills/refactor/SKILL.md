@@ -5,7 +5,7 @@ description: "Use for distinct structural work that simplifies existing code whi
 
 # Refactor
 
-Keep incidental simplification with the current owner. [Architect](../architect/SKILL.md) owns lasting boundary changes.
+Handle incidental simplification as part of the current task. Use [Architect](../architect/SKILL.md) for lasting boundary changes.
 
 ## Establish what must stay true
 

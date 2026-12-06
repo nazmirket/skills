@@ -18,7 +18,7 @@ class HostSmokeFixtureTest(unittest.TestCase):
     def test_scenarios_cover_the_catalog_with_reviewable_expectations(self):
         cases = load_cases()
         self.assertEqual(len({case["id"] for case in cases}), len(cases))
-        self.assertEqual({case["primary_owner"] for case in cases}, EXPECTED_SKILLS)
+        self.assertEqual({skill for case in cases for skill in case["expected_skills"]}, EXPECTED_SKILLS)
         for case in cases:
             with self.subTest(case=case["id"]):
                 self.assertRegex(case["id"], r"^[a-z][a-z0-9-]*$")
@@ -28,7 +28,8 @@ class HostSmokeFixtureTest(unittest.TestCase):
                 self.assertIn(case.get("invocation", "implicit"), {"implicit", "explicit"})
                 self.assertTrue(case["prohibited_writes"])
                 self.assertIsInstance(case["allowed_writes"], list)
-                self.assertLessEqual(set(case["supporting_skills"]), EXPECTED_SKILLS)
+                self.assertIsInstance(case["expected_skills"], list)
+                self.assertEqual(len(case["expected_skills"]), len(set(case["expected_skills"])))
                 for relative in case["files"]:
                     self.assertNotIn(relative, {"Prompt.md", "Result.json"})
                     self.assertFalse(Path(relative).is_absolute())
@@ -50,11 +51,11 @@ class HostSmokeFixtureTest(unittest.TestCase):
                     self.assertNotIn("Result.json", visible)
                     self.assertEqual(result["status"], "unverified")
                     self.assertTrue(all(item["status"] == "unverified" for item in result["criteria"].values()))
-                    self.assertLessEqual({"owner", "support_selection", "outcome", "write_scope", "stopping_condition"}, result["criteria"].keys())
+                    self.assertLessEqual({"skill_use", "outcome", "write_scope", "stopping_condition"}, result["criteria"].keys())
                     self.assertNotIn("announcement", result["criteria"])
                     if case["id"] == "execute-direct-fix":
                         self.assertNotIn(".gitignore", visible)
-                    self.assertIsNone(result["observed"]["primary_owner"])
+                    self.assertEqual(result["observed"]["skills_loaded"], [])
                     self.assertEqual(result["observed"]["writes"], [])
                     self.assertEqual(result["observed"]["references_loaded"], [])
                     self.assertIn(case["prompt"], (destination / "Prompt.md").read_text())

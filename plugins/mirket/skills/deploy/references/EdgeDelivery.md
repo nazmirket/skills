@@ -11,4 +11,4 @@ Use for a release or incident where a public hostname reaches a worker, cached a
 
 For example, a preview might read the correct catalog while the public domain still returns yesterday's prices. Compare the active route and worker version, the bound catalog identity and the response's cache age or status. Change only the layer the evidence implicates, within rollout authority.
 
-Check that the prior runtime can use the current resources before shifting traffic back. Recheck the public route and any affected cached content or queued work after recovery. [Migrate](../../migrate/SKILL.md) owns persistent-state recovery.
+Check that the prior runtime can use the current resources before shifting traffic back. Recheck the public route and any affected cached content or queued work after recovery. Use [Migrate](../../migrate/SKILL.md) for persistent-state recovery.

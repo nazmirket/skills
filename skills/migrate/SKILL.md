@@ -5,7 +5,7 @@ description: "Plan, rehearse or execute persistent-state changes that require se
 
 # Migrate
 
-Routine reversible edits stay with their owner. Use [Concurrent transitions](references/ConcurrentTransitions.md) when versions overlap or writes continue. [Architect](../architect/SKILL.md) owns lasting design choices, [Plan](../plan/SKILL.md) coordinates broader work and [Deploy](../deploy/SKILL.md) owns environment activation and monitoring.
+Make routine reversible edits directly. Use [Concurrent transitions](references/ConcurrentTransitions.md) when versions overlap or writes continue, [Architect](../architect/SKILL.md) for lasting design choices, [Plan](../plan/SKILL.md) for broader coordination and [Deploy](../deploy/SKILL.md) for activation and monitoring.
 
 ## Define the transition
 

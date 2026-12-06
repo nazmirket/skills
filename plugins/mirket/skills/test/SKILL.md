@@ -1,11 +1,11 @@
 ---
 name: test
-description: "Use to verify behavior, regressions or performance, interpret test results, or fill a verification gap for the task owner."
+description: "Use to verify behavior, regressions or performance, interpret test results, or fill a verification gap."
 ---
 
 # Test
 
-Task owners run known checks directly. The implementer owns product changes.
+Run known checks directly. Use this guidance when you need to choose or interpret a check or fill a gap in the evidence.
 
 ## Choose the check
 
@@ -16,10 +16,10 @@ Task owners run known checks directly. The implementer owns product changes.
 
 ## Run and report
 
-If a failure passes on retry, run one targeted diagnostic when available. Report each attempt and give further investigation to [Debug](../debug/SKILL.md) or the owner.
+If a failure passes on retry, run one targeted diagnostic when available. Report each attempt and use [Debug](../debug/SKILL.md) when further investigation is in scope.
 
 Follow the [measurement method](../execute/references/MeasuredImprovement.md) for benchmarks. A measurement-only request ends with results and limits. A speedup claim needs repeated comparable measurements.
 
 Report target, steps, input, expected and actual results. Distinguish passes, failures and unverified checks. Name a blocker's missing capability and exact remaining check. Continue available checks and honor environment and release gates.
 
-Use the [full-resolution capture standard](../design/references/tools/Screenshot.md) for visual checks. Give evidence to the owner of the result or review, such as [Audit](../audit/SKILL.md), [Design critique](../design/references/flows/Critique.md) or [Author](../author/SKILL.md).
+Use the [full-resolution capture standard](../design/references/tools/Screenshot.md) for visual checks. Reuse matching evidence in [Audit](../audit/SKILL.md), [Design critique](../design/references/flows/Critique.md) or [Author](../author/SKILL.md) reviews.

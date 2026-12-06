@@ -13,7 +13,7 @@ FILES = (
     "instructions/AGENTS.md", "instructions/CLAUDE.md", "skills/execute/LICENSE",
     "skills/design/LICENSE", "skills/design/assets/content-stress.json", "skills/design/scripts/full-page.mjs",
 )
-PATTERNS = ("references/*.md", "skills/*/SKILL.md", "skills/*/agents/openai.yaml",
+PATTERNS = ("skills/*/SKILL.md", "skills/*/agents/openai.yaml",
             "skills/*/references/*.md", "skills/design/references/*/*.md")
 
 

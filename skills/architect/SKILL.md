@@ -17,7 +17,7 @@ For a system diagram, trace a representative operation to the actor that perform
 
 ## Model threats during design
 
-Identify protected assets, affected people and who crosses each trust or data boundary. Compare exposure, safeguards and sensitive data handling. Record assumptions and tradeoffs. The human decides access, retention and sharing policy. [Audit](../audit/SKILL.md#security-and-privacy-review) owns separate assessments.
+Identify protected assets, affected people and who crosses each trust or data boundary. Compare exposure, safeguards and sensitive data handling. Record assumptions and tradeoffs. The human decides access, retention and sharing policy. Use [Audit](../audit/SKILL.md#security-and-privacy-review) to assess an existing target separately.
 
 ## Record the decision
 

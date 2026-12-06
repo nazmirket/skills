@@ -6,9 +6,13 @@ Use for shared tokens, component rules, variants, themes and guidelines that nee
 
 Keep one authoritative home for repeatable decisions. Name shared roles by the job they do, and point them at the existing values or tokens. Add a component-level override only when the exception is intentional, used and costly to express otherwise. A small site may need a handful of shared variables and native controls. Use the project's existing design system where it solves the same problem.
 
-For a reusable component, describe its job, content, sizes or variants that actually occur, and how people operate it. Specify the relevant combinations of states: an invalid field still needs a visible focus indicator; a busy focused control needs feedback without losing its place; selection must remain recognizable on hover. Explain which rule takes priority where two treatments compete. Check the component in a realistic host, with different widths, themes and inputs, before updating all callers.
-
 Document when a rule is global, when a product surface may vary it and which existing uses a change affects. Prefer a local repair over changing a global token to correct one outlier. Favor gradual adoption through representative cases over rebuilding every surface for symmetry.
+
+## Specify a reusable component
+
+- Start from the component's job. Identify its essential parts, optional content, supported variants and when to choose another control. Use existing primitives and semantic tokens where they express the same purpose. Add a variant when an actual use needs it; avoid an option for every possible visual combination.
+- Define the behavior with its presentation: accessible name, inputs, focus, defaults, state changes and recovery. Specify the combinations people encounter. An invalid field still needs visible focus, a busy control needs feedback without losing its place, and selection must remain recognizable on hover. State which treatment takes priority when they compete.
+- Inspect the component where it will be used. Check one representative caller and the tightest supported container or most demanding state. If changing a shared token or default, also check a contrasting caller, especially in the other supported theme. Keep meaningful examples in the existing story or component documentation when it helps future callers.
 
 ## Apply themes and carry identity across media
 

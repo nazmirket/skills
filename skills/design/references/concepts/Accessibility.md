@@ -13,6 +13,13 @@ Use to make content and actions perceivable and usable with the relevant inputs,
 
 For an editable combobox with a listbox popup, distinguish the active suggestion from the committed value. Exercise typing, arrow navigation, Enter to accept and Escape to dismiss. Check the expanded state and accessible option as focus moves, including implementations that keep DOM focus on the input with `aria-activedescendant`. Verify dismissal preserves the value specified by that interaction. For multi-field validation, exercise the [form recovery sequence](UX.md#review-the-whole-task).
 
-Identify the target level and scope of the project's applicable standard. For web content evaluated against WCAG 2.2 AA, normal text generally needs 4.5:1 contrast and large text 3:1. Large text here means at least 18 pt, or 14 pt bold. Apply the relevant criterion and exceptions to the actual state. Also assess non-text contrast, target size, reflow, focus obstruction and alternatives to dragging where applicable. Use platform conventions for native surfaces.
+Identify the project's target level and scope. Consult WCAG 2.2 for web success criteria and the W3C ARIA Authoring Practices for custom widgets when native controls cannot serve the task. Use platform conventions for native surfaces. When WCAG 2.2 AA applies, select the relevant checks:
+
+| Check | What to verify |
+| --- | --- |
+| Contrast | Normal text generally needs 4.5:1; large text (at least 18 pt, or 14 pt bold) needs 3:1. Required visual information for active controls and states generally needs 3:1 against adjacent colors. Measure on the rendered surface, including image backgrounds and supported themes, and apply the criterion's exceptions. |
+| Pointer targets | Aim for a comfortable hit area. Criterion 2.5.8 generally requires 24 by 24 CSS pixels or a qualifying exception such as sufficient spacing; measure the clickable area, not the icon. Prefer more room on touch where the task allows. |
+| Enlargement and reflow | Check resized text and reflow independently. Vertically scrolling content generally needs to work at a width equivalent to 320 CSS pixels without horizontal page scroll. Keep a usable local scroll area for content that needs two-dimensional layout. |
+| Focus and alternate input | Check keyboard access, visible focus that remains reachable around sticky controls, and a single-pointer alternative to dragging where required. Verify essential status and controls by accessible role and name. Test the specific assistive-technology path when making a claim about it. |
 
 Run the important path with the relevant inputs, preferences and difficult content in the actual preview. Record observed behavior and measurements. Use [Critique](../flows/Critique.md) when the request includes a design assessment. Name material gaps in assistive technology, device, state or criteria coverage.

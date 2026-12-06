@@ -28,13 +28,13 @@ Use OpenCode 2.4.1 or later. The default commit guard needs Python 3.8 or later 
 opencode plugin add github:nazmirket/skills
 ```
 
-The plugin registers all 20 skills, adds Mirket's working instructions to agent requests (including resumed sessions), and checks agent-issued Git commits before running them. Your existing `AGENTS.md` and configured instructions still apply; no manual merge is needed.
+The plugin registers all 20 skills and adds Mirket's working instructions to root and child sessions, including on resume. Those instructions require Design before an agent implements visual work or changes a user interface. Your existing `AGENTS.md` and configured instructions still apply; no manual merge is needed.
 
-Verify with `opencode plugin list` and `opencode api skill.list` against the same server. Allow up to 30 seconds for a fresh install to show `mirket`, its source and revision, and the packaged skill paths. Load `@adapt` to exercise discovery. Existing skills keep their IDs on a collision; Mirket adds `mirket-` until its ID is free. Use the ID shown by the registry when invoking a skill or setting permissions. To upgrade or remove the Git installation, run `opencode plugin update github:nazmirket/skills` or `opencode plugin remove github:nazmirket/skills`.
+Verify with `opencode plugin list` and `opencode api skill.list` against the same server and project. Check that `mirket` and its revision appear and that `mirket-design` and `mirket-execute` point to the packaged files. Ask the agent to load `mirket-design` with the native `skill` tool to test invocation. Mirket now uses the `mirket-` prefix by default. Update any explicit `@design` mentions or skill permission rules that targeted the old bare IDs. To upgrade or remove the Git installation, run `opencode plugin update github:nazmirket/skills` or `opencode plugin remove github:nazmirket/skills`.
 
 #### Configure Mirket in OpenCode
 
-Use the object form of `plugins` in your global `~/.config/opencode/opencode.json(c)` or project `opencode.json(c)`. Replace the Mirket string entry with this object and keep your other entries:
+Use the object form of `plugins` in your global `~/.config/opencode/opencode.json(c)` or project `opencode.json(c)`. For example, use the same Mirket package specifier in your project's config to enforce Design loading for its UI directories:
 
 ```jsonc
 {
@@ -43,9 +43,7 @@ Use the object form of `plugins` in your global `~/.config/opencode/opencode.jso
     {
       "package": "github:nazmirket/skills",
       "options": {
-        "skillPrefix": "mirket",
-        "instructions": true,
-        "commitGuard": true
+        "designPaths": ["src/components", "src/styles"]
       }
     }
   ]
@@ -54,10 +52,13 @@ Use the object form of `plugins` in your global `~/.config/opencode/opencode.jso
 
 | Option | Default | Effect |
 | --- | --- | --- |
-| `skillPrefix` | `""` | Adds a lowercase kebab-case prefix to Mirket's skill IDs, e.g. `mirket-adapt`. Use a unique prefix for stable IDs across projects. |
-| `instructions` | `true` | Adds the packaged working instructions and the current Execute ID. Set to `false` if you manage Mirket guidance separately. |
+| `skillPrefix` | `"mirket"` | Sets the lowercase kebab-case prefix, e.g. `team-design`. `""` uses bare IDs. Reserve the chosen namespace for Mirket; OpenCode's native source precedence applies if a project defines the exact same ID. |
+| `instructions` | `true` | Adds the packaged routing and the configured IDs for Execute and Design. Set to `false` if you manage Mirket guidance separately. |
+| `designPaths` | `[]` | Lists files or directories relative to the project root. Native `edit` actions affecting them require a successful `skill` tool load of the packaged Design in the writing session. |
 | `commitGuard` | `true` | Runs the shared guard for OpenCode's agent `shell` tool. Set to `false` to leave that tool under OpenCode's normal rules alone. |
 | `rootDelegation` | `true` | Reserves native subagent calls for the root session. Set to `false` to use OpenCode's delegation behavior alone. |
+
+Choose paths where Design should be required. The path rule applies to every native edit there, including literal edits. Project permissions still control the edit after Design loads. The gate checks the skill load; reference selection and rendered verification remain agent instructions. External editors and shell writes fall outside the native `edit` permission. A child editing a protected path loads Design in its own session.
 
 Your selected agent owns the task. It handles simple or tightly coupled changes itself. When splitting the work clearly saves time or effort, it can assign native subagents without a separate request. For example, while one child investigates an export format, another can trace its consumers. If the investigation changes an assumption about the format, the root sends the update to the second child and checks the result against the new information.
 
@@ -73,11 +74,11 @@ If your host asks you to trust hooks, [review what they do](../CONTRIBUTING.md#l
 
 Use Mirket when you want the agent to follow a repeatable workflow: diagnose a bug before fixing it, plan a substantial change, design an interface, or review a result. You can ask for an outcome in plain language or name a skill directly: “Use Mirket Debug to reproduce this failure and find its cause.”
 
-Use the plugin one request at a time. The [Codex](../instructions/AGENTS.md) and [Claude Code](../instructions/CLAUDE.md) instructions are optional if you want Mirket to guide work by default.
+The [Codex](../instructions/AGENTS.md) and [Claude Code](../instructions/CLAUDE.md) instructions are optional if you want Mirket to guide work by default.
 
 ## Philosophy
 
-- **Choose guidance for the job.** Pick one skill to own the result and follow the linked procedure for the work at hand. Add support for a distinct question or check. A small task can stay small.
+- **The root agent owns the task.** It delivers and verifies the result, including delegated work. Skills supply methods, references and checks that the agent can combine. For a broken dialog, use Debug to find the cause and Design to guide and verify the interaction repair. Routine work can proceed directly.
 - **Keep consequential choices with the human.** A request to do work and approval of a written plan are separate. Ask for decisions that affect the outcome; proceed with routine choices within the agreed scope.
 - **Verify claims with evidence.** Inspect the actual change, run checks that match the risk, and say what could not be verified. A review or hook reminder does not prove that the work was checked.
 - **Leave enough context to resume.** Keep substantial plans and handoffs in the project's [workspace records](../skills/execute/references/Workspace.md). Record settled architectural decisions in the repository's ADR location, using `.work/decisions/` when the project has none. Keep agent-generated temporary artifacts in `.work/temp/<task>/`. Keep the response focused on what happened and what comes next.
@@ -99,23 +100,25 @@ A skill is a Markdown workflow with a trigger, guidance, and sometimes more deta
 | Check the result and tidy up | [Test](../skills/test/SKILL.md), [Audit](../skills/audit/SKILL.md), [Design critique](../skills/design/references/flows/Critique.md) for visual and interaction review, [Author](../skills/author/SKILL.md) for writing review, [Clean](../skills/clean/SKILL.md) |
 | Review security and privacy or model design threats | [Audit](../skills/audit/SKILL.md#security-and-privacy-review) for findings, [Architect](../skills/architect/SKILL.md#model-threats-during-design) for design decisions |
 | Change persistent state | [Migrate](../skills/migrate/SKILL.md) |
-| Release, roll out, and operate | The task owner prepares and publishes; [Deploy](../skills/deploy/SKILL.md) activates and handles [service health and recovery](../skills/deploy/SKILL.md#operate-and-recover) |
-| Coordinate, hand off, pause, or resume work | [Plan](../skills/plan/SKILL.md#coordinate-workers) assigns separable plan work to direct workers and verifies the integrated result. [Brief](../skills/brief/SKILL.md) owns handoffs and continuity |
+| Release, roll out, and operate | [Versioned distribution](../skills/execute/references/VersionedDistribution.md) for preparation and publication; [Deploy](../skills/deploy/SKILL.md) for activation and [service health and recovery](../skills/deploy/SKILL.md#operate-and-recover) |
+| Coordinate, hand off, pause, or resume work | [Plan](../skills/plan/SKILL.md#coordinate-workers) for assignments and integration checks; [Brief](../skills/brief/SKILL.md) for handoffs and continuity |
+
+For interface work, open [Web Design](../skills/design/references/formats/WebDesign.md) before writing UI code and use its table to find the guides for the decisions, states and controls being changed. Start with the approved or existing product reference and verify the affected flow in use. See [Design Sources](DesignSources.md) for the upstream materials behind the packaged guidance.
 
 ## From a product decision to a running service
 
-Choose the owner by the requested result. These responsibilities can overlap in a project without becoming mandatory steps for every task.
+Use the guidance and evidence that fit the requested result. A task may need several of these or only a focused check.
 
-| Outcome | Owner | Evidence at the handoff |
+| Outcome | Guidance | Evidence |
 | --- | --- | --- |
-| Decide what is worth building or whether a shipped feature helped | The human, supported by Ship | User problem, observed outcomes and options |
+| Decide what is worth building or whether a shipped feature helped | Use Ship to inform the human decision | User problem, observed outcomes and options |
 | Prepare positioning and launch communications | Market | Approved offer, audience, claims and distribution plan |
 | Establish a technical approach and sequence substantial work | Architect and Plan | Boundaries, constraints, authority, acceptance and recovery criteria |
-| Implement settled requirements with no specialist owner | Execute, applying Code’s engineering practices to software changes | Working behavior, focused checks and any required review |
+| Implement settled requirements | Execute for general guidance, Code's engineering practices for software changes and Design for user-facing changes that affect the design | Working behavior, focused checks and any required review |
 | Assess security and privacy or model design threats | Audit for review, Architect for design | Trust and data boundaries, evidence about safeguards, open risks and decisions |
-| Harden an authorized target | The implementer | Verified safeguards and preserved legitimate access |
+| Harden an authorized target | Address Audit findings and verify the fix | Verified safeguards and preserved legitimate access |
 | Change schemas, data formats or persistent configuration | Migrate | Preserved meaning and access, compatible consumers, reconciled state and recovery |
-| Prepare or publish a version | The task owner | Exact artifact, packaging and upgrade checks, notes, and distribution state |
+| Prepare or publish a version | Versioned distribution | Exact artifact, packaging and upgrade checks, notes, and distribution state |
 | Roll that artifact into an environment | Deploy | Target, rollout and served-path verification, rollback or forward recovery |
 | Maintain health and respond to failure | Deploy’s operations branch | Current signals, capture and freshness where relevant, recovery and runbook |
 
@@ -150,7 +153,7 @@ Add nazmirket/skills as a Claude Code plugin marketplace, install mirket@mirket,
 Paste this into OpenCode to install Mirket.
 
 ```text opencode-setup
-Check that OpenCode is 2.4.1 or later and Python 3.8 or later is available. Run opencode plugin add github:nazmirket/skills. Verify Mirket is active with opencode plugin list and check skill IDs with opencode api skill.list. Load the packaged adapt skill and tell me which ID and path OpenCode used.
+Check that OpenCode is 2.4.1 or later and Python 3.8 or later is available. Run opencode plugin add github:nazmirket/skills. Verify Mirket is active with opencode plugin list and check skill IDs with opencode api skill.list. Use the skill tool to load mirket-design and tell me which installed path OpenCode used.
 ```
 
 ## Common questions
@@ -173,7 +176,7 @@ Yes. Mirket is free to use, modify, and redistribute, including commercially, un
 
 ### How do publication, deployment and operation differ?
 
-The task owner follows the [versioned distribution guide](../skills/execute/references/VersionedDistribution.md) to identify, check, and distribute the artifact when authorized. [Deploy](../skills/deploy/SKILL.md) activates that artifact in a specific environment and verifies the served behavior. Its [operations branch](../skills/deploy/SKILL.md#operate-and-recover) covers ongoing health, incidents, and recovery. [Migrate](../skills/migrate/SKILL.md) handles persistent state. [Audit](../skills/audit/SKILL.md#security-and-privacy-review) supplies security and privacy findings when needed.
+Follow the [versioned distribution guide](../skills/execute/references/VersionedDistribution.md) to identify, check, and distribute the artifact when authorized. Use [Deploy](../skills/deploy/SKILL.md) to activate that artifact in a specific environment and verify served behavior. Its [operations branch](../skills/deploy/SKILL.md#operate-and-recover) covers ongoing health, incidents, and recovery. Use [Migrate](../skills/migrate/SKILL.md) for persistent state and [Audit](../skills/audit/SKILL.md#security-and-privacy-review) for security and privacy findings when needed.
 
 ### How do I verify an update is actually in use?
 

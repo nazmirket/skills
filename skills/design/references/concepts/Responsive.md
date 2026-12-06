@@ -12,6 +12,8 @@ Inspect the narrow, wide and first awkward intermediate view, plus any important
 
 Start with fluid sizing and wrapping. Add a breakpoint where content or interaction actually breaks. A component placed both in a wide main column and in a narrow sidebar can respond to its own container. Check the ordinary wrapping layout when that enhancement is unavailable. Inspect visual order against reading and focus order after reflow. Keep one source of truth for behavior across sizes when possible.
 
+For overflow in a flex or grid layout, identify which item refuses to shrink before hiding anything. `min-inline-size: 0` can let a flex child wrap appropriately; a grid track that should shrink below its content may need `minmax(0, 1fr)`. Keep important identifiers available in full. Wrap or expose the value through keyboard- and touch-accessible detail instead of clipping it out of reach. Check with the actual container and text, including a label longer than the examples.
+
 ## Check mixed-direction content
 
 Set the document's language and base direction separately. On the web, give an Arabic page `lang="ar" dir="rtl"`, use logical start and end spacing, and isolate embedded identifiers from neighboring text. An invoice can wrap a known Latin SKU in `<bdi dir="ltr">AB-12</bdi>`. For a customer note whose direction is unknown, `dir="auto"` lets the first strong character establish its direction.

@@ -1,6 +1,6 @@
 # Measure an improvement
 
-Use for a measurement request or an authorized improvement to latency, throughput, memory, resource use, or another measurable outcome. [Test](../../test/SKILL.md) owns measurement-only requests. An implementer can run a known benchmark and correctness checks directly; bring in Test when the comparison needs separate expertise. If the cause of a slowdown is unknown, start with [Debug](../../debug/SKILL.md).
+Use for a measurement request or an authorized improvement to latency, throughput, memory, resource use, or another measurable outcome. Run a known benchmark and correctness checks directly. Use [Test](../../test/SKILL.md) to design a comparison or fill an evidence gap. If the cause of a slowdown is unknown, start with [Debug](../../debug/SKILL.md).
 
 1. Define the metric, target or acceptable tradeoff, representative workload, and correctness guardrails. A baseline measurement can proceed without a target. Ask about a missing threshold when it changes the acceptance decision. Keep load, profiling and data use within the authorized environment.
 2. Establish a reproducible baseline or use a documented comparable one. Record the code revision or worktree state, workload and data size, environment, run method and relevant conditions (such as warmup, caching or concurrent load). Sample enough to distinguish a useful change from run-to-run noise.

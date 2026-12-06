@@ -21,4 +21,4 @@ Treat inferred preferences as leads. A correction becomes a project default when
 
 ## Hand off the finding
 
-Stop when the requested facts, constraints and gaps are clear. Give [Debug](../debug/SKILL.md) expected and observed behavior or [Architect](../architect/SKILL.md) the affected boundaries and friction. Report material changes to the approach and continue authorized work under its owner.
+Stop a project orientation when the requested facts, constraints and gaps are clear. Reuse expected and observed behavior when applying [Debug](../debug/SKILL.md), or affected boundaries when applying [Architect](../architect/SKILL.md). Report changes that affect the approach and continue authorized work.

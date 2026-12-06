@@ -5,7 +5,7 @@ description: "Use to choose a tool or format, or to assess whether a working cho
 
 # Equip
 
-Equip owns the recommendation to keep, adjust, pilot or replace a tool or format. [Search](../search/SKILL.md) supplies external evidence, [Debug](../debug/SKILL.md) investigates incorrect behavior and [Architect](../architect/SKILL.md) decides shared abstractions.
+Use this workflow to recommend keeping, adjusting, piloting or replacing a tool or format. Use [Search](../search/SKILL.md) for external evidence, [Debug](../debug/SKILL.md) for incorrect behavior and [Architect](../architect/SKILL.md) to compare shared abstractions.
 
 ## Check fit
 

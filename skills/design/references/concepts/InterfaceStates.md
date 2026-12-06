@@ -1,0 +1,17 @@
+# Interface states and recovery
+
+Use when a user action can wait, fail, produce no results, or change what the user is allowed to do. Design the transitions that actually occur. Start from the application contract: what the user requested, what the system is processing, what the system persisted, and what the user can do next.
+
+| State or transition | Expose in the interface | Exercise in the real path |
+| --- | --- | --- |
+| First use or empty collection | Describe what belongs here and the next authorized action. Leave navigation and relevant help available. | Open with no records and act, or verify the read-only explanation when adding is unavailable. |
+| Nothing matches | Keep the query and filters visible. Show the difference between zero matches and an empty collection, and offer a practical way to clear or adjust criteria. | Filter to zero, change a criterion, then recover the results without losing useful context. |
+| Initial load or refresh | Use a placeholder only if it represents the shape of the content. During refresh, keep still-useful data and controls stable where safe; label stale data that could affect a decision. | Delay the response and observe what is still usable. Make a second request and verify a late first result cannot replace the newer one. |
+| Pending write and success | Show what is being submitted and prevent accidental duplicates. Report success only when the operation is confirmed, or label an optimistic change as pending. Give feedback where the action started and keep it available for the time it matters. | Submit twice under a delay. Verify the real saved outcome, final focus and message. A visual spinner alone does not show success. |
+| Validation or failed request | Explain what failed and how to proceed. Preserve valid input, filters and position when safe. Prefer a nearby retry or correction over a disappearing toast. If a batch partially succeeds, show which items succeeded and retry only what remains where supported. | Force the error, correct or retry, and check the values, focus and outcome. Verify recovery leaves no stale error. |
+| Denied, expired or unavailable | Explain the known reason and available alternatives. Keep promises and guidance within the user's access. | Open as the affected person, or in a fixture that represents the restriction. Verify the alternative if there is one. |
+| Destructive or hard to undo | Show the actual target and consequence before commitment. Offer undo only when the operation can actually be reversed. | Cancel once, then use an authorized test record to verify the changed result and subsequent focus. |
+
+Pair visible feedback with accessible state. Keep valid values and a meaningful focus target across transitions. Use a polite status announcement for meaningful async results when focus does not already convey them. Reserve assertive announcements for urgent information; repeated callouts on every input can obscure the task. Use visible labels or symbols alongside color. Test pending and error with the keyboard and relevant assistive technology when the claim depends on it. Use [Accessibility](Accessibility.md) for details.
+
+For example, saving a shipping address might keep the entered values and label the action as pending, then show a field error after a server rejection. Correction should not clear the other values or move focus to the start unexpectedly. Check the pending, rejected and saved states on that route; a separate page or full state inventory is only useful where it answers another question.

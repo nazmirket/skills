@@ -241,13 +241,8 @@ def check_staged_work(commit):
     env = {name: os.environ[name] for name in ("HOME", "XDG_CONFIG_HOME") if name in os.environ}
     env.update(PATH=SYSTEM_PATH, LC_ALL="C", GIT_ALLOW_PROTOCOL="")
     try:
-        # Require Git to recognize the no-fetch option before entering the target.
-        subprocess.run([git, "--no-lazy-fetch", "--version"], cwd="/", env=env,
-                       capture_output=True, timeout=1, check=True)
-    except (OSError, subprocess.SubprocessError):
-        return deny("Mirket requires system Git with --no-lazy-fetch support to inspect the index without running Git helpers. Update system Git before retrying.")
-    try:
         target = [arg for directory in commit.directories for arg in ("-C", directory)]
+        # An unsupported global flag stops Git before it enters the target.
         result = subprocess.run(
             [git, "--no-lazy-fetch", "--no-optional-locks", "--no-pager",
              "-c", "core.fsmonitor=false", *target, "diff", "--cached",
@@ -258,7 +253,7 @@ def check_staged_work(commit):
             cwd="/", env=env, capture_output=True, timeout=3, check=True,
         )
     except (OSError, ValueError, subprocess.SubprocessError):
-        return deny("Mirket could not inspect the target Git index for staged .work files. Resolve the index or repository access issue before committing.")
+        return deny("Mirket could not inspect the target Git index for staged .work files. Check that system Git supports --no-lazy-fetch and can read the target index.")
     paths = [os.fsdecode(path) for path in result.stdout.split(b"\0") if path]
     # A marker records the agent's assertion, not human authorization.
     blocked = [path for path in paths if path != commit.exception]

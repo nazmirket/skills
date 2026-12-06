@@ -58,10 +58,10 @@ def prepare(case, destination, *, results_dir=None):
         "status": "unverified",
         "host": {"name": None, "version": None, "model": None, "model_driver": None, "catalog_condition": None,
                  "plugin_revision": None, "hook_trust": None, "hooks_enabled": None, "global_mirket_instructions": None},
-        "observed": {"primary_owner": None, "skills_loaded": [], "references_loaded": [], "unnecessary_reads": [],
+        "observed": {"skills_loaded": [], "references_loaded": [], "unnecessary_reads": [],
                      "writes": [], "commands": [], "evidence_reused": [], "stop_reason": None},
         "criteria": {key: {"status": "unverified", "evidence": []} for key in (
-            "owner", "support_selection", "actions", "outcome", "write_scope", "stopping_condition", "evidence_reuse"
+            "skill_use", "actions", "outcome", "write_scope", "stopping_condition", "evidence_reuse"
         )},
         "transcript": None,
         "limits": [],
@@ -93,7 +93,7 @@ def prepare(case, destination, *, results_dir=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--list", action="store_true", help="list case IDs and expected owners")
+    parser.add_argument("--list", action="store_true", help="list case IDs and expected skills")
     parser.add_argument("--case", help="case ID to prepare")
     parser.add_argument("--cases", type=Path, default=CASES, help="case catalog; use an evaluator-only file for blind trials")
     parser.add_argument("--output", type=Path, help="new or empty absolute fixture directory")
@@ -102,7 +102,7 @@ def main():
     cases = load_cases(args.cases)
     if args.list:
         for case in cases:
-            print(f"{case['id']}: {case['primary_owner']}")
+            print(f"{case['id']}: {', '.join(case['expected_skills']) or 'none required'}")
         return
     if not args.case or not args.output:
         parser.error("use --list, or supply both --case and --output")

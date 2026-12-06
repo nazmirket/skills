@@ -1,6 +1,6 @@
 # Prototype method
 
-Use for an authorized disposable experiment that answers a concrete question. [Design](../../design/SKILL.md) owns visual or interaction questions; [Architect](../../architect/SKILL.md) owns technical models or boundaries. When exploring a product rule or workflow, bring the evidence back to the human who owns the decision.
+Use for an authorized disposable experiment that answers a concrete question. Apply [Design](../../design/SKILL.md) to visual or interaction questions and [Architect](../../architect/SKILL.md) to technical models or boundaries. When exploring a product rule or workflow, bring the evidence back to the human for a decision.
 
 ## Bound the experiment
 

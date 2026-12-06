@@ -6,6 +6,7 @@ Choose the craft guidance that answers the decision in front of you. A concept i
 
 - [Composition](Composition.md) — Hierarchy, grouping, and Bento Box.
 - [UX](UX.md) — Actions, states, feedback, and recovery.
+- [Interface States](InterfaceStates.md) — Loading, empty, pending, failure, and recovery in real flows.
 - [Journey](Journey.md) — Tasks across steps, channels, and roles.
 - [Mobile](Mobile.md) — Touch and phone-specific constraints.
 - [Responsive](Responsive.md) — Reflow, reading order and mixed-direction content.

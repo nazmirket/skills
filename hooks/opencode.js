@@ -1,22 +1,25 @@
 import { execFile } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { isAbsolute, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const skillsDirectory = fileURLToPath(new URL("../skills/", import.meta.url));
+const designDirectory = join(skillsDirectory, "design");
 const instructionsPath = fileURLToPath(new URL("../instructions/AGENTS.md", import.meta.url));
 const cleanupPath = fileURLToPath(new URL("./cleanup.py", import.meta.url));
-// Exact commands only. Shell syntax, wrappers and other inputs stay with the shared guard.
-const ordinaryReads = new Set(["pwd", "ls", "git status", "git status --short", "git status --short --branch"]);
 
-function readOptions({ skillPrefix = "", instructions = true, commitGuard = true, rootDelegation = true } = {}) {
+function readOptions({ skillPrefix = "mirket", instructions = true, commitGuard = true, rootDelegation = true, designPaths = [] } = {}) {
   if (typeof skillPrefix !== "string" || (skillPrefix !== "" && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(skillPrefix))) {
     throw new Error("Mirket option skillPrefix must be empty or lowercase kebab-case.");
   }
   if ([instructions, commitGuard, rootDelegation].some((option) => typeof option !== "boolean")) {
     throw new Error("Mirket options instructions, commitGuard and rootDelegation must be booleans.");
   }
-  return { skillPrefix, instructions, commitGuard, rootDelegation };
+  if (!Array.isArray(designPaths) || designPaths.some((path) =>
+    typeof path !== "string" || !path.trim() || isAbsolute(path) || path.split(/[\\/]/).includes("..") || resolve("/", path) === resolve("/"))) {
+    throw new Error("Mirket option designPaths must list project-relative files or directories below the project root.");
+  }
+  return { skillPrefix, instructions, commitGuard, rootDelegation, designPaths };
 }
 
 async function sessionRole(session, sessionID) {
@@ -29,15 +32,7 @@ async function sessionRole(session, sessionID) {
   return "unknown";
 }
 
-const delegationGuidance = {
-  root: [
-    "You own the user's task and the final answer. Do simple or tightly coupled work directly. Reassess as the task changes. Within host permissions, use the native subagent tool without waiting to be asked when splitting work clearly saves time or effort, including the cost of coordination and verification.",
-    "Give each child a purpose, scope, allowed actions and acceptance check. Run independent assignments concurrently when useful. Match model and effort to quality: use strong reasoning for creative or judgment-heavy work and lighter settings for mechanical work with reliable checks. When the host does not permit an override, choose a capable existing worker or keep the work yourself.",
-    "Coordinate all children yourself. Relay changed facts or interfaces to affected children, and follow up in the same session for corrections. Verify each deliverable before retiring its assignment. Verify the integrated outcome before answering the user.",
-  ].join("\n"),
-  child: "You are a subagent working for the parent session. Complete only your assigned work. Report results, evidence, blockers and changes that affect other work only to the parent. Never contact peers or delegate. After reporting, stop and await any correction from the parent. Your assignment ends once the parent verifies it.",
-  unknown: "Session ancestry could not be verified. Continue the work in this session without delegating.",
-};
+const delegationGuidance = "Work directly unless a bounded native subagent assignment saves time or improves evidence. Match worker capability to the assignment, give each child a scope and acceptance check, coordinate changes and verify its result. If you are a child session, work only on your assignment, report to the parent and wait for corrections. Only the root can delegate.";
 
 function loadSkills() {
   return readdirSync(skillsDirectory, { withFileTypes: true })
@@ -75,7 +70,9 @@ function checkCommit(command, signal) {
 
 function guardShell(execute) {
   return async (input, context) => {
-    if (ordinaryReads.has(input.command)) return execute(input, context);
+    // The shared lexer can assemble the literal tokens by removing quotes, escapes and line continuations.
+    const literal = input.command.replace(/['"\\\n]/g, "");
+    if (!literal.includes("git") || !literal.includes("commit")) return execute(input, context);
     const { hookSpecificOutput, systemMessage } = await checkCommit(input.command, context.signal);
     if (hookSpecificOutput?.permissionDecision === "deny") {
       throw new Error(hookSpecificOutput.permissionDecisionReason);
@@ -90,40 +87,44 @@ function guardShell(execute) {
   };
 }
 
+async function loadedDesign(session, sessionID, designID) {
+  try {
+    const data = await session.context({ sessionID });
+    return data.some((message) => message.type === "assistant" && message.content.some((part) =>
+      part.type === "tool" && part.name === "skill" && part.state.status === "completed" &&
+      part.state.input.id === designID && part.state.metadata?.directory === designDirectory));
+  } catch {
+    return false;
+  }
+}
+
 export default {
   id: "mirket",
   async setup(ctx) {
-    const { event, skill, session, tool } = ctx;
-    const options = readOptions(ctx.options);
-    const { skillPrefix, instructions, commitGuard } = options;
-    const executePath = join(skillsDirectory, "execute", "SKILL.md");
+    const { skill, session, tool } = ctx;
+    const { skillPrefix, instructions, commitGuard, rootDelegation, designPaths } = readOptions(ctx.options);
+    const skillID = (id) => skillPrefix ? `${skillPrefix}-${id}` : id;
+    const designID = skillID("design");
     const catalog = loadSkills();
-    const catalogPaths = new Set(catalog.map((entry) => entry.path));
-    let occupied = new Set();
 
     await skill.transform((editor) => {
       for (const entry of catalog) {
-        let id = skillPrefix ? `${skillPrefix}-${entry.id}` : entry.id;
-        let existing = editor.get(id);
-        while (occupied.has(id) || (existing && existing.path !== entry.path)) {
-          id = `mirket-${id}`;
-          existing = editor.get(id);
+        const id = skillID(entry.id);
+        if (!editor.get(id)) {
+          const name = `Mirket ${entry.name[0].toUpperCase()}${entry.name.slice(1)}`;
+          editor.add({ ...entry, id, name });
         }
-        if (!existing) editor.add(id === entry.id ? entry : { ...entry, id, name: id });
       }
     });
 
     if (instructions) {
       const guidance = readFileSync(instructionsPath, "utf8").trim()
-        .replace("`skills/execute/SKILL.md`", "Execute skill");
-      await session.hook("context", async (request) => {
-        // Transforms can replay or be overridden; resolve against the current registry.
-        const { data } = await skill.list();
-        const execute = data.find((entry) => entry.path === executePath);
-        const invocation = execute
-          ? `In OpenCode, load Mirket Execute with the \`skill\` tool using ID \`${execute.id}\` when needed. Respect OpenCode's skill permissions and approval prompts.`
-          : "Mirket Execute is unavailable in OpenCode's skill registry.";
-        request.system.push({ type: "text", text: `${guidance}\n\n${invocation}` });
+        .replace("`skills/execute/SKILL.md`", `\`${skillID("execute")}\``)
+        .replace("`skills/design/SKILL.md`", `\`${designID}\``);
+      const invocation = "In OpenCode, load skills with the native `skill` tool and respect its permissions.";
+      const text = [guidance, invocation, ...(rootDelegation ? [delegationGuidance] : [])].join("\n\n");
+      await session.hook("context", (request) => {
+        request.system.push({ type: "text", text });
       });
     }
 
@@ -135,47 +136,25 @@ export default {
       });
     }
 
-    if (options.rootDelegation) {
-      await session.hook("context", async (request) => {
-        if (!instructions && !request.tools.subagent) return;
-        const role = await sessionRole(session, request.sessionID);
-        if (role !== "root") delete request.tools.subagent;
-        if (instructions) request.system.push({ type: "text", text: delegationGuidance[role] });
-      });
+    if (rootDelegation || designPaths.length) {
+      const designRoots = designPaths.map((path) => resolve(ctx.location.project.directory, path));
       await ctx.permission.hook("evaluate", async (check) => {
-        if (check.action !== "subagent") return;
-        const role = await sessionRole(session, check.sessionID);
-        if (role !== "root") {
+        if (rootDelegation && check.action === "subagent") {
+          const role = await sessionRole(session, check.sessionID);
+          if (role === "root") return;
           check.effect = "deny";
-          check.message = role === "child" ? "Only the root session can delegate. Report the remaining work to the parent." : delegationGuidance.unknown;
+          check.message = role === "child"
+            ? "Only the root session can delegate. Report the remaining work to the parent."
+            : "Session ancestry could not be verified. Continue without delegating.";
+        } else if (designRoots.length && check.action === "edit" && check.resources.some((resource) => {
+          const target = resolve(ctx.location.directory, resource);
+          return designRoots.some((root) => target === root || target.startsWith(root + sep));
+        })) {
+          if (await loadedDesign(session, check.sessionID, designID)) return;
+          check.effect = "deny";
+          check.message = `Load the packaged \`${designID}\` with the skill tool and use its relevant reference before editing this design path.`;
         }
       });
     }
-
-    // OpenCode's configured skill sources run after external plugin transforms.
-    // Reconcile against the completed registry, including later config reloads.
-    const watcher = new AbortController();
-    const watchSkills = async () => {
-      let reloadPending = false;
-      for await (const _ of event.subscribe({ types: ["skill.updated"], signal: watcher.signal })) {
-        try {
-          const { data } = await skill.list();
-          if (watcher.signal.aborted) return;
-          const current = new Set(data.filter((entry) => !catalogPaths.has(entry.path)).map((entry) => entry.id));
-          if (!reloadPending && current.size === occupied.size && [...current].every((id) => occupied.has(id))) continue;
-          occupied = current;
-          // A rejected reload is retried on the next update, even if the IDs match.
-          reloadPending = true;
-          await skill.reload();
-          reloadPending = false;
-        } catch (error) {
-          if (!watcher.signal.aborted) console.error("Mirket could not reconcile OpenCode skill IDs:", error);
-        }
-      }
-    };
-    void watchSkills().catch((error) => {
-      if (!watcher.signal.aborted) console.error("Mirket could not reconcile OpenCode skill IDs:", error);
-    });
-    return () => watcher.abort();
   },
 };

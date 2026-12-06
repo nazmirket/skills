@@ -9,7 +9,8 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 HOOKS = ROOT / "hooks"
 EXECUTE = HOOKS / "execute.py"
-SKILL = ROOT / "skills/execute/SKILL.md"
+EXECUTE_SKILL = ROOT / "skills/execute/SKILL.md"
+DESIGN_SKILL = ROOT / "skills/design/SKILL.md"
 
 
 def invoke(payload):
@@ -30,14 +31,17 @@ class ExecuteHookTest(unittest.TestCase):
         self.assertNotIn("UserPromptSubmit", hooks)
 
     def test_session_context_points_to_installed_guidance(self):
-        self.assertTrue(SKILL.is_file())
+        self.assertTrue(EXECUTE_SKILL.is_file())
+        self.assertTrue(DESIGN_SKILL.is_file())
         for source in ("startup", "resume", "compact"):
             with self.subTest(source=source):
                 output = invoke({"hook_event_name": "SessionStart", "source": source})["hookSpecificOutput"]
                 self.assertEqual(output["hookEventName"], "SessionStart")
                 context = output["additionalContext"]
-                self.assertIn(str(SKILL), context)
-                self.assertLess(len(context) - len(str(SKILL)), 160)
+                self.assertIn("The root agent owns the task", context)
+                self.assertIn(str(EXECUTE_SKILL), context)
+                self.assertIn(f"load Design ({DESIGN_SKILL}) and read the applicable guide before editing", context)
+                self.assertLess(len(context) - len(str(EXECUTE_SKILL)) - len(str(DESIGN_SKILL)), 200)
 
     def test_unknown_or_invalid_events_have_no_effect(self):
         for payload in ("", "{", [], {"hook_event_name": "Stop"},

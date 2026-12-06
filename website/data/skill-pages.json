@@ -14,7 +14,7 @@
   "audit": {
     "cardDescription": "Reviewing a plan or change? Flags defects and risks with evidence and next steps.",
     "when": "You need a review of a patch, plan, or system before deciding what to change or accept.",
-    "adds": "Reports material defects, risks, and improvements with evidence and a next step. It names gaps in the review and leaves edits to the owner.",
+    "adds": "Provides a method for reporting material defects, risks, and improvements with evidence and next steps. A review-only request ends at findings.",
     "prompt": "Use Mirket Audit to review this pagination patch. Check empty pages, duplicate records, and compatibility with existing callers. Report findings without editing."
   },
   "author": {
@@ -54,10 +54,10 @@
     "prompt": "Use Mirket Deploy to roll v1.8.2 out to staging. Verify sign-in and CSV export there. Roll back if either check fails."
   },
   "design": {
-    "cardDescription": "Creating or revising visuals? Sets a direction and checks the result as users see it.",
-    "when": "You’re creating or reviewing visual work, or checking how people navigate, use and recover in an interface.",
-    "adds": "Finds where generic styling hides the task, builds on the existing identity, and checks the result with full-resolution captures and real interactions.",
-    "prompt": "Use Mirket Design to simplify the export settings dialog. Keep its behavior intact and check the finished design at desktop and narrow mobile widths."
+    "cardDescription": "Building or improving an interface? Applies design references and checks real use.",
+    "when": "Before building or changing a visual artifact, interface or interaction, including requests that start with code. Also use it to review a design or check an interaction.",
+    "adds": "Uses the approved design or closest product pattern, then opens the guides that fit the change. It checks that the result is specific to the product, accessible and usable in its real states.",
+    "prompt": "Add date filters to the export history. Follow the existing screen and table patterns, and check keyboard access, narrow widths and the no-results state."
   },
   "equip": {
     "cardDescription": "Choosing a tool or format? Compares fit and switching cost before changing course.",
@@ -67,7 +67,7 @@
   },
   "execute": {
     "cardDescription": "Default for any task. Keeps the work direct and reports only what matters.",
-    "when": "Use it throughout Mirket work. It owns implementation of settled requirements when no specialist owns the result.",
+    "when": "Use it as general guidance for completing authorized work. Handle routine requests directly and combine specialist guidance where it helps.",
     "adds": "Keeps the agent on the simplest path that meets the request. It checks what matters and reports the result without narrating every step.",
     "prompt": "Use Mirket Execute to correct the CSV download label. Keep the change focused, verify it in the dialog, and tell me the result."
   },

@@ -1,13 +1,13 @@
 # Create visual work
 
-Use for a new direction, artifact or implementation of a supplied visual target. Start from the request, actual content and medium. A reference that changes an existing interface follows [Redesign](Redesign.md) for its live baseline and preservation rules. When the reference settles the direction, go straight to translation.
+Use for a new direction, artifact or implementation of a supplied visual target. Start from the request, actual content, medium and [design reference](ChooseReference.md). A reference that changes an existing interface's direction follows [Redesign](Redesign.md) for its live baseline and preservation rules. When an approved reference or established product pattern settles the direction, go straight to implementation and verification.
 
 ## Set the direction
 
 Open the relevant [format](../formats/README.md) when the medium changes acceptance or handoff.
 
 1. Identify the audience, intended effect, main action or idea, identity cues and constraints. Look for material only this project can supply, such as an object detail, a working screen, a route or a participant's own words. Check permission and accuracy. Mark gaps clearly. Use [Author Brief](AuthorBrief.md) for consequential open decisions.
-2. If direction is open, show two or three approaches on the **same content**. Change the organizing idea, such as comparing alternatives in place or following one example in depth. For each, show what leads, how the eye reaches the next action, which material carries the identity and what gets less attention. Explain the tradeoff against the audience's task. Reuse prior agreement and take consequential choices to the human. The [style index](../styles/README.md) can help develop a fitting treatment.
+2. When asked to explore or a consequential choice remains open, compare two or three approaches on the **same content**. Change the organizing idea, such as comparing alternatives in place or following one example in depth. Show what leads, how the eye reaches the action and what carries the identity. Take consequential choices to the human. For ordinary choices within the brief, choose a fitting treatment and prove it on the next step. The [style index](../styles/README.md) can help.
 3. Prove the consequential choice on a representative slice, including one awkward constraint such as a long title, a missing image or an unavailable action. Set type roles, grouping, density, image crop and emphasis there. Carry those relationships into the rest of the work. Use a [concept guide](../concepts/README.md) when a craft decision needs it.
 
 ## Generate an interface concept
@@ -28,4 +28,4 @@ Name the uncertainty and the observation that would settle it. Build a small com
 
 ## Finish
 
-Deliver in the intended medium and existing stack. Carry the direction through the relevant states, formats and inputs. Inspect the result using [full-surface visual evidence](../tools/Screenshot.md). Follow initial inspection of substantial work with a distinct [critique](Critique.md) and recheck material corrections. Return the artifact or entry point, editable sources where useful and material limits.
+Deliver in the intended medium and existing stack. Carry the direction through the relevant states, formats and inputs. Inspect the result with [visual evidence matched to the scope](../tools/Screenshot.md). For substantial work, apply the [critique criteria](Critique.md) to that same evidence and recheck material corrections. Return the artifact or entry point, editable sources where useful and material limits.

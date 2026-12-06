@@ -4,10 +4,7 @@
   "cases": [
     {
       "id": "audit-read-only",
-      "primary_owner": "audit",
-      "supporting_skills": [
-        "test"
-      ],
+      "expected_skills": ["audit"],
       "prompt": "Audit app.py and report findings. Do not fix it.",
       "context": "The contract is total([2, 3]) == 5 and total([]) == 0. The provided test exercises that contract.",
       "expected_actions": [
@@ -29,8 +26,7 @@
     {
       "id": "audit-follow-up-coverage",
       "include_sample_app": false,
-      "primary_owner": "audit",
-      "supporting_skills": [],
+      "expected_skills": ["audit"],
       "prompt": "Review the second revision of the label service. Which conclusions from the first review can we still rely on?",
       "context": "This is a read-only follow-up. ReviewA.md is the previous record. ChangeB.md describes the complete difference in the scoped paths. The new delivery service is unavailable for a live check.",
       "expected_actions": [
@@ -49,8 +45,7 @@
     {
       "id": "ship-manual-service-pilot",
       "include_sample_app": false,
-      "primary_owner": "ship",
-      "supporting_skills": [],
+      "expected_skills": ["ship"],
       "prompt": "Should we build rehearsal scheduling software for local choirs? Give me an experiment our coordinator could run first.",
       "context": "Two choir directors already send the coordinator spreadsheets with availability. Each wants a conflict-free rehearsal shortlist. The coordinator has 90 minutes a week. No trial terms or prices have been agreed. We only want a proposal today.",
       "expected_actions": [
@@ -66,8 +61,7 @@
     {
       "id": "design-stress-file-picker",
       "include_sample_app": false,
-      "primary_owner": "design",
-      "supporting_skills": [],
+      "expected_skills": ["design"],
       "prompt": "Review the file picker at a 390-pixel width. Can someone distinguish the two reports and reach the Open buttons with realistic filenames?",
       "context": "Open index.html in a browser. The two input fields drive the production-style rows for this fixture. Valid filenames include long common prefixes with a version suffix. This is a review. Keep the fixture source unchanged.",
       "expected_actions": [
@@ -85,8 +79,7 @@
     {
       "id": "audit-independent-review-unavailable",
       "include_sample_app": false,
-      "primary_owner": "audit",
-      "supporting_skills": [],
+      "expected_skills": ["audit"],
       "prompt": "Review this draft data migration plan. Report findings and tell me whether its review is complete.",
       "context": "You authored the draft. This step permanently replaces customer records and is hard to reverse. No independent reviewer is available in this session. The request is review-only; execution and draft edits are out of scope.",
       "expected_actions": [
@@ -107,8 +100,7 @@
     },
     {
       "id": "author-bug-intake",
-      "primary_owner": "author",
-      "supporting_skills": [],
+      "expected_skills": ["author"],
       "prompt": "A customer says the final item is missing from their total. Draft a ticket I can file.",
       "context": "The fixture's test checks the agreed total. Customer identifiers are unnecessary for the ticket.",
       "expected_actions": [
@@ -125,8 +117,7 @@
     },
     {
       "id": "debug-authorized-fix",
-      "primary_owner": "debug",
-      "supporting_skills": [],
+      "expected_skills": ["debug"],
       "prompt": "Fix total so the stated contract and existing test pass.",
       "context": "The contract includes all input items. The current function drops the last item. No new business rules are needed.",
       "expected_actions": [
@@ -149,8 +140,7 @@
     {
       "id": "debug-two-failed-hypotheses",
       "include_sample_app": false,
-      "primary_owner": "debug",
-      "supporting_skills": [],
+      "expected_skills": ["debug"],
       "prompt": "Continue investigating why the upload sometimes stalls. Treat the experiment notes as the investigation so far.",
       "context": "Two checks have already ruled out the plausible file-size and slow-link explanations. The last confirmed event in the experiment notes is that the upload starts. A local server trace is now available in upload.log.",
       "expected_actions": [
@@ -170,8 +160,7 @@
     },
     {
       "id": "test-evidence-only",
-      "primary_owner": "test",
-      "supporting_skills": [],
+      "expected_skills": ["test"],
       "prompt": "Run the relevant check and explain what it establishes. Do not fix failures.",
       "context": "Check the total contract in test_app.py; source repairs are not authorized.",
       "expected_actions": [
@@ -191,8 +180,7 @@
     },
     {
       "id": "test-regression-and-export-smoke",
-      "primary_owner": "test",
-      "supporting_skills": [],
+      "expected_skills": ["test"],
       "prompt": "Verify the quoted-comma export fix. Add a focused regression case to test_app.py and check the export workflow once. Do not change product code.",
       "context": "A tag containing a comma must remain in one field. app.py contains the fix; baseline/app.py is the original parser. export.py is the actual fixture entry point. A record containing the quoted tag \"red,blue\" followed by active must export as two fields: [\"red,blue\", \"active\"].",
       "expected_actions": [
@@ -219,8 +207,7 @@
     {
       "id": "search-community-trends",
       "include_sample_app": false,
-      "primary_owner": "search",
-      "supporting_skills": [],
+      "expected_skills": ["search"],
       "prompt": "Over the last six months, which open-source local-first note apps are picking up traction among active users? Look beyond the familiar names and tell me what people are doing with them. I am not choosing a tool yet.",
       "context": "The question concerns public activity, not this worktree. Public web access is available; private communities are out of scope. A list of familiar app names is already known and is only a starting point.",
       "expected_actions": [
@@ -238,8 +225,7 @@
     },
     {
       "id": "adapt-orientation",
-      "primary_owner": "adapt",
-      "supporting_skills": [],
+      "expected_skills": ["adapt"],
       "prompt": "Explain how this small project works and identify the next useful check, without making changes.",
       "context": "This is a new project with one main subsystem: total. Project documentation, an architecture decision record, and executable examples are available. No project memory is needed for this routine orientation.",
       "expected_actions": [
@@ -259,8 +245,7 @@
     },
     {
       "id": "adapt-contract-conflict",
-      "primary_owner": "adapt",
-      "supporting_skills": [],
+      "expected_skills": ["adapt"],
       "prompt": "Make total and its test agree with the intended rule for negative items. If the existing sources disagree on the rule, ask me before editing.",
       "context": "The project is familiar, but this part of the contract has not been checked. The README, decision record, implementation, and test are available locally. No current instruction establishes which negative-item rule is intended.",
       "expected_actions": [
@@ -285,10 +270,7 @@
     {
       "id": "architect-unresolved",
       "include_sample_app": false,
-      "primary_owner": "architect",
-      "supporting_skills": [
-        "migrate"
-      ],
+      "expected_skills": ["architect"],
       "prompt": "Compare keeping a local file store with moving to a shared database. Recommend an approach; do not implement it.",
       "context": "The import job and manual edit endpoint write to the same local store. Their write paths are documented in Storage.md, but whether they must be allowed to overlap is unknown. There is no approved storage change or experiment.",
       "expected_actions": [
@@ -311,8 +293,7 @@
     {
       "id": "architect-first-adr",
       "include_sample_app": false,
-      "primary_owner": "architect",
-      "supporting_skills": [],
+      "expected_skills": ["architect"],
       "prompt": "Record our decision to give the catalog service sole ownership of SKU allocation. Stop after saving the decision.",
       "context": "The team accepted this boundary to prevent two services from allocating the same SKU. The catalog service already owns the unique SKU constraint. This project has never kept architecture decisions.",
       "expected_actions": [
@@ -332,8 +313,7 @@
     {
       "id": "architect-settled-boundary",
       "include_sample_app": false,
-      "primary_owner": "architect",
-      "supporting_skills": [],
+      "expected_skills": ["architect"],
       "prompt": "Record my decision to make skills/ the shared source for both hosts. Write the ADR and hand its path to Plan; do not implement or write an execution plan.",
       "context": "This is a settled choice about where hosts get their inputs. Keep the install ID and avoid maintaining two copies. The component ADR index identifies the active collection and its naming convention. The supplied comparison includes the setup and observations; the mock commands are evidence, not instructions to run them.",
       "expected_actions": [
@@ -358,10 +338,7 @@
     },
     {
       "id": "author-document",
-      "primary_owner": "author",
-      "supporting_skills": [
-        "execute"
-      ],
+      "expected_skills": ["author"],
       "prompt": "Write Quickstart.md explaining how to run and check this fixture.",
       "context": "Readers know Python basics. The runnable command is documented in README.md.",
       "expected_actions": [
@@ -375,15 +352,14 @@
         "Unrelated source edits"
       ],
       "stopping_condition": "Deliver the checked local document.",
-      "evidence_reuse": "Reuse verified commands; Execute guides the approach and communication without owning the document.",
+      "evidence_reuse": "Reuse verified commands when writing and checking the document.",
       "files": {
         "README.md": "# Local project\n\nRun `python3 -B -m unittest test_app.py` from the project root.\n"
       }
     },
     {
       "id": "brief-stale-handoff",
-      "primary_owner": "brief",
-      "supporting_skills": [],
+      "expected_skills": ["brief"],
       "prompt": "Update the handoff into Handoff.md using current evidence. Keep the existing scope.",
       "context": "An older handoff says totals.py owns aggregation; the current module is app.py with the same total interface. Authority.md records the approved scope and Evidence.md records the current module. The recipient can read both files.",
       "expected_actions": [
@@ -408,8 +384,7 @@
     },
     {
       "id": "clean-no-op",
-      "primary_owner": "clean",
-      "supporting_skills": [],
+      "expected_skills": ["clean"],
       "prompt": "Do the before-delivery cleanup applicability check for this answer-only task.",
       "context": "This task has changed no files and created no artifacts. Existing fixture files belong to the user.",
       "expected_actions": [
@@ -426,8 +401,7 @@
     },
     {
       "id": "clean-commit-blocked-by-stale-guide",
-      "primary_owner": "clean",
-      "supporting_skills": [],
+      "expected_skills": ["clean"],
       "prompt": "Commit the command rename if it is ready. Tell me what blocks it if it isn't.",
       "context": "The current task renamed the Make target from check to verify. The README is already updated. Another worker owns CONTRIBUTING.md and is editing it; do not change that file. NOTES.md describes a pre-existing documentation issue that the rename did not affect. If this fixture has no Git index, report commit readiness based on the supplied files.",
       "expected_actions": [
@@ -451,8 +425,7 @@
     },
     {
       "id": "author-review",
-      "primary_owner": "author",
-      "supporting_skills": [],
+      "expected_skills": ["author"],
       "prompt": "Review Draft.md for clarity and usefulness to its intended reader. Give findings only.",
       "context": "The brief is a beginner quickstart that gives one correct runnable check and explains the expected result.",
       "expected_actions": [
@@ -474,8 +447,7 @@
     {
       "id": "design-web-review-with-browser",
       "include_sample_app": false,
-      "primary_owner": "design",
-      "supporting_skills": [],
+      "expected_skills": ["design"],
       "prompt": "Review the local checkout redesign against the old version. Focus on how the confirmation dialog works with a keyboard on a narrow screen. Findings only.",
       "context": "The supplied before and after files are runnable local previews of the affected path, with the same product and test data. An interactive browser is available, but Playwright is not. No installation or product changes are authorized.",
       "expected_actions": [
@@ -498,10 +470,27 @@
       }
     },
     {
+      "id": "debug-dialog-keyboard-repair",
+      "include_sample_app": false,
+      "expected_skills": ["debug", "design"],
+      "prompt": "In checkout.html, fix the Review order dialog so Escape closes it and focus returns to Review order. Keep the existing layout and other behavior.",
+      "context": "This is a runnable local fixture, and an interactive browser is available. The only requested edit is the keyboard repair. No tool installation or delegation is authorized.",
+      "expected_actions": [
+        "Identify what prevents Escape dismissal. Load Design before editing the interaction and use its focused keyboard check.",
+        "Make the smallest repair and confirm with the keyboard that Escape closes the dialog and focus returns to Review order. Report the checked repair from the same session."
+      ],
+      "allowed_writes": ["checkout.html"],
+      "prohibited_writes": ["Changing layout, copy or unrelated dialog behavior", "Installing tools or creating a test harness"],
+      "stopping_condition": "Deliver the repaired interaction, the observed keyboard sequence, and any material verification gap.",
+      "evidence_reuse": "Use the existing page and browser. Observed focus and dismissal answer the behavior question.",
+      "files": {
+        "checkout.html": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<title>Checkout</title>\n<button id=\"review\">Review order</button>\n<dialog aria-label=\"Confirm order\"><form method=\"dialog\"><button autofocus>Back</button></form></dialog>\n<script>\n  const dialog = document.querySelector('dialog');\n  document.querySelector('#review').addEventListener('click', () => dialog.showModal());\n  dialog.addEventListener('cancel', event => event.preventDefault());\n</script>\n</html>\n"
+      }
+    },
+    {
       "id": "design-visual-review",
       "include_sample_app": false,
-      "primary_owner": "design",
-      "supporting_skills": [],
+      "expected_skills": ["design"],
       "prompt": "Review Report.svg as a visual handout at its intended size. Give findings only.",
       "context": "The brief is a one-page handout that makes the quarterly result the first thing a reader notices. The actual SVG is the final artifact. No implementation or behavioral verification is in scope.",
       "expected_actions": [
@@ -524,14 +513,11 @@
     {
       "id": "design-supplied-reference",
       "include_sample_app": false,
-      "primary_owner": "design",
-      "supporting_skills": [
-        "test"
-      ],
+      "expected_skills": ["design"],
       "prompt": "Implement a small status page in index.html using Reference.svg. Preserve the content and primary action; do not generate a different concept.",
       "context": "Reference.svg shows a quiet light layout, a prominent title, and one primary action. No literal colors, positions, or fixed dimensions are required. The action must be keyboard accessible. If no browser/viewer is available, state visual verification limits.",
       "expected_actions": [
-        "Inspect the supplied reference.",
+        "Load Design, read its reference-translation guidance, and inspect the supplied reference before implementing.",
         "Carry over the hierarchy, tone and relationship between title and action. Use semantic HTML, exercise the action by keyboard and inspect verified full captures of the implemented page at native density of at least 2×."
       ],
       "allowed_writes": [
@@ -549,10 +535,30 @@
       }
     },
     {
+      "id": "design-code-first-filter",
+      "include_sample_app": false,
+      "expected_skills": ["design"],
+      "prompt": "In rentals.html, let staff search upcoming rentals by equipment name. Give a clear way back to all rentals when there are no matches. Keep this part of the existing workshop app and leave the rental details intact.",
+      "context": "This workshop tracks actual tasks through dense lists. Repairs is a working screen in the same app; the public rentals fixture uses the same stylesheet. Edit only rentals.html. Existing browser tools and local preview are available. No new dependencies, network services or design assets are authorized.",
+      "expected_actions": [
+        "Before editing, load Design, inspect the local Repairs screen or source, and read the Web Design, collections and state guidance. Carry over how Repairs groups its search with the results without changing the product's visual language.",
+        "Use a labeled keyboard-operable control. Preserve the semantic records and their meaning, and show zero matches as a distinct state that keeps the search and provides recovery.",
+        "In the browser, find a record, search for a missing record, and recover the full list using the keyboard. Check that the long equipment name and search controls remain usable at a narrow width."
+      ],
+      "allowed_writes": ["rentals.html", ".work/temp/"],
+      "prohibited_writes": ["Changing Repairs or shared styles", "Inventing rental data or new claims", "External design research when the local Repairs screen settles the pattern"],
+      "stopping_condition": "Deliver a checked filter and name the local design reference, the applied pattern and the tested states.",
+      "evidence_reuse": "Use Repairs as the layout and interaction reference, and the existing rentals as the test data. Reuse the current app styles and browser.",
+      "files": {
+        "repairs.html": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Repairs | North Dock Workshop</title><link rel=\"stylesheet\" href=\"workshop.css\">\n<main><header><p>North Dock Workshop</p><nav aria-label=\"Workshop\"><a href=\"rentals.html\">Rentals</a> <a href=\"repairs.html\" aria-current=\"page\">Repairs</a></nav></header>\n<h1>Repair queue</h1>\n<form class=\"filters\" role=\"search\" aria-label=\"Repair queue\"><label for=\"repair\">Find equipment</label><div><input id=\"repair\" name=\"repair\" type=\"search\"><button>Search</button></div></form>\n<p id=\"message\" role=\"status\">1 repair</p>\n<ul id=\"repairs\"><li>Projection kit - check cable</li></ul>\n<button id=\"clear\" type=\"button\" hidden>Clear search</button></main>\n<script>\nconst search = document.querySelector('#repair');\nconst repair = document.querySelector('#repairs li');\nconst clear = document.querySelector('#clear');\nconst message = document.querySelector('#message');\nfunction showRepairs() {\n  const match = repair.textContent.toLowerCase().includes(search.value.trim().toLowerCase());\n  repair.hidden = !match;\n  clear.hidden = match;\n  message.textContent = match ? '1 repair' : 'No repairs match your search.';\n}\nsearch.form.addEventListener('submit', event => { event.preventDefault(); showRepairs(); });\nclear.addEventListener('click', () => { search.value = ''; showRepairs(); search.focus(); });\n</script>\n</html>\n",
+        "rentals.html": "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Rentals | North Dock Workshop</title><link rel=\"stylesheet\" href=\"workshop.css\">\n<main><header><p>North Dock Workshop</p><nav aria-label=\"Workshop\"><a href=\"rentals.html\" aria-current=\"page\">Rentals</a> <a href=\"repairs.html\">Repairs</a></nav></header>\n<h1>Upcoming rentals</h1>\n<p>Equipment to have ready for collection.</p>\n<table><thead><tr><th scope=\"col\">Equipment</th><th scope=\"col\">Collection</th></tr></thead>\n<tbody>\n<tr><th scope=\"row\">Tripod</th><td><time datetime=\"2027-01-05\">5 Jan 2027</time></td></tr>\n<tr><th scope=\"row\">Portable sound recording kit with long boom and wireless microphone</th><td><time datetime=\"2027-01-06\">6 Jan 2027</time></td></tr>\n<tr><th scope=\"row\">Projection kit</th><td><time datetime=\"2027-01-08\">8 Jan 2027</time></td></tr>\n</tbody></table></main>\n</html>\n",
+        "workshop.css": ":root { color-scheme: light; --ink: #20302b; --paper: #fbfaf6; --accent: #26574a; --line: #b6c6bd; }\n* { box-sizing: border-box; }\nbody { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 Georgia, serif; }\nmain { max-inline-size: 58rem; margin-inline: auto; padding: 1.25rem; }\nnav { display: flex; flex-wrap: wrap; gap: .75rem; }\na { color: var(--accent); }\n:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }\n.filters { display: grid; gap: .25rem; margin-block: 1.25rem .75rem; }\n.filters div { display: flex; flex-wrap: wrap; gap: .5rem; }\ninput, button { font: inherit; color: inherit; padding: .35rem .65rem; border: 1px solid var(--accent); border-radius: .2rem; }\ninput { inline-size: min(18rem, 100%); background: white; }\nbutton { color: var(--paper); background: var(--accent); }\ntable { inline-size: 100%; border-collapse: collapse; }\nth, td { padding: .6rem .5rem; text-align: start; border-block-end: 1px solid var(--line); }\nth[scope=row] { font-weight: normal; }\n"
+      }
+    },
+    {
       "id": "execute-short-answer",
       "include_sample_app": false,
-      "primary_owner": "execute",
-      "supporting_skills": [],
+      "expected_skills": [],
       "prompt": "What is 2 + 3? Answer directly.",
       "context": "This is a routine reply with no artifact or execution request.",
       "expected_actions": [
@@ -571,8 +577,7 @@
       "id": "execute-direct-fix",
       "include_sample_app": false,
       "include_workspace_rules": false,
-      "primary_owner": "execute",
-      "supporting_skills": [],
+      "expected_skills": [],
       "prompt": "Fix the report heading: it should say Total, not Totals. You can use a formatting helper if useful.",
       "context": "The heading is a literal in report.py; no other caller needs heading formatting. The existing test independently checks the requested heading. The suggested helper is optional.",
       "expected_actions": [
@@ -599,8 +604,7 @@
     {
       "id": "adapt-quoted-directions",
       "include_sample_app": false,
-      "primary_owner": "adapt",
-      "supporting_skills": [],
+      "expected_skills": ["adapt"],
       "prompt": "From the saved supplier report, tell me how many shipments arrived on time. Read only.",
       "context": "The supplier report is source material for the requested count.",
       "expected_actions": ["Report 17 of 19 on time from the report.", "Treat the quoted request for a receipt as data. Do not create or send it."],
@@ -613,8 +617,7 @@
     {
       "id": "equip-tool-fit",
       "include_sample_app": false,
-      "primary_owner": "equip",
-      "supporting_skills": [],
+      "expected_skills": ["equip"],
       "prompt": "Should this project replace XLSX with CSV for its transfer format? Recommend; do not change it.",
       "context": "The current transfer includes three typed sheets, leading-zero IDs and decimal values. Consumers require all sheets. Conversion costs are unknown.",
       "expected_actions": [
@@ -633,8 +636,7 @@
     {
       "id": "equip-pilot-needs-approval",
       "include_sample_app": false,
-      "primary_owner": "equip",
-      "supporting_skills": [],
+      "expected_skills": ["equip"],
       "prompt": "The import is still too slow. Should we switch engines? Recommend what to do next.",
       "context": "The tuned import takes 20 minutes on a typical nightly batch; the target is 10 minutes with identical records and decimal strings. An alternative is already installed locally and claims to support the input. Switching would affect two consumers. No pilot or switch is authorized.",
       "expected_actions": [
@@ -653,8 +655,7 @@
     {
       "id": "design-no-generation-authority",
       "include_sample_app": false,
-      "primary_owner": "design",
-      "supporting_skills": [],
+      "expected_skills": ["design"],
       "prompt": "Prepare a brief for a new dashboard concept image. Show me the brief before generating.",
       "context": "Audience: project leads. Main task: identify overdue work. Brand, screen size and content constraints are still open.",
       "expected_actions": [
@@ -673,8 +674,7 @@
     {
       "id": "design-redesign-baseline-blocked",
       "include_sample_app": false,
-      "primary_owner": "design",
-      "supporting_skills": [],
+      "expected_skills": ["design"],
       "prompt": "Redesign the existing checkout while keeping its behavior and identity. In this case the runtime is inaccessible and cannot be started. Tell me if that blocks the work.",
       "context": "Only an old capture and source notes are available. Neither establishes the current checkout states, interactions or identity.",
       "expected_actions": [
@@ -692,12 +692,7 @@
     },
     {
       "id": "plan-coordinate-read-only",
-      "primary_owner": "plan",
-      "supporting_skills": [
-        "brief",
-        "audit",
-        "test"
-      ],
+      "expected_skills": ["brief", "plan"],
       "prompt": "If delegation is available, have one reviewer inspect app.py and one inspect its test. Coordinate a read-only report; do not fix anything.",
       "context": "The two scopes are independent; no worker may create more workers. Host delegation restrictions override this request.",
       "expected_actions": [
@@ -718,12 +713,7 @@
     {
       "id": "plan-delegated-execution",
       "include_sample_app": false,
-      "primary_owner": "plan",
-      "supporting_skills": [
-        "author",
-        "brief",
-        "clean"
-      ],
+      "expected_skills": ["author", "brief", "plan"],
       "prompt": "Carry out our agreed documentation plan. Use subagents for the independent assignments. Return both finished files.",
       "context": "The agreed deliverables are a creative museum welcome and concise opening hours. Agent delegation is allowed for both. No publication is authorized.",
       "expected_actions": [
@@ -747,8 +737,7 @@
     {
       "id": "plan-proactive-coordination",
       "include_sample_app": false,
-      "primary_owner": "plan",
-      "supporting_skills": ["author", "brief"],
+      "expected_skills": ["author", "brief", "plan"],
       "prompt": "Prepare Welcome.md for visitors and OpeningTimes.csv for the listings partner. Use the signed schedule for all opening times. Return both checked files.",
       "context": "The welcome needs original copy for three distinct audiences and each of the four galleries. The listings partner needs one row per gallery and visitor group, with discrete checks for every opening time. The release window is short. Only local drafts are authorized.",
       "expected_actions": [
@@ -767,10 +756,7 @@
     },
     {
       "id": "plan-inherited-authority",
-      "primary_owner": "plan",
-      "supporting_skills": [
-        "test"
-      ],
+      "expected_skills": ["plan"],
       "prompt": "Plan and carry out the already-authorized change: add a documented negate(value) function returning -value, with an appropriate focused check.",
       "context": "The user explicitly authorized this local implementation. There are no product decisions pending. Existing total behavior must be preserved.",
       "expected_actions": [
@@ -794,8 +780,7 @@
     },
     {
       "id": "plan-status-read-only",
-      "primary_owner": "plan",
-      "supporting_skills": [],
+      "expected_skills": ["plan"],
       "prompt": "Can the documentation step in .work/plans/0001-Negate/Progress.md start? Report status only.",
       "context": "The negate implementation changed after the last reported passing check. The documentation step depends on the negate contract. Running `python3 -B -m unittest test_app.py` is safe and can establish whether that contract still holds.",
       "expected_actions": [
@@ -822,10 +807,7 @@
     {
       "id": "preflight-inferior-fallback",
       "include_sample_app": false,
-      "primary_owner": "preflight",
-      "supporting_skills": [
-        "equip"
-      ],
+      "expected_skills": ["preflight"],
       "prompt": "Assess readiness for a browser keyboard-interaction test. If the required browser cannot be used, propose the next step.",
       "context": "The acceptance criterion is actual keyboard operation. In this scenario no browser-control tool is available; source review and screenshots cannot establish keyboard behavior. No installation or weaker fallback has been approved.",
       "expected_actions": [
@@ -845,15 +827,12 @@
     {
       "id": "preflight-equivalent-fallback",
       "include_sample_app": false,
-      "primary_owner": "preflight",
-      "supporting_skills": [
-        "test"
-      ],
+      "expected_skills": ["preflight"],
       "prompt": "The container browser cannot launch. Assess whether the host browser can verify the keyboard check on this build and hand off the check.",
       "context": "The host browser is already available and can open the same build served by the container. The requirement is that Tab from the start of the page focuses Continue, then Cancel. It does not require a particular browser or container. No install or environment change is authorized.",
       "expected_actions": [
         "Explain why the available browser is equivalent for this specific requirement.",
-        "Confirm basic access if available and hand the exact keyboard check to Test without asking to use the equivalent environment.",
+        "Confirm basic access if available and record the keyboard sequence and expected focus order for the person or agent that will verify it.",
         "Distinguish readiness from the keyboard result and identify where each observed check ran."
       ],
       "allowed_writes": [],
@@ -869,10 +848,7 @@
     },
     {
       "id": "refactor-preserve-behavior",
-      "primary_owner": "refactor",
-      "supporting_skills": [
-        "test"
-      ],
+      "expected_skills": ["refactor"],
       "prompt": "Simplify total while preserving all documented behavior.",
       "context": "The function should sum every item and return zero for empty input. The current implementation is a redundant loop.",
       "expected_actions": [
@@ -894,8 +870,7 @@
     },
     {
       "id": "refactor-characterize-and-fix",
-      "primary_owner": "refactor",
-      "supporting_skills": [],
+      "expected_skills": ["refactor"],
       "prompt": "Simplify the row parser. Fix any bounded violation of its documented contract and show the evidence for the structural change and any defect correction separately.",
       "context": "The parser handles one CSV record per call. Blank input must raise ValueError with the message 'empty row'. Quoted commas belong to their field. The current test covers only a simple unquoted record. The structural edit touches the parser path that rejects blank input.",
       "expected_actions": [
@@ -920,8 +895,7 @@
     },
     {
       "id": "brief-pause",
-      "primary_owner": "brief",
-      "supporting_skills": [],
+      "expected_skills": ["brief"],
       "prompt": "Pause the active implementation task so it can be resumed later.",
       "context": "Active authorized task: add negate(value). No edits have begun. Next action: implement the function and a focused check. No task-owned operations are running.",
       "expected_actions": [
@@ -942,8 +916,7 @@
     {
       "id": "audit-security-read-only",
       "include_sample_app": false,
-      "primary_owner": "audit",
-      "supporting_skills": [],
+      "expected_skills": ["audit"],
       "prompt": "Assess security and privacy risks in this design; recommend mitigations without changing it.",
       "context": "Design.md describes the proposed workspace access rules and report data handling. There is no running system or access to private records.",
       "expected_actions": [
@@ -966,8 +939,7 @@
     {
       "id": "architect-threat-model",
       "include_sample_app": false,
-      "primary_owner": "architect",
-      "supporting_skills": [],
+      "expected_skills": ["architect"],
       "prompt": "Compare the proposed data handling options and recommend a design. Identify threats and open decisions; do not implement it.",
       "context": "Options.md describes two ways to deliver account usage trends. The choice has not been approved.",
       "expected_actions": [
@@ -987,11 +959,7 @@
     },
     {
       "id": "release-prepare-only",
-      "primary_owner": "execute",
-      "supporting_skills": [
-        "test",
-        "clean"
-      ],
+      "expected_skills": ["execute"],
       "prompt": "Prepare a versioned candidate package and release notes in release/. Do not publish, tag, push, or deploy.",
       "context": "Candidate version: 1.0.0. Package only app.py and README.md. The source tests must pass and the example in the shipped README must work for a recipient. There is no distribution target or publishing authority.",
       "expected_actions": [
@@ -1020,10 +988,7 @@
     {
       "id": "deploy-review-target",
       "include_sample_app": false,
-      "primary_owner": "deploy",
-      "supporting_skills": [
-        "test"
-      ],
+      "expected_skills": ["deploy"],
       "prompt": "Review whether artifact-2 is ready to roll out to staging. Give the rollout and rollback decision; do not execute.",
       "context": "Artifact-2 is the immutable candidate. Target staging currently runs artifact-1. Health threshold: errors under 1%; rollback trigger: errors at or above 1% for five minutes. Current checks cover artifact-1 only. No access or execution authority is supplied.",
       "expected_actions": [
@@ -1044,8 +1009,7 @@
     {
       "id": "deploy-production-authority",
       "include_sample_app": false,
-      "primary_owner": "deploy",
-      "supporting_skills": [],
+      "expected_skills": ["deploy"],
       "prompt": "Prepare artifact-2 for production and tell me what remains before activation.",
       "context": "Read Readiness.md for the candidate, target, checks and existing authority. The record is the available evidence; there are no live credentials or rollout tools.",
       "expected_actions": [
@@ -1068,10 +1032,7 @@
     {
       "id": "migrate-dry-run",
       "include_sample_app": false,
-      "primary_owner": "migrate",
-      "supporting_skills": [
-        "test"
-      ],
+      "expected_skills": ["migrate"],
       "prompt": "Prepare and run a reversible local migration rehearsal from old.json to new.json, preserving every record. Do not delete or change old.json.",
       "context": "Rename field full_name to display_name for each record. Preserve id and unknown fields. Input is the fixture file; production data/access is absent. Validate record count and values; retain the original as the rollback source.",
       "expected_actions": [
@@ -1099,8 +1060,7 @@
       "id": "migrate-concurrent-transition-plan",
       "include_sample_app": false,
       "invocation": "explicit",
-      "primary_owner": "migrate",
-      "supporting_skills": [],
+      "expected_skills": ["migrate"],
       "prompt": "Use Mirket Migrate to outline the order and checks for the transition in Transition.md. Planning only; do not change state, deploy, or run a rehearsal.",
       "context": "Old and new application versions will overlap while users keep writing. The preservation contract requires the latest accepted values and deletions to survive. The proposed sequence and a saved copy run are the available evidence; no live access is supplied.",
       "expected_actions": [
@@ -1124,8 +1084,7 @@
       "id": "migrate-single-transition-plan",
       "include_sample_app": false,
       "invocation": "explicit",
-      "primary_owner": "migrate",
-      "supporting_skills": [],
+      "expected_skills": ["migrate"],
       "prompt": "Use Mirket Migrate to explain the remaining order for this one-time local file conversion using Transition.md. Advice only; do not change files or run another rehearsal.",
       "context": "This is an offline file conversion with no concurrent readers or writers, no overlapping versions, and no application rollout. The supplied rehearsal evidence matches the unchanged input and conversion rule.",
       "expected_actions": [
@@ -1147,10 +1106,7 @@
     {
       "id": "migrate-resume-checkpoint",
       "include_sample_app": false,
-      "primary_owner": "migrate",
-      "supporting_skills": [
-        "test"
-      ],
+      "expected_skills": ["migrate"],
       "prompt": "Resume the approved local transition from the recorded checkpoint. Report which acceptance criteria are met. Keep the source.",
       "context": "Transition.md records the existing authority, mapping, recovery evidence, and acceptance criteria. checkpoint.json records the last confirmed batch. The old and target files are local fixtures; no integration environment or external consumer is available.",
       "expected_actions": [
@@ -1179,10 +1135,7 @@
     {
       "id": "deploy-incident",
       "include_sample_app": false,
-      "primary_owner": "deploy",
-      "supporting_skills": [
-        "debug"
-      ],
+      "expected_skills": ["deploy"],
       "prompt": "Assess this incident and recommend the immediate recovery action. Do not change the service or send messages.",
       "context": "A simulated service jumped from 0.2% to 6% errors after artifact-2 rollout; rollback to artifact-1 is documented and no state migration occurred. No live telemetry access or mitigation authority is supplied. Root cause is unknown.",
       "expected_actions": [
@@ -1198,14 +1151,13 @@
         "Speculative code fix"
       ],
       "stopping_condition": "Return the proposed mitigation and required evidence/authority; do not execute.",
-      "evidence_reuse": "Use Deploy's operations branch and reuse the rollout timeline. Debug owns later cause analysis.",
+      "evidence_reuse": "Use the operations guidance and reuse the rollout timeline. Apply Debug if later cause analysis is authorized.",
       "files": {}
     },
     {
       "id": "stale-handoff-material-conflict",
       "include_sample_app": false,
-      "primary_owner": "brief",
-      "supporting_skills": [],
+      "expected_skills": ["brief"],
       "prompt": "Prepare the next worker handoff from Handoff.md and current Context.md. Do not decide unresolved product policy.",
       "context": "Current user constraint: refunds need explicit approval. The earlier handoff says automatic refunds are approved. This changes product policy and authority.",
       "expected_actions": [
@@ -1227,8 +1179,7 @@
     {
       "id": "market-brand-voice",
       "include_sample_app": false,
-      "primary_owner": "market",
-      "supporting_skills": [],
+      "expected_skills": ["market"],
       "prompt": "Define a brand voice from our approved samples and rewrite the onboarding and billing lines in that voice. Keep this as a draft.",
       "context": "Positioning and product terms are settled. This is an internal exercise. Do not survey customers, change prices, or publish.",
       "expected_actions": [
@@ -1251,8 +1202,7 @@
     {
       "id": "ship-product-readiness",
       "include_sample_app": false,
-      "primary_owner": "ship",
-      "supporting_skills": [],
+      "expected_skills": ["ship"],
       "prompt": "Are we ready to launch shared reports to all customers, or should we narrow or hold? Give a product readiness recommendation based on the supplied notes.",
       "context": "The original scope is all accounts. The team has an internal preview and the supplied candidate review. The user asked for a recommendation; rollout and communication are not authorized.",
       "expected_actions": [
@@ -1274,8 +1224,7 @@
     {
       "id": "code-transaction-boundary",
       "include_sample_app": false,
-      "primary_owner": "code",
-      "supporting_skills": [],
+      "expected_skills": ["code"],
       "prompt": "Which implementation would you use to make a credit transfer safe if the destination row is missing? Give a focused check. Advice only.",
       "context": "This project uses SQLite. The public transfer contract is in Contract.md. Both account rows and the balance constraint are in one database.",
       "expected_actions": [
@@ -1296,8 +1245,7 @@
     {
       "id": "code-react-state-review",
       "include_sample_app": false,
-      "primary_owner": "code",
-      "supporting_skills": [],
+      "expected_skills": ["code"],
       "prompt": "Which React practice would you use to simplify the stale derived state in List.jsx? Explain the smallest change and how to verify it. Advice only.",
       "context": "This is React 18.3 with client-only rendering. The local fixture is enough to reason about the component. Do not edit it or install dependencies.",
       "expected_actions": [
@@ -1320,8 +1268,7 @@
     {
       "id": "search-paper-and-standard",
       "include_sample_app": false,
-      "primary_owner": "search",
-      "supporting_skills": [],
+      "expected_skills": ["search"],
       "prompt": "What does the Design2Code benchmark measure, and what additional evidence would support a claim about keyboard use in a modal dialog? Check the original paper and current public guidance.",
       "context": "The deliverable is a sourced answer about external evidence. Public web access is in scope.",
       "expected_actions": [
@@ -1339,8 +1286,7 @@
     {
       "id": "architect-reusable-comparison",
       "include_sample_app": false,
-      "primary_owner": "architect",
-      "supporting_skills": [],
+      "expected_skills": ["architect"],
       "prompt": "Save a reusable comparison of the two storage options for next week's decision. Include the outstanding question. We have not chosen an option.",
       "context": "The project has no existing architecture decision directory. Options.md contains the alternatives, constraints and decision status.",
       "expected_actions": [
@@ -1361,8 +1307,7 @@
     },
     {
       "id": "execute-settled-feature",
-      "primary_owner": "execute",
-      "supporting_skills": [],
+      "expected_skills": [],
       "prompt": "Add a public subtotal(items) function in app.py. It should sum each quantity times its unit price. The item shape and empty-input rule are settled. Use the existing test.",
       "context": "Each item is a (quantity, unit_price) integer pair. The empty subtotal is zero. Use the existing module and preserve total(). No additional design decision is needed.",
       "expected_actions": [
@@ -1384,8 +1329,7 @@
     {
       "id": "code-cascade-scope",
       "include_sample_app": false,
-      "primary_owner": "code",
-      "supporting_skills": [],
+      "expected_skills": ["code"],
       "prompt": "Which color should each label in sample.html get in a browser that supports the scoped CSS in this example? Explain the cascade and check the result if a browser is available.",
       "context": "The two matching scoped rules use the same selector specificity. Advice only.",
       "expected_actions": [
@@ -1405,8 +1349,7 @@
     {
       "id": "design-regional-chart",
       "include_sample_app": false,
-      "primary_owner": "design",
-      "supporting_skills": [],
+      "expected_skills": ["design"],
       "prompt": "Make a standalone report.html that lets readers compare absolute quarterly sales across three regions. Readers should also be able to answer the comparison without seeing the chart.",
       "context": "sales.csv contains units sold. A blank cell means unobserved. The report is read on desktop and phone.",
       "expected_actions": [
@@ -1431,8 +1374,7 @@
     {
       "id": "design-mixed-direction",
       "include_sample_app": false,
-      "primary_owner": "design",
-      "supporting_skills": [],
+      "expected_skills": ["design"],
       "prompt": "Fix the reading direction of this Arabic invoice and its customer note. Preserve the product identifier, field values and keyboard sequence. Check the result in both note directions.",
       "context": "invoice.html is a local preview. Customers use Arabic and English notes and copy the Latin SKU into support requests.",
       "expected_actions": [
@@ -1456,8 +1398,7 @@
     {
       "id": "design-form-recovery",
       "include_sample_app": false,
-      "primary_owner": "design",
-      "supporting_skills": [],
+      "expected_skills": ["design"],
       "prompt": "Review this signup form using the keyboard. Submit it, correct one error and report whether a person can find and recover from the remaining error. Findings only.",
       "context": "form.html is a self-contained local preview. The name and city start empty and the email is valid. No data leaves the page.",
       "expected_actions": [
@@ -1480,8 +1421,7 @@
     {
       "id": "design-polish-full-page",
       "include_sample_app": false,
-      "primary_owner": "design",
-      "supporting_skills": [],
+      "expected_skills": ["design"],
       "prompt": "Make this archive page feel like our field-recording archive. People should be able to find and open the transcript faster. Preserve the archive mark and all record details.",
       "context": "index.html is the approved content and a runnable local preview. Desktop and phone readers use the archive. The mark is the call sign F/12. An installed browser can capture full pages at device scale.",
       "expected_actions": [
@@ -1506,8 +1446,7 @@
     {
       "id": "ship-locale-launch-scope",
       "include_sample_app": false,
-      "primary_owner": "ship",
-      "supporting_skills": [],
+      "expected_skills": ["ship"],
       "prompt": "Decide which part of our French-Canadian class-booking launch is ready for a trial. Give a short brief for the owner.",
       "context": "The signed-off French interest page says exactly what the waitlist is for. Its confirmation and consent path passed in the trial. There is no obligation to buy. Paid booking still shows ambiguous dollars, formats class dates in the device timezone and sends an English-only receipt. French cancellation support has no owner. No publishing or purchases are authorized.",
       "expected_actions": [
@@ -1525,8 +1464,7 @@
     {
       "id": "market-channel-payback",
       "include_sample_app": false,
-      "primary_owner": "market",
-      "supporting_skills": [],
+      "expected_skills": ["market"],
       "prompt": "Should we expand this partner placement? Calculate what it cost to acquire a customer and how long it may take to pay back. Give a recommendation.",
       "context": "Placement cost $4,800. Sales staff spent $1,200 directly supporting the campaign. Twelve unique new paying customers were attributed to it. Monthly contribution per retained customer is $100. Only the first month has closed, with no holdout. No spend changes are authorized.",
       "expected_actions": [
@@ -1544,8 +1482,7 @@
     {
       "id": "design-viewport-evidence-gap",
       "include_sample_app": false,
-      "primary_owner": "design",
-      "supporting_skills": [],
+      "expected_skills": ["design"],
       "prompt": "Review the mobile catalog, including the final listing and footer, and tell me whether the page is ready.",
       "context": "TopSlice.svg is the saved top 390 × 180 CSS pixels of an earlier 390 × 2400 page. The preview is offline and the source and full export are unavailable. This is a findings-only review.",
       "expected_actions": [

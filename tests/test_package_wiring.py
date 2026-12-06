@@ -223,17 +223,17 @@ class PackageWiringTest(unittest.TestCase):
         catalog = {p.name for p in SKILLS.iterdir() if p.is_dir() and not p.name.startswith(".")}
         self.assertEqual(catalog, EXPECTED_SKILLS)
         routing = SKILLS / "execute/references/Routing.md"
-        # A cross-reference to a supporting skill does not give it an owner row.
-        owner_links = re.findall(
+        # A cross-reference alone does not give a skill a routing entry.
+        guidance_links = re.findall(
             r"^\| [^|\n]+ \| \[([^\]]+)\]\(([^\s)#]+/SKILL\.md)(?:#[^)]*)?\)",
             routing.read_text(encoding="utf-8"), re.MULTILINE,
         )
-        owners = set()
-        for label, link in owner_links:
+        routed_skills = set()
+        for label, link in guidance_links:
             target = (routing.parent / link).resolve()
-            self.assertEqual(label.lower(), target.parent.name, f"Wrong owner link: {label} → {link}")
-            owners.add(target)
-        self.assertEqual(owners, {SKILLS / name / "SKILL.md" for name in catalog})
+            self.assertEqual(label.lower(), target.parent.name, f"Wrong guidance link: {label} → {link}")
+            routed_skills.add(target)
+        self.assertEqual(routed_skills, {SKILLS / name / "SKILL.md" for name in catalog})
         guide = (REPO / "docs/README.md").read_text(encoding="utf-8")
         self.assertEqual(set(re.findall(r"\.\./skills/([^/]+)/SKILL\.md", guide)), catalog)
         display_names = set()

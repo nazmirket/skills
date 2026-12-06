@@ -40,7 +40,7 @@ Start from the workspace root. Check the app's **Customizations → Skills** or 
 
 ### OpenCode
 
-OpenCode has a [native Mirket plugin](README.md#install-in-opencode). For a project-only catalog, the Universal installer above also works through OpenCode's `.agents/skills/` compatibility location. Ask OpenCode to load `adapt` with its `skill` tool and confirm it can see the project copy. See [OpenCode skill discovery and permissions](https://opencode.ai/docs/skills/).
+OpenCode has a [native Mirket plugin](README.md#install-in-opencode) with `mirket-` skill IDs. For a skills-only project install, the Universal installer above also works through OpenCode's `.agents/skills/` compatibility location. Ask OpenCode to load `adapt` with its `skill` tool and confirm it can see the project copy. Pick one install method per project to avoid duplicate guidance. See [OpenCode skill discovery and permissions](https://opencode.ai/docs/skills/).
 
 ### Hermes Agent
 

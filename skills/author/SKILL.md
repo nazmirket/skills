@@ -5,7 +5,7 @@ description: "Use when drafting, revising, or reviewing a document, report, or s
 
 # Author
 
-Use [issue triage](references/IssueTriage.md) for bug reports and QA backlogs. Routine replies and small wording changes stay with the current owner. Support [Market](../market/SKILL.md) on marketing copy, [Ship](../ship/SKILL.md) on requirements, [Design](../design/SKILL.md) on interfaces and [Brief](../brief/SKILL.md) on handoffs.
+Use [issue triage](references/IssueTriage.md) for bug reports and QA backlogs. Keep routine replies and small wording changes direct. Combine writing guidance with [Market](../market/SKILL.md) for marketing copy, [Ship](../ship/SKILL.md) for requirements, [Design](../design/SKILL.md) for interfaces or [Brief](../brief/SKILL.md) for handoffs when relevant.
 
 1. Write for the reader's purpose, destination and requested format. Use project style unless the audience or purpose calls for a departure. State consequential assumptions and preserve unrelated content, established facts and commitments.
 2. Verify material claims, qualify limited evidence and cite sources where readers need them. For conversions and source-based rewrites, check [source fidelity](references/SourceFidelity.md).

@@ -168,7 +168,7 @@ class CleanupHooksTest(unittest.TestCase):
             result = before_shell(command, env=env)
             self.assertIn(".work/recover/private", result["hookSpecificOutput"]["permissionDecisionReason"])
 
-    def test_transport_values_stay_out_of_probes_and_errors(self):
+    def test_transport_values_stay_out_of_the_index_probe_and_errors(self):
         hook = runpy.run_path(str(HOOK))
         env = transport_environment()
         marker = "inert-test-helper-value"
@@ -177,21 +177,17 @@ class CleanupHooksTest(unittest.TestCase):
         command = f"MIRKET_CLEANUP_DONE=1 git -C {self.repository} commit -m first"
         payload = {"hook_event_name": "PreToolUse", "tool_name": "Bash", "tool_input": {"command": command}}
         with patch.dict(os.environ, env, clear=True), patch("subprocess.run") as run:
-            run.side_effect = [
-                subprocess.CompletedProcess([], 0),
-                subprocess.CalledProcessError(1, ["git"], stderr=marker.encode()),
-            ]
+            run.side_effect = subprocess.CalledProcessError(1, ["git"], stderr=marker.encode())
             result = hook["handle"](payload)
         self.assertTrue(denied(result))
         self.assertIn("target Git index", result["hookSpecificOutput"]["permissionDecisionReason"])
         self.assertNotIn(marker, json.dumps(result))
-        self.assertEqual(run.call_count, 2)
-        for call in run.call_args_list:
-            child_env = call.kwargs["env"]
-            self.assertFalse(any(name.startswith("GIT_CONFIG_") for name in child_env))
-            self.assertNotIn(marker, child_env.values())
-            self.assertEqual(child_env["GIT_ALLOW_PROTOCOL"], "")
-            self.assertIn("--no-lazy-fetch", call.args[0])
+        run.assert_called_once()
+        child_env = run.call_args.kwargs["env"]
+        self.assertFalse(any(name.startswith("GIT_CONFIG_") for name in child_env))
+        self.assertNotIn(marker, child_env.values())
+        self.assertEqual(child_env["GIT_ALLOW_PROTOCOL"], "")
+        self.assertEqual(run.call_args.args[0][1], "--no-lazy-fetch")
 
     def test_quoted_and_escaped_operators_are_commit_arguments(self):
         for message in ("'|'", r"\;", '"("'):

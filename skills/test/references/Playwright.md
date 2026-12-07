@@ -4,7 +4,7 @@ Read the project's runner command, configured browsers, base URL and server star
 
 Use roles, accessible names, labels or agreed test IDs. Scope repeated controls to the relevant row or region. After the action, use a retrying locator assertion for the observable result. For a popup or download, register the event wait before triggering it, then check the destination or file. Wait for the state the user needs instead of a fixed delay or global network idle.
 
-For an account page that provides a named address dialog, this case checks dismissal and keyboard focus together. It uses the project's configured base URL.
+For an account page that opens a named address dialog and initially focuses the Street address field, this case checks dismissal and keyboard focus together. It uses the project's configured base URL.
 
 ```js
 import { test, expect } from '@playwright/test';
@@ -13,8 +13,9 @@ test('dismissing the address editor returns focus', async ({ page }) => {
   await page.goto('/account');
   const edit = page.getByRole('button', { name: 'Edit address' });
   const dialog = page.getByRole('dialog', { name: 'Delivery address' });
-  await edit.click();
+  await edit.press('Enter');
   await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole('textbox', { name: 'Street address' })).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
   await expect(edit).toBeFocused();

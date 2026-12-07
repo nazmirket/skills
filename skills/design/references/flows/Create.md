@@ -1,6 +1,6 @@
 # Create visual work
 
-Use for a new direction, artifact or implementation of a supplied visual target. Start from the request, actual content, medium and [design reference](ChooseReference.md). A reference that changes an existing interface's direction follows [Redesign](Redesign.md) for its live baseline and preservation rules. When an approved reference or established product pattern settles the direction, go straight to implementation and verification.
+Use for a new direction, artifact or implementation of a supplied visual target. Start from the request, actual content, medium and [design reference](ChooseReference.md). For a materially changed existing interface, follow [Redesign](Redesign.md) for its live baseline and preservation rules. When the direction is settled and any required baseline has been checked, proceed to implementation and verification.
 
 ## Set the direction
 
@@ -18,6 +18,7 @@ Open the relevant [format](../formats/README.md) when the medium changes accepta
 
 ## Implement a supplied visual reference
 
+- If the reference changes an existing interface's structure or direction, first establish the [live redesign baseline](Redesign.md), even if the new appearance is approved. Use it to identify working behavior and states the reference does not show.
 - Identify the reference's viewport, content and state. Map section order, hierarchy, alignment, proportion, type roles, color, surfaces, imagery and crop. Preserve hierarchy, tone and relationships. Match requested literal details at the reference size first.
 - Distinguish visible details from inferred values, unseen states, missing assets and unknown behavior. Use approved copy and assets. Label sample data. A static view establishes appearance at its captured state.
 - Preserve semantic controls and access. Compare equivalent content, size and state, then test important alternate views and the real action. Record meaningful departures.

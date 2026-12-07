@@ -12,4 +12,4 @@ Define the pairs before styling individual screens. Give a theme its own usable 
 
 Check text and focus against their actual surfaces, including supported themes and variable media. Sample the least legible region under translucent text or controls. Use a stable backing when a moving crop can invalidate the pair. Apply the [contrast and input checks](Accessibility.md) to the result.
 
-Place a selected item, an error and an ordinary item side by side. Cover the color and see whether position, outlined focus, words or shape still distinguish them. Tune each foreground and surface pair in dark mode and check the same task again, including hover, disabled and selected states.
+Place a selected item, an error and an ordinary item side by side with focus elsewhere. Check whether a label, symbol or shape still distinguishes each state without color. Then check that the focus indicator is visible when combined with selection or error. Tune each foreground and surface pair in dark mode and check the same task again, including hover, disabled and selected states.

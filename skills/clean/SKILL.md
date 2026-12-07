@@ -17,4 +17,5 @@ Skip delivery cleanup for answers with no changes or artifacts. Combine cleanup 
 
 - Reuse delivery checks and review nearby docs and agent instructions. Hold the commit for inconsistencies caused or worsened by the task. Report other material pre-existing issues.
 - Inspect staged and unstaged changes, including plans, briefs and decisions. Isolate authorized hunks only when the intended commit can be verified and other staged and unstaged work preserved. Stop for overlapping hunks or uncertain preservation.
-- Staged files under `.work/temp/`, `.work/recover/`, `.work/stashes/` or `.work/routines/` require an explicit exception for the exact path. With the guard active and commit authority established, acknowledge completed review in a standalone literal command such as `MIRKET_CLEANUP_DONE=1 git -C "/absolute/worktree" commit ...`.
+- With the guard active and commit authority established, acknowledge completed review in a standalone literal command such as `MIRKET_CLEANUP_DONE=1 git -C "/absolute/worktree" commit -m "Describe the change"`. Commit the reviewed index without `-a` or a pathspec.
+- For a staged path under `.work/temp/`, `.work/recover/`, `.work/stashes/` or `.work/routines/`, proceed only with an explicit human exception for that path. Set `MIRKET_WORK_EXCEPTION` to the exact worktree-relative path on the same command.

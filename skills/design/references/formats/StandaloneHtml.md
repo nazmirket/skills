@@ -10,6 +10,6 @@ Match fidelity to the decision. A wireframe should make structure easy to compar
 
 ## Open the delivered copy
 
-Open the actual file by the agreed method from a fresh location or browser session. Check essential content, narrow and wide layouts, and the representative interaction, including reset or recovery if applicable. Check missing assets or browser errors when they could explain a failure. If offline behavior is part of the contract, verify it without the network and without relying on a warm cache. A preview server does not establish that double-clicking the file works.
+Open the actual file by the agreed method. Check essential content, narrow and wide layouts, and the representative interaction, including reset or recovery if applicable. If portability is required, verify where assets resolve or open a copy without access to the original source paths. If offline behavior is required, verify it without the network or a warm cache. A preview server does not establish that double-clicking the file works.
 
 Deliver the requested file or folder with the entry point, dependencies if any, and a short note on simulated behavior and checks. Use [Browser](../tools/Browser.md) for direct inspection or [Playwright](../tools/Playwright.md) if repeatable evidence is needed.

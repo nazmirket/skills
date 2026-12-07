@@ -5,7 +5,7 @@ Identify the engine and version, the isolation and collation in use, and the exp
 ## Make result shape predictable
 
 - Name join keys and check their cardinality. A one-to-many join changes the row grain; joining two detail tables can multiply totals. Aggregate each detail to the intended grain before joining, or use `EXISTS` when only existence matters. Use `DISTINCT` when deduplication is part of the contract.
-- Keep predicates on an optional joined table in the join condition when unmatched rows must survive. State how NULLs compare and aggregate: `COUNT(*)` and `COUNT(column)` answer different questions. A nullable subquery makes `NOT IN` easy to misuse; use `NOT EXISTS` when its comparison matches the desired semantics.
+- For an outer join, use `ON` to define which rows can match and `WHERE` to filter the joined result. A rejected match in `ON` can leave a NULL-extended row where filtering it in `WHERE` would remove the row; cover both an unmatched row and a row with an excluded match. State how NULLs compare and aggregate: `COUNT(*)` and `COUNT(column)` answer different questions. A nullable subquery makes `NOT IN` easy to misuse; use `NOT EXISTS` when its comparison matches the desired semantics.
 - Order explicitly, including a tie-breaker when paging. Use window functions when you need per-row rank or a running total; use grouping when the result should collapse rows. Make the partition and frame explicit when defaults could change the answer.
 - Bind data values through the driver. For dynamic identifiers, choose from supported names and quote using the engine's API. Let storage enforce uniqueness or referential integrity when the rule must hold across concurrent writers. Define the transaction and what makes retries safe.
 

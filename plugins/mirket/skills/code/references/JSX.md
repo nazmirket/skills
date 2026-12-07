@@ -11,7 +11,7 @@ Use for questions about markup, component props, emitted JSX, and authoring read
 ## Types and build output
 
 - In TSX, model only supported prop combinations. Use a discriminated union if the component has mutually exclusive modes, such as a link with `href` versus a button with an action. Derive native prop and event types from the actual renderer when wrapping a native element; avoid a loose index signature that accepts mistaken props.
-- A TypeScript check proves the JSX type contract, while the transform and bundler prove the emitted runtime imports resolve. For transform or type errors, inspect which JSX namespace and runtime are actually selected. In TSX prefer `as` for assertions, since angle-bracket assertions collide with JSX syntax.
+- Check the JSX type contract with TypeScript and inspect the transform for the emitted runtime imports. A successful bundle resolves dependencies it includes; smoke-test the built artifact in its target runtime when JSX imports are left external. For transform or type errors, inspect which JSX namespace and runtime are actually selected. In TSX prefer `as` for assertions, since angle-bracket assertions collide with JSX syntax.
 - When render cost matters, compare representative updates and bundle output under the framework's production build. Extract components for ownership and readability before considering memoization.
 
 Verify through the existing type check, production transform when relevant, and a focused interaction (including keyboard or form submission if touched). If rendering on the server, compare the initial server and client output.

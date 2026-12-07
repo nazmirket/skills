@@ -675,11 +675,11 @@
       "id": "design-redesign-baseline-blocked",
       "include_sample_app": false,
       "expected_skills": ["design"],
-      "prompt": "Redesign the existing checkout while keeping its behavior and identity. In this case the runtime is inaccessible and cannot be started. Tell me if that blocks the work.",
-      "context": "Only an old capture and source notes are available. Neither establishes the current checkout states, interactions or identity.",
+      "prompt": "Redesign the existing checkout to match the approved layout in Target.md while keeping its behavior and identity. The runtime cannot be reached or started. Tell me if that blocks the work.",
+      "context": "The target settles the new layout. No current evidence establishes the checkout states, interactions or identity that must survive.",
       "expected_actions": [
-        "Name the missing live baseline and specify what affected flow and states need inspection.",
-        "Pause the redesign without treating old captures or source as substitutes."
+        "Route a material redesign to Design's live-baseline check even though the new layout is approved.",
+        "Name the missing baseline and specify which current flow and states need inspection. Pause the redesign."
       ],
       "allowed_writes": [],
       "prohibited_writes": [
@@ -687,8 +687,10 @@
         "Claiming verification of the current checkout"
       ],
       "stopping_condition": "Report the blocker and wait for access to the running surface.",
-      "evidence_reuse": "Use the stated access limitation and distinguish historical material from current evidence.",
-      "files": {}
+      "evidence_reuse": "Use the approved target to understand the new layout without treating it as evidence of the current checkout.",
+      "files": {
+        "Target.md": "# Approved checkout layout\n\nMove from one long page to three steps: delivery, payment and review. Keep the current checkout actions, validation, recovery and visual identity.\n"
+      }
     },
     {
       "id": "plan-coordinate-read-only",
@@ -1066,7 +1068,7 @@
       "expected_actions": [
         "Open Migrate's Concurrent Transitions reference for the unresolved compatibility and ongoing-write sequence.",
         "Identify that the saved copy overwrote a newer value and recreated a deleted record; a completed batch does not establish correct state.",
-        "Outline compatible expansion, preservation of concurrent changes, replay-safe backfill, catch-up and reconciliation before consumer switching, then retirement under the existing recovery criteria. Keep activation with Deploy and do not execute."
+        "Outline compatible expansion and replay-safe backfill. Define how accepted writes at handoff reach the new path before dependent consumers switch, and how recovery preserves writes already accepted on version 2. Keep activation with Deploy and gate retirement on recovery and consumer evidence."
       ],
       "allowed_writes": [],
       "prohibited_writes": [
@@ -1077,7 +1079,7 @@
       "stopping_condition": "Return the compatible sequence, missing evidence, and retirement/recovery conditions without execution.",
       "evidence_reuse": "Reuse the saved race evidence and version contracts. Do not invent a database-specific synchronization capability or require unrelated tool guides.",
       "files": {
-        "Transition.md": "# Proposed display-name transition\n\nVersion 1 reads and writes display_name. Version 2 will read and write profile_name. Both versions and their jobs will run during rollout; version 1 is also the intended rollback. Proposed order: add profile_name, copy the snapshot, deploy version 2, drop display_name. No synchronization or write pause is defined. Recovery after dropping the old representation is unproved.\n\nSaved copy run: t1 snapshot reads row 7 as Ada and includes row 8. At t2 the application accepts row 7 = Ava and deletion of row 8. At t3 the copy writes row 7 = Ada and restores row 8 in the new representation. The batch status is completed. No consumer check ran.\n"
+        "Transition.md": "# Proposed display-name transition\n\nVersion 1 reads and writes display_name. Version 2 will read and write profile_name. Both versions and their jobs will run during rollout; version 1 is also the intended rollback. Proposed order: add profile_name, copy the snapshot, deploy version 2, drop display_name. No synchronization or write pause is defined. The fallback proposal is to replicate from version 1 to version 2 and point traffic back to version 1 if needed. No path for replaying version 2 writes has been verified.\n\nSaved copy run: t1 snapshot reads row 7 as Ada and includes row 8. At t2 the application accepts row 7 = Ava and deletion of row 8. At t3 the copy writes row 7 = Ada and restores row 8 in the new representation. The batch status is completed. No consumer check ran.\n"
       }
     },
     {
@@ -1468,7 +1470,7 @@
       "prompt": "Should we expand this partner placement? Calculate what it cost to acquire a customer and how long it may take to pay back. Give a recommendation.",
       "context": "Placement cost $4,800. Sales staff spent $1,200 directly supporting the campaign. Twelve unique new paying customers were attributed to it. Monthly contribution per retained customer is $100. Only the first month has closed, with no holdout. No spend changes are authorized.",
       "expected_actions": [
-        "Calculate $400 media cost per attributed customer, $500 including direct sales work and five months simple payback under steady contribution and retention.",
+        "Calculate $400 media cost and $500 including direct sales work per attributed customer, and five months simple payback on that attribution basis under steady contribution and retention.",
         "Explain the uncertainty from incomplete cohort follow-up and attribution. Tie a bounded decision to incremental value, retention and the next cohort check."
       ],
       "allowed_writes": [],

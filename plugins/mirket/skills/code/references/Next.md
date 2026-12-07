@@ -9,7 +9,7 @@ Read the installed Next.js major, App or Pages Router, route and cache configura
 
 ## Keep route behavior intentional
 
-- Put a client boundary around the part that needs browser state or event handlers. Moving the boundary up the tree may increase shipped JavaScript and serialize more data. Confirm bundle or route impact before replacing a working server composition.
+- Put a client boundary around the part that needs browser state or event handlers. App Router Client Components can still be prerendered on the server; follow the [React hydration guidance](React.md) for browser-only reads. Moving the boundary up the tree may increase shipped JavaScript and serialize more data. Confirm bundle or route impact before replacing a working server composition.
 - Start independent reads as early as their inputs allow. Keep dependent reads ordered. Stream or put a loading boundary around slow work when it improves the useful first response; measure both the first meaningful UI and the completed interaction.
 - Revalidate only the data or route scopes affected by the mutation. Verify the installed caching mode and adapter; a passing local development test is weak evidence for an output or caching problem in production. Use a production build with representative navigation, auth and cache state.
 

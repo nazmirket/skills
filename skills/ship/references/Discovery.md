@@ -9,7 +9,7 @@ Open with a decision and the cheapest evidence that could change it. Work backwa
 | The organization cannot support it | Direct evidence from the relevant owner about cost, policy, operations, channel or support constraints |
 | The implementation cannot hold up | A bounded technical probe, reproduction or evidence returned by Architect or Test |
 
-Ask for a recent specific instance: what triggered it, what the person did, what happened, and what it cost. Avoid selling the idea or accepting hypothetical intent as commitment. Record source, segment, date, contradictions, and who was missed. Collect no more personal information than authorized; distinguish verbatim observations, summaries, and inferences.
+In approved research, ask for a recent specific instance: what triggered it, what the person did, what happened, and what it cost. Avoid selling the idea or accepting hypothetical intent as commitment. Record source, segment, date, contradictions, and who was missed. Collect no more personal information than authorized; distinguish verbatim observations, summaries, and inferences.
 
 For a set of interviews or requests, group concrete episodes by the obstacle and outcome. Retain a pointer to each observation, the participant's role and the strongest exception. Count distinct people or accounts separately from mentions. Compare the observed obstacle with the reach of the affected workflow in product or support data. Include affected nonusers or people who abandoned the task when available.
 
@@ -19,7 +19,7 @@ Connect observed opportunities to the outcome and compare genuine alternatives. 
 
 ## Deliver the outcome by hand
 
-When a team can deliver the proposed value manually, use one normal customer decision to test demand before building. Specify what the customer supplies, who does each step, what the customer receives and when they can use it. Agree with the team on the observation that would justify another round and the staff time it can afford. Record the terms of the trial so a free repeat and a paid reorder retain their different meanings.
+When a team can deliver the proposed value manually, design a pilot around one normal customer decision. Specify what the customer supplies, who does each step, what the customer receives and when they can use it. Agree with the team on the observation that would justify another round and the staff time it can afford. Record the terms of the trial so a free repeat and a paid reorder retain their different meanings. A proposal ends with the trial design; contact customers, accept their data or start the pilot only with applicable authority.
 
 Suppose three repair shops each use a weekly parts count to place a supplier order. The proposed product would suggest what to reorder. For one ordering cycle, each shop supplies a permitted stock export and its reorder levels. An operator matches part numbers, flags stock below the agreed level and returns a draft order sheet before the cutoff. The buyer checks quantities and places their own order. Time the matching and exception handling separately.
 

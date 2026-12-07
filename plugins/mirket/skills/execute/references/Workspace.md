@@ -12,7 +12,7 @@ Use the project's designated locations. Mirket's default scratch location is `.w
 | `.work/briefs/0001-SalesContractsHandoff.md` | Standalone handoff prompts and other briefs without a designated destination. |
 | `.work/temp/<task>/` | Disposable files the agent generates or copies: scratch code, renders, test output and working drafts. Remove your leftovers when no longer needed. |
 
-Before creating scratch data in a Git worktree, resolve its destination, confirm it stays inside the intended worktree, and verify effective ignores with `git check-ignore --no-index`. Use `git ls-files` to detect already tracked scratch paths; leave them untouched. If the destination is not private, use an authorized private alternative or ask before changing project policy. Preserve existing shared records and the index.
+Before creating scratch data in a Git worktree, resolve its destination, confirm it stays inside the intended worktree, and verify effective ignores with `git check-ignore --no-index`. Use `git ls-files` to detect already tracked scratch paths; leave them untouched. An ignore rule reduces accidental staging. For sensitive material, also verify who can read or sync the destination and use an authorized private alternative if needed. Preserve existing shared records and the index. Ask before changing project policy.
 
 ### Default Git layout
 

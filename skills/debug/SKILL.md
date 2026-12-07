@@ -15,4 +15,6 @@ Use [issue triage](../author/references/IssueTriage.md) for ticket drafts. Durin
 
 ## Fix and verify
 
-A diagnosis ends with cause and evidence. For authorized repair, apply [Engineering Practices](../code/references/EngineeringPractices.md) and preserve agreed behavior. Rerun the check that caught the failure and any required checks. Extend a suitable existing test for needed regression coverage. Report the cause, fix, results and any [outstanding check](../test/SKILL.md#run-and-report). Use [Audit](../audit/SKILL.md#security-and-privacy-review) for separate risk assessment and [Migrate](../migrate/SKILL.md) for state transitions.
+A diagnosis ends with cause and evidence. For authorized repair, apply [Engineering Practices](../code/references/EngineeringPractices.md) and preserve agreed behavior. Before editing UI layout, styling, interaction or accessibility, load [Design](../design/SKILL.md) and its relevant guide. Use the [focused interaction check](../design/references/flows/CollectEvidence.md#check-an-interaction) for a known behavior-only repair.
+
+Rerun the check that caught the failure and any required checks. Extend a suitable existing test for needed regression coverage. Report the cause, fix, results and any [outstanding check](../test/SKILL.md#run-and-report). Use [Audit](../audit/SKILL.md#security-and-privacy-review) for separate risk assessment and [Migrate](../migrate/SKILL.md) for state transitions.

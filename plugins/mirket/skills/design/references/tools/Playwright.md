@@ -31,12 +31,14 @@ try {
   // This report has a deferred chart, lazy images and a final totals row.
   const chart = page.getByRole('region', { name: 'Monthly activity' });
   await chart.scrollIntoViewIfNeeded();
-  await chart.getByRole('table', { name: 'Recorded totals' }).waitFor();
-  for (const img of await page.locator('main img[loading="lazy"]').all()) {
-    if (await img.isVisible()) {
-      await img.scrollIntoViewIfNeeded();
-      await img.evaluate(element => element.decode(), undefined, { timeout: 10_000 });
-    }
+  const totals = chart.getByRole('table', { name: 'Recorded totals' });
+  await totals.getByRole('cell', { name: '$1,240.00', exact: true }).waitFor();
+  for (const selector of ['#activity-map', '#monthly-breakdown']) {
+    await page.locator(selector).scrollIntoViewIfNeeded();
+    await page.waitForFunction(selector => {
+      const image = document.querySelector(selector);
+      return image instanceof HTMLImageElement && image.complete && image.naturalWidth > 0;
+    }, selector, { timeout: 10_000 });
   }
   const end = page.getByRole('contentinfo');
   await end.scrollIntoViewIfNeeded();
@@ -48,7 +50,7 @@ try {
 }
 ```
 
-Replace the example's chart and footer with this fixture's deferred sections and final meaningful content. Visit each one at the intended viewport and verify its loaded state. A footer can render while a chart halfway down still shows a skeleton. For the narrow version use a new context at the real narrow CSS width with native high density. Reopen both PNGs and inspect them using the [full-surface checks](Screenshot.md#verify-the-file). Overlays, nested scrollers, dynamic feeds and asset placeholders still require visual inspection.
+Replace the example's expected chart value, image selectors and footer text with those of the fixture. Verify each expected asset after scrolling it into view; check its loaded source if it shares an element with a placeholder. A visible table, a list of images found so far or a rendered footer cannot establish that deferred sections are ready. For the narrow version use a new context at the real narrow CSS width with native high density. Reopen both PNGs and inspect them using the [full-surface checks](Screenshot.md#verify-the-file). Overlays, nested scrollers and dynamic feeds still require visual inspection.
 
 ## Diagnose an unexpected result
 

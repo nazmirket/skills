@@ -1,6 +1,6 @@
 # npm audit
 
-Use when npm owns dependency resolution for the project. Confirm npm version, effective registry, workspaces, lockfile, and any dependency groups omitted from the check. Use the actual package manager or a scanner that understands its lockfile when npm does not own it.
+Use when npm owns dependency resolution for the project. Confirm npm version, effective registry, workspaces, lockfile, and any dependency groups omitted from the check. An ordinary advisory audit uses the resolved lockfile graph. Check the installed or deployed inventory separately when the finding depends on what is actually present. Use the actual package manager or a scanner that understands its lockfile when npm does not own it.
 
 - Start from the resolved graph rather than package manifest ranges. Trace a finding to its direct owner and transitive instances. Check overrides, workspace paths, optional dependencies and whether the affected version appears in the deployed artifact or build chain. A development dependency can still matter to CI.
 - Distinguish a registry failure or incomplete advisory response from a clean result. The audit command can submit package names and versions to the configured registry; use only the project’s approved registry and workflow for private dependency data.

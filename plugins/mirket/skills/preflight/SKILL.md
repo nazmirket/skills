@@ -11,7 +11,7 @@ Identify the target and required capabilities, using existing [tool requirements
 
 ## Use equivalent evidence
 
-For keyboard behavior, a host browser exercising the same build can run the [interaction check](../design/references/flows/CollectEvidence.md#check-an-interaction). Ask before substituting weaker or uncertain evidence. Report where the check ran: a matched local run can verify behavior while CI execution remains unverified.
+For keyboard behavior, a host browser exercising the same build can run the [interaction check](../design/references/flows/CollectEvidence.md#check-an-interaction). Report where the check ran: a matched local run can verify behavior while CI execution remains unverified. Report useful partial observations and leave the unmet criterion open unless the human accepts a weaker substitute.
 
 ## Set up and hand back
 

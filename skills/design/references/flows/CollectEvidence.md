@@ -4,7 +4,7 @@ Establish the target, decision it will inform and relevant conditions. Return tr
 
 ## Check an interaction
 
-For a specific behavior question, identify the starting state, input and expected outcome. Reuse a matching observed interaction or exercise it through the real controls. For example, open a dialog by keyboard, press Escape and observe both whether it closes and which control receives focus. Report the sequence and result. To judge how the indicator looks, [capture the focused control in context](../tools/Screenshot.md).
+For a specific behavior question, identify the starting state, input and expected outcome. Reuse a matching observed interaction or exercise it through the real controls. For actions that can submit, send, purchase or change shared data, use a test environment or a fixture that cannot perform the live action unless that action is authorized. For example, open a dialog by keyboard, press Escape and observe both whether it closes and which control receives focus. Report the sequence and result. To judge how the indicator looks, [capture the focused control in context](../tools/Screenshot.md).
 
 ## Collect visual evidence
 

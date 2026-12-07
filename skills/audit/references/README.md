@@ -10,7 +10,7 @@ Start with the pinned revision, artifact, or dependency inventory and the questi
 | Did the scoped change expose a credential or other secret? | [Gitleaks](Gitleaks.md) |
 | Which known findings apply to the built image, filesystem, or its configuration? | [Trivy](Trivy.md) |
 | Which resolved components in a lockfile or SBOM match advisories? | [OSV-Scanner](OSVScanner.md) |
-| What does npm’s advisory report say about the installed dependency tree? | [npm audit](NpmAudit.md) |
+| What does npm’s advisory report say about the resolved dependency graph? | [npm audit](NpmAudit.md) |
 | Which Python packages in the selected environment or input have known advisories? | [pip-audit](PipAudit.md) |
 | What does GitHub’s dependency graph show about an alert or dependency change? | [Dependabot and dependency review](Dependabot.md) |
 

@@ -17,7 +17,7 @@ Distinguish documented intent, observed behavior and inference. Follow current h
 
 ## Carry forward what matters
 
-Treat inferred preferences as leads. A correction becomes a project default when the human repeats or confirms it. Before recording a durable rule, get approval for wording and destination. Use only authorized history. Never build a persistent profile.
+Treat inferred preferences as leads. Apply corrections within their stated scope; carry a local correction forward as a project default only when the human makes that wider scope clear. Before recording a durable rule, get approval for wording and destination. Use only authorized history. Never build a persistent profile.
 
 ## Hand off the finding
 

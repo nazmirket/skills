@@ -4,7 +4,7 @@ Confirm the React version and renderer, SSR or hydration setup, and existing sta
 
 - Build components around clear data ownership. Keep the smallest state needed; calculate filtered or formatted values during render when possible. Move state to the nearest common owner when siblings must agree. Use a stable domain key for item identity; do not use a changing index for reorderable rows.
 - Keep render pure. Put actions caused by a click or submission in handlers. Use effects to synchronize with an external system; pair subscriptions or imperative widgets with cleanup and handle stale responses. Do not use an effect to mirror props or create a loop between state variables.
-- Handle pending, empty, and error states close to the surface that can explain or recover from them. Respect the host's hydration contract: the first client render should agree with server output. Move browser-only reads to a suitable client boundary.
+- Handle pending, empty, and error states close to the surface that can explain or recover from them. When hydrating, match the first client render to the server output. For modules or components evaluated on the server, keep browser-only reads out of module initialization and render. Read browser state in an event handler or after mount, or use the framework's client-only rendering mechanism when needed.
 - Measure a slow interaction before adding memoization. Prefer removing unnecessary work, narrowing state ownership, or reducing rerender scope where a profile supports it. Check compiler and framework settings before prescribing a blanket memo pattern.
 
 ## Make components easier to change and measure

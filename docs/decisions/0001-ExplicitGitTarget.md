@@ -1,6 +1,6 @@
 # 0001: Require an explicit Git target for guarded commits
 
-**Status:** Accepted
+**Status:** Retired. Mirket no longer intercepts commits. The original decision follows.
 
 Mirket checks the staged index before a supported agent-issued commit. Codex supplies a session directory to its hook, but a shell command may run in another directory. An index inspection based on the session directory can therefore give the wrong result. The [Codex hook contract](https://learn.chatgpt.com/docs/hooks#common-input-fields) does not promise the shell's effective directory.
 

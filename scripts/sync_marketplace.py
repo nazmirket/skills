@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "plugins/mirket"
 FILES = (
     ".claude-plugin/plugin.json", ".codex-plugin/plugin.json", "LICENSE", "README.md",
-    "assets/mirket.png", "hooks/hooks.json", "hooks/execute.py", "hooks/cleanup.py",
+    "assets/mirket.png", "hooks/hooks.json", "hooks/execute.py",
     "instructions/AGENTS.md", "instructions/CLAUDE.md", "skills/execute/LICENSE",
     "skills/design/LICENSE", "skills/design/assets/content-stress.json", "skills/design/scripts/full-page.mjs",
 )

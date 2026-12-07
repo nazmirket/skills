@@ -1,4 +1,3 @@
-import { execFile } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
 import { isAbsolute, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -6,20 +5,19 @@ import { fileURLToPath } from "node:url";
 const skillsDirectory = fileURLToPath(new URL("../skills/", import.meta.url));
 const designDirectory = join(skillsDirectory, "design");
 const instructionsPath = fileURLToPath(new URL("../instructions/AGENTS.md", import.meta.url));
-const cleanupPath = fileURLToPath(new URL("./cleanup.py", import.meta.url));
 
-function readOptions({ skillPrefix = "mirket", instructions = true, commitGuard = true, rootDelegation = true, designPaths = [] } = {}) {
+function readOptions({ skillPrefix = "mirket", instructions = true, rootDelegation = true, designPaths = [] } = {}) {
   if (typeof skillPrefix !== "string" || (skillPrefix !== "" && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(skillPrefix))) {
     throw new Error("Mirket option skillPrefix must be empty or lowercase kebab-case.");
   }
-  if ([instructions, commitGuard, rootDelegation].some((option) => typeof option !== "boolean")) {
-    throw new Error("Mirket options instructions, commitGuard and rootDelegation must be booleans.");
+  if (typeof instructions !== "boolean" || typeof rootDelegation !== "boolean") {
+    throw new Error("Mirket options instructions and rootDelegation must be booleans.");
   }
   if (!Array.isArray(designPaths) || designPaths.some((path) =>
     typeof path !== "string" || !path.trim() || isAbsolute(path) || path.split(/[\\/]/).includes("..") || resolve("/", path) === resolve("/"))) {
     throw new Error("Mirket option designPaths must list project-relative files or directories below the project root.");
   }
-  return { skillPrefix, instructions, commitGuard, rootDelegation, designPaths };
+  return { skillPrefix, instructions, rootDelegation, designPaths };
 }
 
 async function sessionRole(session, sessionID) {
@@ -48,45 +46,6 @@ function loadSkills() {
     });
 }
 
-function checkCommit(command, signal) {
-  const payload = { hook_event_name: "PreToolUse", tool_name: "Bash", tool_input: { command } };
-  return new Promise((resolve, reject) => {
-    const child = execFile("python3", ["-I", cleanupPath], { timeout: 5000, signal }, (error, stdout) => {
-      if (error) {
-        reject(signal?.aborted ? error : new Error("Mirket could not run cleanup.py. Check that Python 3.8 or later is available to OpenCode."));
-        return;
-      }
-      try {
-        resolve(JSON.parse(stdout));
-      } catch {
-        reject(new Error("Mirket received invalid output from cleanup.py."));
-      }
-    });
-    // The process callback reports spawn failures, including a closed stdin.
-    child.stdin.on("error", () => {});
-    child.stdin.end(JSON.stringify(payload));
-  });
-}
-
-function guardShell(execute) {
-  return async (input, context) => {
-    // The shared lexer can assemble the literal tokens by removing quotes, escapes and line continuations.
-    const literal = input.command.replace(/['"\\\n]/g, "");
-    if (!literal.includes("git") || !literal.includes("commit")) return execute(input, context);
-    const { hookSpecificOutput, systemMessage } = await checkCommit(input.command, context.signal);
-    if (hookSpecificOutput?.permissionDecision === "deny") {
-      throw new Error(hookSpecificOutput.permissionDecisionReason);
-    }
-
-    const result = await execute(input, context);
-    if (!systemMessage) return result;
-    const content = typeof result.content === "string"
-      ? [{ type: "text", text: result.content }]
-      : (result.content ?? []);
-    return { ...result, content: [...content, { type: "text", text: systemMessage }] };
-  };
-}
-
 async function loadedDesign(session, sessionID, designID) {
   try {
     const data = await session.context({ sessionID });
@@ -101,8 +60,8 @@ async function loadedDesign(session, sessionID, designID) {
 export default {
   id: "mirket",
   async setup(ctx) {
-    const { skill, session, tool } = ctx;
-    const { skillPrefix, instructions, commitGuard, rootDelegation, designPaths } = readOptions(ctx.options);
+    const { skill, session } = ctx;
+    const { skillPrefix, instructions, rootDelegation, designPaths } = readOptions(ctx.options);
     const skillID = (id) => skillPrefix ? `${skillPrefix}-${id}` : id;
     const designID = skillID("design");
     const catalog = loadSkills();
@@ -125,14 +84,6 @@ export default {
       const text = [guidance, invocation, ...(rootDelegation ? [delegationGuidance] : [])].join("\n\n");
       await session.hook("context", (request) => {
         request.system.push({ type: "text", text });
-      });
-    }
-
-    if (commitGuard) {
-      await tool.transform((editor) => {
-        editor.update("shell", (shell) => {
-          shell.execute = guardShell(shell.execute);
-        });
       });
     }
 

@@ -6,6 +6,8 @@ Mirket is a free, open-source plugin with 20 skills for Codex, Claude Code, and 
 
 Choose your host and start a fresh session after installation. For other targets, follow the [skills-only installation guide](OtherAgents.md).
 
+Codex and Claude Code use Python 3.8 or later on `PATH` for the session-start hook.
+
 ### Install in Codex
 
 ```sh codex-install
@@ -22,7 +24,7 @@ claude plugin install mirket@mirket
 
 ### Install in OpenCode
 
-Use OpenCode 2.4.1 or later. The default commit guard needs Python 3.8 or later on the OpenCode server's `PATH`.
+Use OpenCode 2.4.1 or later.
 
 ```sh opencode-install
 opencode plugin add github:nazmirket/skills
@@ -55,7 +57,6 @@ Use the object form of `plugins` in your global `~/.config/opencode/opencode.jso
 | `skillPrefix` | `"mirket"` | Sets the lowercase kebab-case prefix, e.g. `team-design`. `""` uses bare IDs. Reserve the chosen namespace for Mirket; OpenCode's native source precedence applies if a project defines the exact same ID. |
 | `instructions` | `true` | Adds the packaged routing and the configured IDs for Execute and Design. Set to `false` if you manage Mirket guidance separately. |
 | `designPaths` | `[]` | Lists files or directories relative to the project root. Native `edit` actions affecting them require a successful `skill` tool load of the packaged Design in the writing session. |
-| `commitGuard` | `true` | Runs the shared guard for OpenCode's agent `shell` tool. Set to `false` to leave that tool under OpenCode's normal rules alone. |
 | `rootDelegation` | `true` | Reserves native subagent calls for the root session. Set to `false` to use OpenCode's delegation behavior alone. |
 
 Choose paths where Design should be required. The path rule applies to every native edit there, including literal edits. Project permissions still control the edit after Design loads. The gate checks the skill load; reference selection and rendered verification remain agent instructions. External editors and shell writes fall outside the native `edit` permission. A child editing a protected path loads Design in its own session.
@@ -129,7 +130,7 @@ For example, a version adding a new persisted field may need Migrate to rehearse
 The shared [skills catalog](../skills/) lives at the repository root. The [Codex](../.agents/plugins/marketplace.json) and [Claude Code](../.claude-plugin/marketplace.json) marketplaces install its runtime-only copy in `plugins/mirket/`. OpenCode installs the [JavaScript package](../package.json) directly from Git. Both distribution paths exclude the project workspace and evaluation fixtures.
 
 - **Skills and references.** Each packaged skill has a `SKILL.md` with its trigger and workflow, plus `agents/openai.yaml` for its Codex display metadata. Skill-specific and shared references cover details such as routing, workspace records, and review loops.
-- **Plugin descriptors and hooks.** Each package uses the same identity and version. The [Codex compatibility layout](decisions/0003-CodexHookCompatibility.md) keeps hook discovery working. The [OpenCode adapter](../hooks/opencode.js) uses the native skill registry, injects the shared working instructions into agent context, and runs the shared Git commit guard for OpenCode's `shell` tool. See the [lifecycle hooks](../CONTRIBUTING.md#lifecycle-hooks) for details.
+- **Plugin descriptors and hooks.** Each package uses the same identity and version. The [Codex compatibility layout](decisions/0003-CodexHookCompatibility.md) keeps session-start hook discovery working. The [OpenCode adapter](../hooks/opencode.js) uses the native skill registry and adds the shared working instructions to agent context. See the [lifecycle hooks](../CONTRIBUTING.md#lifecycle-hooks) for details.
 - **Documentation.** The website reads this guide and the packaged skill Markdown at build time. The documentation and the plugin workflows stay in the same repository.
 
 ### Codex setup prompt
@@ -153,7 +154,7 @@ Add nazmirket/skills as a Claude Code plugin marketplace, install mirket@mirket,
 Paste this into OpenCode to install Mirket.
 
 ```text opencode-setup
-Check that OpenCode is 2.4.1 or later and Python 3.8 or later is available. Run opencode plugin add github:nazmirket/skills. Verify Mirket is active with opencode plugin list and check skill IDs with opencode api skill.list. Use the skill tool to load mirket-design and tell me which installed path OpenCode used.
+Check that OpenCode is 2.4.1 or later. Run opencode plugin add github:nazmirket/skills. Verify Mirket is active with opencode plugin list and check skill IDs with opencode api skill.list. Use the skill tool to load mirket-design and tell me which installed path OpenCode used.
 ```
 
 ## Common questions

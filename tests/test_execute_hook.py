@@ -25,10 +25,10 @@ def invoke(payload):
 class ExecuteHookTest(unittest.TestCase):
     def test_guidance_runs_at_session_start_only(self):
         hooks = json.loads((HOOKS / "hooks.json").read_text())["hooks"]
-        guidance_events = [event for event, groups in hooks.items() for group in groups
-                           for hook in group["hooks"] if "/hooks/execute.py" in hook["command"]]
-        self.assertEqual(guidance_events, ["SessionStart"])
-        self.assertNotIn("UserPromptSubmit", hooks)
+        self.assertEqual(set(hooks), {"SessionStart"})
+        commands = [hook["command"] for group in hooks["SessionStart"] for hook in group["hooks"]]
+        self.assertEqual(len(commands), 1)
+        self.assertIn("/hooks/execute.py", commands[0])
 
     def test_session_context_points_to_installed_guidance(self):
         self.assertTrue(EXECUTE_SKILL.is_file())

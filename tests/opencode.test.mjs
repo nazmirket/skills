@@ -14,8 +14,9 @@ test('the OpenCode package contains the catalog, adapter and runtime files only'
   const [pack] = JSON.parse(execFileSync('npm', ['pack', '--dry-run', '--json', '--offline', '--ignore-scripts'], { cwd: root }));
   const shipped = new Set(pack.files.map(file => file.path));
   assert.deepEqual([...shipped].filter(path => /^skills\/[^/]+\/SKILL\.md$/.test(path)).map(path => path.split('/')[1]).sort(), catalog);
+  assert.deepEqual([...shipped].filter(path => path.startsWith('hooks/')), ['hooks/opencode.js']);
   for (const path of [
-    'hooks/opencode.js', 'hooks/cleanup.py', 'instructions/AGENTS.md',
+    'instructions/AGENTS.md',
     'skills/design/references/formats/WebDesign.md', 'skills/design/references/formats/WebPatterns.md',
     'skills/design/references/flows/ChooseReference.md', 'skills/design/references/concepts/InterfaceStates.md',
   ]) {
@@ -33,11 +34,6 @@ test('the OpenCode package contains the catalog, adapter and runtime files only'
 
 async function host(entries = [], options) {
   const skills = new Map(entries.map(entry => [entry.id, entry]));
-  const calls = [];
-  const shell = { execute: async (input, context) => {
-    calls.push([input, context]);
-    return { content: 'result' };
-  } };
   const contextHooks = [];
   const transcripts = new Map();
   const lookups = [];
@@ -60,7 +56,6 @@ async function host(entries = [], options) {
       },
       hook: (name, fn) => { assert.equal(name, 'context'); contextHooks.push(fn); },
     },
-    tool: { transform: register => register({ update: (id, wrap) => { assert.equal(id, 'shell'); wrap(shell); } }) },
   });
   async function system(sessionID = 'root') {
     const ambient = { type: 'text', text: 'Existing project instructions' };
@@ -74,7 +69,7 @@ async function host(entries = [], options) {
     await permissionHook?.(check);
     return check;
   }
-  return { skills, system, shell, calls, decision, transcripts, lookups };
+  return { skills, system, decision, transcripts, lookups };
 }
 
 test('Mirket uses stable namespaced IDs without replacing a project skill', async () => {
@@ -95,19 +90,17 @@ test('Mirket uses stable namespaced IDs without replacing a project skill', asyn
   assert.deepEqual(lookups, []);
 });
 
-test('plugin options namespace IDs and independently disable lifecycle behavior', async () => {
+test('plugin options namespace IDs and toggle session instructions', async () => {
   const withoutInstructions = await host([], { skillPrefix: 'team-mirket', instructions: false });
   assert.deepEqual([...withoutInstructions.skills.keys()].sort(), catalog.map(id => `team-mirket-${id}`));
   assert.deepEqual(await withoutInstructions.system(), []);
-  await assert.rejects(withoutInstructions.shell.execute({ command: 'git commit -m example' }, {}), /Before committing/);
 
-  const withoutGuard = await host([], { skillPrefix: 'team', commitGuard: false });
-  assert.match((await withoutGuard.system())[0], /`team-execute`/);
-  assert.match((await withoutGuard.system())[0], /`team-design`/);
-  await withoutGuard.shell.execute({ command: 'git commit -m example' }, {});
-  assert.equal(withoutGuard.calls.length, 1);
+  const withPrefix = await host([], { skillPrefix: 'team' });
+  const [guidance] = await withPrefix.system();
+  assert.match(guidance, /`team-execute`/);
+  assert.match(guidance, /`team-design`/);
   await assert.rejects(host([], { skillPrefix: 'Not a prefix' }), /skillPrefix/);
-  await assert.rejects(host([], { commitGuard: 'false' }), /booleans/);
+  await assert.rejects(host([], { instructions: 'false' }), /booleans/);
   await assert.rejects(host([], { rootDelegation: 'true' }), /booleans/);
   const bare = await host([], { skillPrefix: '' });
   assert.deepEqual([...bare.skills.keys()].sort(), catalog);
@@ -157,30 +150,4 @@ test('configured design paths require a completed native load of packaged Design
   for (const path of ['', '.', '/project', '../src']) {
     await assert.rejects(host([], { designPaths: [path] }), /designPaths/);
   }
-});
-
-test('denied commits do not reach the shell; warnings preserve the shell response', async () => {
-  const { shell, calls } = await host();
-  for (const command of ['git commit -m example', "env g'i't com'mit' -m example", 'command git com\\\nmit -m example']) {
-    await assert.rejects(shell.execute({ command }, {}), /Before committing/);
-  }
-  assert.equal(calls.length, 0);
-  assert.deepEqual(await shell.execute({ command: 'git commit --dry-run' }, {}), { content: 'result' });
-  const result = await shell.execute({ command: "git commit -m 'unfinished" }, {});
-  assert.equal(result.content[0].text, 'result');
-  assert.match(result.content[1].text, /could not parse/);
-});
-
-test('routine shell commands bypass Python; potential commits still reach the guard', async t => {
-  const path = process.env.PATH;
-  t.after(() => { process.env.PATH = path; });
-  process.env.PATH = '/missing-mirket-test-interpreter';
-  const { shell, calls } = await host();
-  const ctx = { marker: 1 };
-  const ordinary = ['pwd', 'npm test', "rg -n 'Widget' src", 'git diff --stat', 'pwd && git status', 'git status\nls'];
-  for (const command of ordinary) assert.deepEqual(await shell.execute({ command }, ctx), { content: 'result' });
-  for (const command of ['git commit -m example', 'pwd && git commit -m example', 'git com\\mit -m example']) {
-    await assert.rejects(shell.execute({ command }, ctx), /could not run cleanup.py/);
-  }
-  assert.deepEqual(calls, ordinary.map(command => [{ command }, ctx]));
 });

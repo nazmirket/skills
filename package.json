@@ -9,7 +9,6 @@
   },
   "files": [
     "hooks/opencode.js",
-    "hooks/cleanup.py",
     "instructions/AGENTS.md",
     "skills/"
   ]

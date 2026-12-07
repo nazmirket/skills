@@ -2,7 +2,7 @@
 
 Use Mirket's Markdown skills in [Cursor](#cursor), [Pi](#pi), [Oh My Pi](#oh-my-pi), [GitHub Copilot](#github-copilot), [Google Antigravity](#google-antigravity), [Hermes Agent](#hermes-agent), or [Muse Code](#muse-code).
 
-These installs make the catalog available inside one project. The [native plugins](README.md#install-mirket) for Codex, Claude Code, and OpenCode also provide lifecycle hooks and the commit guard.
+These installs make the catalog available inside one project. The [native plugins](README.md#install-mirket) for Codex, Claude Code, and OpenCode also add session guidance.
 
 ## Install the shared catalog
 

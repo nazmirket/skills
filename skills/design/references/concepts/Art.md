@@ -15,3 +15,12 @@ Choose what must remain accurate, the degree of abstraction, and what color, lig
 For example, an installation guide can use a simplified side view and directional marks to make orientation unmistakable. The corresponding announcement might use a closer crop and fuller texture for atmosphere. Preserve the product's recognizable geometry in both.
 
 Use editable vectors for clear linework or forms that need to scale, and raster or photography when richer material serves the subject. Set essential lettering and labels separately if the image method can't render them reliably. Use [Illustration Design](../formats/IllustrationDesign.md) for artwork with placement or series requirements, [Canvas Design](../formats/CanvasDesign.md) for composed static work, and [Generative Art](../formats/GenerativeArt.md) when rules produce the artwork.
+
+## Choose what the visual should show
+
+| Job | Good starting material | Check in use |
+| --- | --- | --- |
+| Make a place, object or material recognizable | Use an authorized photograph or faithful rendering from a viewpoint that exposes a telling detail. Use a second view when the first hides a feature needed for the decision. | Check the described detail is accurate and stays in frame on the narrow crop. Keep a caption when it identifies a view, explains scale or gives a needed credit. |
+| Show what a product does | Show one representative input and its actual result. For example, replace a glowing abstract graphic for a zoning-map tool with a view that shows a selected parcel and the matching setback overlay and legend. | Keep parcel, units and overlay consistent across the visual and nearby copy. Provide the essential information outside the image; label a stand-in and avoid implying its controls are live. |
+| Explain hidden structure or sequence | Draw the relevant parts and their relationship. Remove texture that competes with the orientation, order or labels. | Follow the explanation with the illustration reduced to its smallest use. If a necessary neighboring part was cropped, widen the view or add a clearly related detail. |
+| Establish an atmosphere or expressive identity | Use a motif or technique grounded in the brief, such as a print texture for a printmaking exhibition. In an ordinary utility view, the active work may already provide enough imagery. | Test the motif in a second placement and check the text against the actual crop or backing. Keep expressive imagery distinct from evidence, especially where the real material is unavailable. |

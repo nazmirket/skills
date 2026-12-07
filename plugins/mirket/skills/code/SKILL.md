@@ -9,6 +9,8 @@ Apply [Engineering Practices](references/EngineeringPractices.md) to the affecte
 
 Before implementing a visual artifact or changing UI layout, styling, interaction or accessibility, load [Design](../design/SKILL.md). Use engineering guidance for the implementation decisions that remain.
 
-Choose the reference by the decision. For a [command-line contract](references/CommandLineInterfaces.md), start with the caller, commands, output and exit status. When the answer depends on a particular stack, identify the language, framework, runtime, versions and conventions from available project evidence and open the most specific [stack guide](references/README.md). Add another only for a distinct concern at a boundary the change crosses. Verify version-sensitive behavior against the installed stack.
+Choose the reference by the decision. Use [module interfaces](references/ModuleInterfaces.md) when callers coordinate several steps or depend on infrastructure details. For [writes that may fail or be retried](references/EngineeringPractices.md#protect-transactional-state), start with the invariant and what callers can rely on after each outcome.
+
+For a [command-line contract](references/CommandLineInterfaces.md), start with the caller, commands, output and exit status. When the answer depends on a particular stack, identify the language, framework, runtime, versions and conventions from available project evidence and open the most specific [stack guide](references/README.md). Add another only for a distinct concern at a boundary the change crosses. Verify version-sensitive behavior against the installed stack.
 
 Use [Architect](../architect/SKILL.md) for lasting system choices, [Debug](../debug/SKILL.md) for unexplained failures and [Refactor](../refactor/SKILL.md) for behavior-preserving structural changes.

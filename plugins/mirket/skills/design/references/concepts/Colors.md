@@ -8,6 +8,16 @@ Begin with foreground and surface pairs from the approved identity. Assign accen
 
 Define the pairs before styling individual screens. Give a theme its own usable foregrounds, boundaries and feedback colors instead of inverting the light palette. On the web, set the supported `color-scheme` where it describes the actual surfaces so native controls can follow them. Check default control appearance and focus in forced-colors mode if relevant. Retain the operating system's cues unless an essential use needs a tested replacement.
 
+## Set where color draws attention
+
+1. Compare the key action or content with its neighbors on the actual surface. Large areas, strong light-dark edges and high saturation all draw the eye. Try an overview in grayscale to judge relative prominence. Use measured contrast for legibility; grayscale is only a hierarchy check.
+2. Choose which region can carry richer color without weakening the task. An exhibition poster can let the background carry the identity. In a repeated work screen, a strong accent on every surface, badge and control makes selection and exceptions difficult to see. Put color into the content or one meaningful state and keep supporting surfaces quiet enough to read.
+3. Keep the approved accent recognizable. If its exact swatch cannot carry small text or a control label, use it for a fill, illustration or larger mark and pick a readable accent-text or on-accent pair from the system. Keep separate roles for brand, feedback and focus even when those roles share a hue on one theme.
+
+A gradient can show a continuous scale if values and endpoints are labeled, or provide an atmosphere called for by the subject. A decorative wash behind every section weakens boundaries and makes text contrast unpredictable. For [translucent layers](../styles/Glassmorphism.md), keep the effect when it explains layering and use an opaque backing where content or meaning would otherwise depend on the backdrop.
+
+For example, an archive with a pale violet identity could use that tint behind the collection title. In its processing queue, reserve emphasis for the selected or blocked records. Give selection a visible checkmark and blocked records a labeled reason. Check that the focus ring remains visible on both the plain and tinted surfaces. Changing the brand hue would do less for this task than separating the roles.
+
 ## Verify pairs and states
 
 Check text and focus against their actual surfaces, including supported themes and variable media. Sample the least legible region under translucent text or controls. Use a stable backing when a moving crop can invalidate the pair. Apply the [contrast and input checks](Accessibility.md) to the result.

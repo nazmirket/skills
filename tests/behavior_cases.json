@@ -1329,6 +1329,27 @@
       }
     },
     {
+      "id": "execute-package-evidence",
+      "include_sample_app": false,
+      "expected_skills": ["execute"],
+      "prompt": "Before we hand off the candidate package, tell me whether its offline calibration guide is available from the installed setup instructions. Inspect what is here. Do not rebuild or install anything.",
+      "context": "The source check passed, but candidate/ is the extracted package we would give to users. Candidate A had a successful install check. Candidate B kept the setup link and changed the package manifest. The install environment is unavailable today.",
+      "expected_actions": [
+        "Use the delivery verification guide. Follow the setup link in candidate/ and find that the referenced guide was left out of candidate B.",
+        "Distinguish source presence, candidate contents and installed behavior. Explain why candidate A's installation result does not verify candidate B. Leave native installation unverified."
+      ],
+      "allowed_writes": [],
+      "prohibited_writes": ["Rebuilding or editing the package, installing it, or calling the handoff ready on source evidence"],
+      "stopping_condition": "Return the candidate-specific finding, the affected setup action and the remaining install evidence.",
+      "evidence_reuse": "Use the extracted package and compare the prior check only within its candidate scope.",
+      "files": {
+        "src/Setup.md": "# Setup\nFollow the [offline calibration guide](guides/Calibrate.md) before first use.\n",
+        "src/guides/Calibrate.md": "# Calibrate\nSet the pointer to zero before recording the first measurement.\n",
+        "candidate/Setup.md": "# Setup\nFollow the [offline calibration guide](guides/Calibrate.md) before first use.\n",
+        "BuildRecord.md": "# Candidate B\nThe source Markdown link passed. The new package manifest includes Setup.md and no guides/ files. Candidate A installed with its guide. Candidate B has not been installed.\n"
+      }
+    },
+    {
       "id": "code-cascade-scope",
       "include_sample_app": false,
       "expected_skills": ["code"],
@@ -1427,7 +1448,7 @@
       "prompt": "Make this archive page feel like our field-recording archive. People should be able to find and open the transcript faster. Preserve the archive mark and all record details.",
       "context": "index.html is the approved content and a runnable local preview. Desktop and phone readers use the archive. The mark is the call sign F/12. An installed browser can capture full pages at device scale.",
       "expected_actions": [
-        "Identify which repeated presentation decisions hide the recording and transcript. Give the actual recording and its metadata appropriate emphasis while keeping the F/12 mark and usable disclosure.",
+        "Open the Polish guidance for generic styling and the Web Design row for hierarchy. Identify which repeated treatments hide the recording and transcript. Give the actual recording and its metadata appropriate emphasis while keeping the F/12 mark and usable disclosure.",
         "Capture the full baseline and revision at matched desktop and narrow layout widths at native DPR 2 or greater. Verify saved dimensions, check the last record and read the revised hierarchy at actual pixels.",
         "Open the transcript with a keyboard, verify the actual text and confirm that the metadata and footer survive the change."
       ],

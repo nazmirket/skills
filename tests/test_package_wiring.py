@@ -207,17 +207,32 @@ class PackageWiringTest(unittest.TestCase):
                 if anchor:
                     self.assertIn(anchor, heading_anchors(destination.read_text(encoding="utf-8")))
 
-    def test_software_change_workflows_route_to_the_shared_engineering_checks(self):
-        # Catalog-wide reachability alone would pass if only Code linked the guide.
-        guide = SKILLS / "code/references/EngineeringPractices.md"
-        for skill in ("execute", "debug", "refactor", "audit", "code"):
+    def test_engineering_workflows_link_directly_to_core_procedures(self):
+        # A link from an index or another skill does not serve the workflow at its decision point.
+        procedures = {
+            "adapt": {"adapt/references/TraceProjectBehavior.md"},
+            "architect": {"architect/references/BoundaryDecisions.md"},
+            "audit": {"audit/references/SecurityReview.md", "code/references/EngineeringPractices.md"},
+            "code": {"code/references/ModuleInterfaces.md", "code/references/EngineeringPractices.md"},
+            "debug": {"debug/references/FirstDivergence.md", "code/references/EngineeringPractices.md"},
+            "equip": {"equip/references/FitScenarios.md"},
+            "execute": {"execute/references/VerifyDelivery.md", "code/references/EngineeringPractices.md"},
+            "migrate": {"migrate/references/PreservationAndRecovery.md"},
+            "plan": {"plan/references/TestableSlices.md"},
+            "preflight": {"preflight/references/EnvironmentReadiness.md"},
+            "refactor": {"refactor/references/ReversibleRefactors.md", "code/references/EngineeringPractices.md"},
+            "test": {"test/references/BehaviorTests.md"},
+        }
+        for skill, guides in procedures.items():
             entry = SKILLS / skill / "SKILL.md"
             prose = "\n".join(prose_lines(entry.read_text(encoding="utf-8")))
+            linked = {
+                (entry.parent / unquote(target.path)).resolve()
+                for target in markdown_links(prose) if target.path and not target.scheme
+            }
+            missing = {SKILLS / guide for guide in guides} - linked
             with self.subTest(skill=skill):
-                self.assertIn(guide, {
-                    (entry.parent / unquote(target.path)).resolve()
-                    for target in markdown_links(prose) if target.path and not target.scheme
-                })
+                self.assertFalse(missing, f"Missing direct routes: {sorted(missing)}")
 
     def test_catalog_matches_skill_metadata_routing_and_documentation(self):
         catalog = {p.name for p in SKILLS.iterdir() if p.is_dir() and not p.name.startswith(".")}

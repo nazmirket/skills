@@ -1,6 +1,6 @@
 ---
 name: equip
-description: "Use to choose a tool or format, or to assess whether a working choice is worth keeping, adjusting, or replacing."
+description: "Choose a tool, dependency or format, assess recurring friction with the current choice, or design a bounded pilot before replacing it."
 ---
 
 # Equip
@@ -10,12 +10,12 @@ Use this workflow to recommend keeping, adjusting, piloting or replacing a tool 
 ## Check fit
 
 - Identify the outcome, hard requirements and project conventions. For an unspecified routine choice, use the established tool when it fits. Depart only for a material improvement.
-- For recurring friction, check supported extensions and simpler capabilities already in the project before adding a workaround. If the existing stack meets the requirements and resolves the friction, stop there. When the choice remains open, compare it with one credible outside option using current evidence. Explain a mismatch that changes the recommendation.
+- For recurring friction, check supported extensions and simpler capabilities already in the project before adding a workaround. If the existing stack meets the requirements and resolves the friction, stop there. When the choice remains open, [compare fit and evidence](references/FitScenarios.md#compare-fit) with a credible outside option. Explain a mismatch that changes the recommendation.
 - If a requested tool or format fails a hard requirement, identify what would be lost and recommend an option that preserves the outcome. Wait for approval before substituting it. Continue preparation common to both.
 
 ## Recommend the next step
 
-For uncertain benefits, report the measured cost of staying or the missing baseline. Explain the alternative's potential benefit. Propose a representative pilot, success threshold and expected effort. Run it only under existing or newly granted authority.
+For uncertain benefits, report the measured cost of staying or the missing baseline. Explain the alternative's potential benefit. [Define a representative pilot](references/FitScenarios.md#define-a-pilot), its success threshold and expected effort. Run it only under existing or newly granted authority.
 
 Compare results on the same workload and requirements. For a performance claim, follow the [measurement method](../execute/references/MeasuredImprovement.md). Weigh observed gains against setup, compatibility, migration, rollback and ongoing ownership. Use [Test](../test/SKILL.md) for specialist comparisons. Confirm authority before a material switch, cost or expansion of access or data sharing.
 

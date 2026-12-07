@@ -7,7 +7,8 @@ A format describes what a deliverable must include, preserve, and prove in its i
 | Result | Guide |
 | --- | --- |
 | A website, browser-based product surface, or web component in use | [Web Design](WebDesign.md) |
-| A navigation pattern, overlay, form, list or table on the web | [Web Patterns](WebPatterns.md) |
+| A web control, navigation pattern, overlay, form, list or table | [Web Patterns](WebPatterns.md) |
+| Responsive CSS, loading media or stable layout on the web | [Web Layout](WebLayout.md) |
 | A native or mobile-first task shaped by device behavior | [Mobile Design](MobileDesign.md) |
 | An HTML file that someone opens independently of the product | [Standalone HTML](StandaloneHtml.md) |
 | A component's isolated states, stories, or variants | [Component Preview](ComponentPreview.md) |

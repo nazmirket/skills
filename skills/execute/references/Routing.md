@@ -6,19 +6,19 @@ The root agent owns the task and final verification. Skills supply methods, refe
 
 | Requested result | Guidance and expected result |
 | --- | --- |
-| Understand a project or its recorded decisions | [Adapt](../../adapt/SKILL.md) for facts from read-only inspection. |
+| Understand a project or its recorded decisions | [Adapt](../../adapt/SKILL.md) for facts from read-only inspection and [tracing a live contract](../../adapt/references/TraceProjectBehavior.md). |
 | Check an external claim or research papers, documentation, communities, trends or history | [Search](../../search/SKILL.md) for sourced findings, disagreements and limits. |
 | Choose, keep, adjust or replace a tool or format | [Equip](../../equip/SKILL.md) for a recommendation or bounded pilot. |
-| Check tool or environment readiness | [Preflight](../../preflight/SKILL.md) for readiness and authorized setup. Exercise the actual behavior separately when readiness alone cannot establish it. |
+| Check tool or environment readiness | [Preflight](../../preflight/SKILL.md) for [target-specific readiness](../../preflight/references/EnvironmentReadiness.md) and authorized setup. Exercise the actual behavior separately when readiness alone cannot establish it. |
 | Set product direction, priorities, requirements, success measures or launch readiness | [Ship](../../ship/SKILL.md) to develop a recommendation. The human makes the product decision. |
 | Choose a lasting system boundary or compare design threats | [Architect](../../architect/SKILL.md) to compare designs, [model threats](../../architect/SKILL.md#model-threats-during-design) and [record settled boundary changes](../../architect/SKILL.md#record-the-decision) in the project’s ADR collection. |
-| Sequence substantial work, coordinate workers or check progress | [Plan](../../plan/SKILL.md) for steps, checks and authority. Use [root-led coordination](../../plan/SKILL.md#coordinate-workers) to delegate separable execution and [tracking](../../plan/SKILL.md#track-authorized-work) for status. |
+| Sequence substantial work, coordinate workers or check progress | [Plan](../../plan/SKILL.md) for [testable slices](../../plan/references/TestableSlices.md) and authority. Use [root-led coordination](../../plan/SKILL.md#coordinate-workers) to delegate separable execution and [tracking](../../plan/SKILL.md#track-authorized-work) for status. |
 
 ## Produce or change the work
 
 | Requested result | Guidance and expected result |
 | --- | --- |
-| Give a routine answer, make a known edit or implement settled requirements | [Execute](../SKILL.md) for general guidance. Work directly and run focused checks where needed. |
+| Give a routine answer, make a known edit or implement settled requirements | [Execute](../SKILL.md) for general guidance. Work directly for routine changes; use [delivery verification](VerifyDelivery.md) for substantial, integrated or environment-specific results. |
 | Get engineering, stack or CLI contract advice | [Code](../../code/SKILL.md) for implementation questions and [engineering practices](../../code/references/EngineeringPractices.md) for software changes and reviews. |
 | Write or review a document, report or in-product instructions, or turn a bug report into a ticket | [Author](../../author/SKILL.md) for writing, editorial findings or an [issue draft](../../author/references/IssueTriage.md) with reproduction status and priority. |
 | Position an offer, write marketing copy, plan a campaign or measure conversion | [Market](../../market/SKILL.md) for messaging, distribution and measurement. Use Ship for offer changes and Design for visual identity. |

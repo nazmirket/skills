@@ -106,6 +106,8 @@ A skill is a Markdown workflow with a trigger, guidance, and sometimes more deta
 
 For interface work, open [Web Design](../skills/design/references/formats/WebDesign.md) before writing UI code and use its table to find the guides for the decisions, states and controls being changed. Start with the approved or existing product reference and verify the affected flow in use. See [Design Sources](DesignSources.md) for the upstream materials behind the packaged guidance.
 
+For engineering work, start with the skill for the requested outcome. Its local references give worked examples, common failures and checks for the decisions it covers. See [Engineering Sources](EngineeringSources.md) for the upstream sources and where their techniques are applied.
+
 ## From a product decision to a running service
 
 Use the guidance and evidence that fit the requested result. A task may need several of these or only a focused check.

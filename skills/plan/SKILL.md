@@ -9,6 +9,7 @@ Use a plan on request or when dependencies, risk or coordination warrant one. Ke
 
 ## Build the plan
 
+- For multi-step work with uncertain requirements, shared contracts or independent deliverables, use [Plan testable slices](references/TestableSlices.md) before assigning implementation.
 - Establish the outcome, baseline, authority and acceptance criteria. Reuse settled decisions and evidence. Use [Adapt](../adapt/SKILL.md) for missing facts that affect the plan and [Architect](../architect/SKILL.md) for consequential system choices. Surface assumptions and bring material product or scope decisions to the human.
 - Sequence work by dependency and pair each step with a check. Specify owners, interfaces and integration checks for shared work. Include migration, cutover, stop and recovery steps when the risk warrants them. Use [Audit](../audit/SKILL.md#independent-review) when independent review is required or a distinct review would change readiness.
 

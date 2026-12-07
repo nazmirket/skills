@@ -15,12 +15,19 @@ Start from a before and after state. Name what motion would help a person notice
 
 Record just enough to build or evaluate it: trigger; logical change; initial, interrupted and final appearances; timing and easing; whether actions remain available; reduced-motion treatment. Reuse a product's motion conventions when they express the same behavior.
 
+## Give an expressive moment a purpose
+
+If the design feels flat, first see whether a stronger crop, a shift in density or a single clear focal point gives it energy at rest. In a frequently used workspace, feedback and continuity usually do more than a page entrance. A campaign, exhibit or demonstration can use one deliberate sequence when it reveals something the person came to see. Name what a still would leave unclear or what expressive beat the brief calls for; keep the rest readable while it plays.
+
+For example, a folding ramp guide could animate each heading on scroll, leaving the installation step just as hard to understand. Use a stable side view with labeled folded and open positions, and offer a user-triggered opening motion to show which way the hinge turns. Keep the written instruction and both positions available with motion reduced or the enhancement unavailable. Repeatedly switch positions mid-transition and check that the visible and accessible states agree with the last input. A frequent settings toggle should not inherit the demonstration's timing.
+
 ## Set timing and choreography
 
 - Start when the input is received. As a starting point for everyday UI, try roughly a tenth of a second for a small cue and a few tenths for an ordinary transition. Adjust for distance, perceived weight, repetition and readability. A longer explanatory sequence has a different job. These are tuning suggestions, not acceptance thresholds.
 - For a repeated keyboard or editing action, start with immediate feedback; add motion only when it clarifies a change without slowing the next action. For an anchored disclosure, a transition can originate near the trigger when that preserves spatial meaning. Use the current position when reversing, and keep an unrelated notification or navigation change from waiting on the effect.
 - Easing describes how speed changes. A quick response that settles gently often works for arrival; continuous progress should reflect the underlying process. A spring can carry momentum after release or interruption when that helps; excess bounce or settling time can make a direct control feel imprecise.
 - Use a shared origin or coordinated progress when elements describe one change. Overlap related motion, stagger only when reading order or causality benefits, and cap the total delay across a group. Make the usable state available as soon as its logical state allows it. Let navigation direction follow the actual hierarchy and locale.
+- Keep pointer targets and the surrounding layout stable. If a thumbnail has an optional hover effect, move its image within the frame rather than the hit area, and preserve a visible focus treatment and the same essential information without hover. Check the pointer at the edges of the target as well as a tap or keyboard activation.
 - For stand-alone animation, storyboard the key poses or frames and give viewers time to absorb important information. Preview at actual duration and frame size. Plan for a legible still or poster frame, meaningful loop boundary or ending, and captions or a textual alternative where the content calls for them.
 
 ## Preserve state during interruption

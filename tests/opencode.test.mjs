@@ -18,7 +18,10 @@ test('the OpenCode package contains the catalog, adapter and runtime files only'
   for (const path of [
     'instructions/AGENTS.md',
     'skills/design/references/formats/WebDesign.md', 'skills/design/references/formats/WebPatterns.md',
+    'skills/design/references/formats/WebLayout.md',
     'skills/design/references/flows/ChooseReference.md', 'skills/design/references/concepts/InterfaceStates.md',
+    'skills/design/references/concepts/Content.md', 'skills/execute/references/VerifyDelivery.md',
+    'skills/design/assets/content-stress.json', 'skills/design/scripts/full-page.mjs',
   ]) {
     assert.ok(shipped.has(path), `Missing runtime file: ${path}`);
   }

@@ -16,6 +16,8 @@ Use [Interface States](InterfaceStates.md) when the action can load, wait, retur
 
 Use the language of the task. Avoid naming a button `Continue` when `Review order` or `Save changes` tells the person what happens next. Put restrictions, prices, dates and deadlines beside the choice they qualify. State the actual consequence in a confirmation and use a specific action label, such as `Remove Alex from this team`. For errors, say what failed and what the person can do now; use a different explanation for no results, lack of access and a retryable failure. Check long or translated copy at the actual width. Keep essential information available if it wraps or if the UI uses a shorter label.
 
+Use [Content and interface copy](Content.md) to choose which facts to put on the surface and keep the wording consistent across the whole path.
+
 ## Review the whole task
 
 For a long form, submit two invalid fields alongside a valid entry. A summary can take focus and link to each affected input, with matching field-level messages. Follow each link with the keyboard, correct one field, submit again and check that the remaining error is findable and the valid value survives. Adapt the pattern to the form's length and validation timing.

@@ -1,5 +1,32 @@
 # Equip fit scenarios
 
+## Compare fit
+
+1. Describe a representative job, its hardest required case, and the current cost or recurring failure. Separate pass/fail requirements from preferences the owner can trade off. Give each material requirement an observable criterion. For example, "supports export" could require stable identifiers, offline operation and a clean import into two existing consumers.
+2. Check the installed stack, its supported options and any equivalent project tool first. Compare the smallest working adjustment with one credible alternative if a gap remains. If neither meets the job, consider a small custom implementation with a named maintainer. Check primary documentation, supported versions and available evidence using [Search](../../search/SKILL.md). State where you looked and mark important capabilities unknown when evidence is missing. A product listing or success on an easier sample does not settle a hard requirement.
+3. Reject an option when a hard requirement fails. Leave it unqualified when a deciding requirement is unverified. Among qualified options, compare costs that could change the decision:
+
+| Criterion | What to verify |
+| --- | --- |
+| Contract and environment | Normal and adverse cases, consumer formats and interoperability, supported runtime or host versions, and required access or offline behavior. |
+| Security, privacy and license | Permission scope, data destinations and retention, dependency or vendor trust, and terms that permit the actual use and distribution. Use [Audit](../../audit/SKILL.md#security-and-privacy-review) for material control questions. |
+| Delivery and ownership | Integration effort, upgrades, maintenance or support horizon, run costs at realistic volume, and who will own failures. Price the wrapper and its supported upgrade path if adapting an existing tool. |
+| Exit cost | Time and access needed to export state, preserve formats, restore the incumbent, and remove temporary permissions. Use [Migrate](../../migrate/SKILL.md) when persistent-state recovery needs separate work. |
+
+Avoid a composite score that hides a failed requirement, benchmarks that compare different outputs, and wrappers whose recurring upkeep costs more than the friction they remove.
+
+## Define a pilot
+
+Use the [prototype method](../../execute/references/Prototype.md) for an authorized disposable trial. Name the baseline and candidate versions, a representative workload with the hard case, the correctness guardrails, and the benefit that would justify a switch. Set an effort limit, decide what failure ends the trial, and describe how to remove the candidate and return to the baseline. Use the [measurement method](../../execute/references/MeasuredImprovement.md) when comparing measurable improvements. Report results against each deciding criterion, including any evidence gap, and recommend keep, adjust, pilot further or replace. A successful pilot establishes fit only within the tested conditions and does not authorize a material switch.
+
+### Worked pilot
+
+A team wants faster internal PDF exports. The incumbent meets accessibility and font requirements. A candidate claims faster rendering; it also offers a hosted mode. The comparison requires offline operation, all tagged headings and reading order preserved, and no new permissions. The team would consider changing only if repeated runs cut median rendering time for the largest report from the measured 44 seconds to 30 seconds or less. Allow half a day on approved synthetic short and peak reports, including the hardest font and layout case. Inspect the tag structure and reading order with the existing consumer and time both tools under the same conditions. Remove the isolated candidate when the pilot ends.
+
+If the candidate's median is 26 seconds but it drops heading tags, keep the incumbent and record which case failed. If the offline mode and tag preservation are verified and the timing target holds, compare integration, upgrade ownership and the return to the incumbent before recommending replacement under [Equip's authority rules](../SKILL.md#recommend-the-next-step). The hosted mode is outside this pilot's offline requirement.
+
+## Recognize recurring mismatches
+
 Use these cases to recognize the mechanism of a mismatch. Each situation is hypothetical; the recommendation depends on its stated constraints. Check real evidence before applying it to another project.
 
 | Working choice | What to challenge and try | Evidence or reason to keep it |

@@ -1,11 +1,11 @@
 ---
 name: migrate
-description: "Plan, rehearse or execute persistent-state changes that require separate preservation, compatibility or recovery work."
+description: "Plan, rehearse or execute a schema change, backfill or other persistent-state migration that needs separate preservation, compatibility or recovery work."
 ---
 
 # Migrate
 
-Make routine reversible edits directly. Use [Concurrent transitions](references/ConcurrentTransitions.md) when versions overlap or writes continue, [Architect](../architect/SKILL.md) for lasting design choices, [Plan](../plan/SKILL.md) for broader coordination and [Deploy](../deploy/SKILL.md) for activation and monitoring.
+Make routine reversible edits directly. Use [preservation and recovery](references/PreservationAndRecovery.md) when invariants, cutover gates or the recovery path need work. Use [Concurrent transitions](references/ConcurrentTransitions.md) when versions overlap or writes continue, [Architect](../architect/SKILL.md) for lasting design choices, [Plan](../plan/SKILL.md) for broader coordination and [Deploy](../deploy/SKILL.md) for activation and monitoring.
 
 ## Define the transition
 

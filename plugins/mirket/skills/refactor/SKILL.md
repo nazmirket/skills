@@ -14,7 +14,7 @@ Handle incidental simplification as part of the current task. Use [Architect](..
 
 ## Simplify and verify
 
-Apply [Engineering Practices](../code/references/EngineeringPractices.md) and make the smallest useful structural change. Consolidate rules whose callers must change together. Inspect the diff for contract changes.
+Apply [Engineering Practices](../code/references/EngineeringPractices.md) and make the smallest useful structural change. Use [reversible refactors](references/ReversibleRefactors.md) when moving a rule or redirecting several callers. Consolidate rules whose callers must change together. Inspect the diff for contract changes.
 
 Report defects discovered during the refactor. Fix an established violation separately when authorized and verify that correction. Use [Debug](../debug/SKILL.md) for unclear causes. Ask before changing product rules.
 

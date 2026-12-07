@@ -10,6 +10,14 @@ Use an established face when it carries the identity. Introduce a display face o
 
 Use the project's type scale. If there is none, define roles from real samples at the intended size before adding new sizes or weights. A headline, paragraph, form hint and data value have different jobs. In long reading, adjust measure and line height together; in dense tools, keep controls and numbers scannable while preserving legibility and zoom. Treat line length, case and tracking as choices to verify on the actual typeface and language.
 
+## Set a hierarchy with real content
+
+- Start with a heading that names the subject and a sentence or action beside it. Set those with the roles already available. If an extra size, color or decorative face is the only thing distinguishing two roles, first try changing their position, spacing or weight. One family can carry all roles; a second earns its place when it does a distinct job that the first cannot do well.
+- Give small text enough weight, space and [contrast](Colors.md#verify-pairs-and-states) to read as real content. A full-size section label can orient a reader returning to a manual; a tiny tracked label reading `FEATURES` above each heading consumes attention without helping anyone find a feature. Use case and typographic emphasis when they distinguish a real category or change the reading, and test the treatment in the actual language.
+- Keep numbers, units and qualifiers in the same visual group. In an energy statement, make `410 kWh` and `previous billing period` easy to associate before trying a large display treatment. In a comparison table, use the precision the data warrants, align comparable values and preserve signs, units and the distinction between zero and missing. Overflow treatment and tabular digits cannot fix an inconsistent number format.
+
+Read the page once as plain [content](Content.md) and once at the intended size. Repair duplicate roles, vague labels or missing qualifiers in the words before enlarging a heading to make it feel important.
+
 ## Check real text
 
 For mixed scripts, inspect both glyph shaping and [directional isolation](Responsive.md#check-mixed-direction-content). Use the actual fallback fonts at the intended size.

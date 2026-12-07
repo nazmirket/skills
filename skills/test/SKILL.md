@@ -11,7 +11,7 @@ Run known checks directly. Use this guidance when you need to choose or interpre
 
 - Derive expectations from a specification, accepted example or decision. Resolve material conflicts and continue undisputed checks.
 - Reuse applicable evidence, including CI for the exact revision and relevant matrix. Run the smallest remaining meaningful check plus unmet required checks. Open the matching [runner guide](references/README.md) only when runner behavior matters.
-- For warranted, authorized coverage, use the existing harness for deterministic behavior and manual checks for interactions automation cannot verify reliably. Keep the regression case near the cause. If the regression reached a user workflow, exercise that entry point once.
+- For warranted, authorized coverage, use [behavior tests](references/BehaviorTests.md) to choose an observable boundary and control nondeterminism in the existing harness. Use manual checks for interactions automation cannot verify reliably. Keep the regression case near the cause. If the regression reached a user workflow, exercise that entry point once.
 - Run new regression cases against the original in isolation and against the fix. Confirm failure for the intended reason and a pass on the fix. Preserve the worktree and report any blocked baseline.
 
 ## Run and report

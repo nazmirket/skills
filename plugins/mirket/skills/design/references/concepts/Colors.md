@@ -6,7 +6,7 @@ Use to establish palette roles, emphasis, tone, and states across the surfaces t
 
 Begin with foreground and surface pairs from the approved identity. Assign accent, action, focus, feedback and data roles as needed. On a busy screen, reserve the strongest difference in value or saturation for the decision that matters now. A brand accent shared by a decorative label, error and primary control needs additional cues to separate their jobs.
 
-Define the pairs before styling individual screens. Give a theme its own usable foregrounds, boundaries and feedback colors instead of inverting the light palette. On the web, set the supported `color-scheme` where it describes the actual surfaces so native controls can follow them. Check default control appearance and focus in forced-colors mode if relevant. Retain the operating system's cues unless an essential use needs a tested replacement.
+Define the pairs before styling individual screens. Give a theme its own usable foregrounds, boundaries and feedback colors instead of inverting the light palette. On the web, use `color-scheme: light dark` at the root when the page follows the system preference and implements both schemes. If the product offers an explicit theme override, set the root `color-scheme` to the active scheme so built-in fields and scrollbars agree with the app. Verify a reload and the override against the opposite OS preference. Check control appearance and focus in forced colors where relevant. Retain operating-system cues unless an essential use needs a tested replacement.
 
 ## Set where color draws attention
 

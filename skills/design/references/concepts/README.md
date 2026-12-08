@@ -8,6 +8,7 @@ Choose the craft guidance that answers the decision in front of you. A concept i
 - [UX](UX.md) — Actions, states, feedback, and recovery.
 - [Content and interface copy](Content.md) — Facts, voice, meaningful labels, and copy through a real path.
 - [Interface States](InterfaceStates.md) — Loading, empty, pending, failure, and recovery in real flows.
+- [Interface Finish](InterfaceFinish.md) — Diagnose local inconsistencies in hierarchy, spacing, controls, color and motion.
 - [Journey](Journey.md) — Tasks across steps, channels, and roles.
 - [Mobile](Mobile.md) — Touch and phone-specific constraints.
 - [Responsive](Responsive.md) — Reflow, reading order and mixed-direction content.

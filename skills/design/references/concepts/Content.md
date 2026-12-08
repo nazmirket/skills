@@ -21,6 +21,8 @@ Suppose the approved brief for a darkroom course says sessions last two hours, p
 
 A short category label can orient a reader in a long course catalog. The same label above every heading becomes a visual tic. A remarkable claim can lead an offer when there is evidence worth showing; swapping `seamless` for another adjective does not give the reader a reason to believe it. Use concise wording where the surrounding context already makes the object clear.
 
+For an existing page, trace each important claim to a fact, approved example or known behavior before rewriting. Keep a condition near the action it qualifies. If the proof is absent, narrow the claim or remove the redundant block. Specific names, statistics, ratings and sample screenshots are no substitute for evidence. A familiar action label is fine when the surrounding context tells the person exactly what it affects.
+
 ## Check the words in the actual path
 
 Read headings and controls on their own: can a reader tell what each section is about and where each action goes? Read the full text beside its evidence. Try substituting another product's name to find claims that could belong anywhere, while keeping useful familiar labels such as `Search` where they do their job. Read the original aloud to find repeated cadences, excessive qualifiers and avoidable terminology shifts.

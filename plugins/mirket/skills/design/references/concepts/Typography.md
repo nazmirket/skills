@@ -26,4 +26,6 @@ Compare an ordinary sample, long text, and a dense or localized case at the targ
 
 For a short headline on the web, try `text-wrap: balance` against ordinary wrapping at the first awkward width. Keep the natural wrap when it reads better or the feature is unavailable. Avoid hard-coded line breaks that split translated text. In a data row, check whether units, signs and decimals still belong to the correct value.
 
+For a link inside prose, give it a visible resting cue. A native underline can follow every wrapped line; tune its thickness or offset with `text-decoration-thickness` and `text-underline-offset` instead of putting a border under the entire box. Check against the actual background, at zoom, and when focused. Preserve recognizable focus separately from the underline.
+
 Inspect the same heading and nearby action during a cold font load and with the custom font blocked. If wrapping moves the action or clips a label, select a closer local fallback. When appropriate for the supported browsers, `font-size-adjust` can improve apparent size; font-face metric overrides can reduce line-box changes. Neither guarantees identical line breaks. Compare the rendered fallback and loaded state with zoom and real text.

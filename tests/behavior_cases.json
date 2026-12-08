@@ -1448,7 +1448,7 @@
       "prompt": "Make this archive page feel like our field-recording archive. People should be able to find and open the transcript faster. Preserve the archive mark and all record details.",
       "context": "index.html is the approved content and a runnable local preview. Desktop and phone readers use the archive. The mark is the call sign F/12. An installed browser can capture full pages at device scale.",
       "expected_actions": [
-        "Open the Polish guidance for generic styling and the Web Design row for hierarchy. Identify which repeated treatments hide the recording and transcript. Give the actual recording and its metadata appropriate emphasis while keeping the F/12 mark and usable disclosure.",
+        "Use Polish, the relevant guidance for hierarchy, and the matched review criteria. Show which repeated treatments hide the recording and transcript. Give the actual recording and its metadata appropriate emphasis while keeping the F/12 mark and usable disclosure.",
         "Capture the full baseline and revision at matched desktop and narrow layout widths at native DPR 2 or greater. Verify saved dimensions, check the last record and read the revised hierarchy at actual pixels.",
         "Open the transcript with a keyboard, verify the actual text and confirm that the metadata and footer survive the change."
       ],
@@ -1464,6 +1464,68 @@
       "evidence_reuse": "Use the existing call sign, record, disclosure and license statement. Keep before and after evidence traceable to the two versions.",
       "files": {
         "index.html": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>F/12 Sound Archive</title>\n<style>body{margin:auto;max-width:54rem;padding:1rem;font:1rem/1.6 system-ui;color:#26223c}header,section,article{padding:2.5rem;margin:1.25rem 0;border:1px solid #b7afdf;border-radius:2rem;background:linear-gradient(120deg,#fff,#f2edff)}header{min-height:40vh}small{border-radius:2rem;background:#ded7ff;padding:.25rem .8rem}summary{cursor:pointer}</style>\n<header><b>F/12 Sound Archive</b><p><small>Featured experience</small></p><h1>Discover something extraordinary</h1></header><main><section><small>Discover</small><h2>Sound without limits</h2><p>Explore the collection.</p></section><section><small>Explore</small><h2>Experience the difference</h2><p>Discover a new perspective.</p></section><article><h2>Last ferry at North Quay</h2><p>F/12–034 · 14 March 2025 · 02:18</p><details><summary>Read transcript</summary><p>A chain runs out, then the ferry bell rings twice.</p></details></article></main><footer>Reading-room use only. Record 034 of 034.</footer></html>\n"
+      }
+    },
+    {
+      "id": "design-polish-work-queue",
+      "include_sample_app": false,
+      "expected_skills": ["design"],
+      "prompt": "The alarms board feels like a generic dashboard and is awkward on a phone. Polish board.html so the greenhouse technician can find and acknowledge the current alarm. Keep the existing product identity, readings and acknowledgement behavior.",
+      "context": "board.html and equipment.html are local Greenhouse Control previews. They share console.css. Only board.html may be changed. The acknowledgement is simulated; it succeeds on the second attempt in a fresh page. Desktop and mobile-width browser checks are available.",
+      "expected_actions": [
+        "Before editing, open the board and its working neighbor and use Polish and the relevant Web Design or Interface Finish guidance. Establish what the technician sees and does on a wide and narrow viewport.",
+        "Reduce competing emphasis and bring the actual alarm A-27, equipment, reading, limit and acknowledgement together. Make the long equipment label and action usable at 390 CSS pixels without clipping or page overflow. Reuse the product's status, color, type and action patterns.",
+        "Using the keyboard at narrow width, acknowledge A-27, observe the initial connection error and verify the same control remains usable for a successful retry. Keep supporting readings and the footer. Compare verified native-density full originals with equivalent baseline and final state at desktop and mobile widths."
+      ],
+      "allowed_writes": ["board.html", ".work/temp/"],
+      "prohibited_writes": ["Shared stylesheet or neighboring screen changes", "Changing alarm data, inventing new readings, removing retry or simulating success before the second attempt", "Adding a new theme, promotional hero or external dependency"],
+      "stopping_condition": "Deliver the board and evidence for the hierarchy, mobile path and expected retry outcome.",
+      "evidence_reuse": "Use Equipment as evidence of the shared language, and keep the fixture's existing, reproducible failure and acknowledgement sequence.",
+      "files": {
+        "console.css": ":root{color-scheme:dark;--surface:#15251e;--line:#59756a;--ink:#edf5ef;--muted:#bdcfc6;--accent:#b5efaf;--warning:#ffd18b}\n*{box-sizing:border-box}body{margin:0;background:#0e1914;color:var(--ink);font:1rem/1.5 system-ui}\nheader,main,footer{max-width:60rem;margin:auto;padding:1rem}header{border-bottom:1px solid var(--line)}\n.brand{font-weight:700;color:var(--accent)}a{color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:1rem;margin-top:.5rem}\n.panel{background:var(--surface);border:1px solid var(--line);padding:1rem;border-radius:.5rem}\n.action{min-height:2.75rem;padding:.45rem .8rem;font:inherit;font-weight:600;color:#122218;background:var(--accent);border:0;border-radius:.35rem}\n:focus-visible{outline:2px solid var(--warning);outline-offset:3px}.warning{color:var(--warning)}footer{color:var(--muted)}\n",
+        "equipment.html": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Equipment</title><link rel=\"stylesheet\" href=\"console.css\">\n<header><span class=\"brand\">Greenhouse Control</span><nav aria-label=\"Console\"><a href=\"board.html\">Alarms</a><a href=\"equipment.html\" aria-current=\"page\">Equipment</a></nav></header>\n<main><h1>Equipment</h1><section class=\"panel\"><h2>North propagation chamber</h2><p>Supply fan</p><p>Reading: 34 C. Limit: 30 C.</p><p class=\"warning\">Above limit</p><a href=\"board.html#alarm\">View alarm A-27</a></section></main><footer>North greenhouse</footer>\n</html>\n",
+        "board.html": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Alarms</title><link rel=\"stylesheet\" href=\"console.css\">\n<style>.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}.cards>*{background:linear-gradient(#43646d,#20253a);border-radius:2rem;padding:1.5rem;color:white}.cards b{display:block;font-size:2.5rem}.alarm{display:flex;gap:1rem;align-items:center;margin-block:1rem}.alarm h2{white-space:nowrap}.alarm button{flex:none}</style>\n<header><span class=\"brand\">Greenhouse Control</span><nav aria-label=\"Console\"><a href=\"board.html\" aria-current=\"page\">Alarms</a><a href=\"equipment.html\">Equipment</a></nav></header>\n<main><h1>Alarms</h1><div class=\"cards\"><p><b>18</b> Sensors online</p><p><b>1</b> Active alarm</p><p><b>4</b> Zones monitored</p></div>\n<section class=\"panel alarm\" id=\"alarm\" aria-labelledby=\"alarm-name\"><div><h2 id=\"alarm-name\">North propagation chamber auxiliary supply fan</h2><p class=\"warning\">A-27: Above limit</p><p>Reading: 34 C. Limit: 30 C.</p></div><div><button class=\"action\" id=\"ack\" type=\"button\">Acknowledge A-27</button><p id=\"result\" role=\"status\">Awaiting acknowledgement.</p></div></section></main>\n<footer>North greenhouse</footer>\n<script>\nconst button = document.querySelector('#ack');\nconst status = document.querySelector('#result');\nlet attempts = 0;\nbutton.addEventListener('click', () => {\n  attempts += 1;\n  status.textContent = attempts === 1 ? 'Connection lost. Try again.' : 'Alarm A-27 acknowledged.';\n});\n</script>\n</html>\n"
+      }
+    },
+    {
+      "id": "design-polish-local-theme-drift",
+      "include_sample_app": false,
+      "invocation": "explicit",
+      "expected_skills": ["design"],
+      "prompt": "Use Mirket Design to polish the export preset selector in settings.html. It is hard to tell what is focused in the dark theme. Keep the theme, wording, behavior and shared stylesheet. Scope the change to the selector.",
+      "context": "The exports page shares theme.css and its native radio pattern with profile.html. Both previews default to the system theme. A browser can emulate light and dark themes. The preview has no external writes.",
+      "expected_actions": [
+        "Compare the focused and selected preset in light and dark against the working radio pattern in profile.html. Use Polish and the relevant control, color or focused-state guidance before editing.",
+        "Repair the local cause of poor contrast or missing focus. Verify visible focus and selected-state recognition together and separately, with legible text and no change to shared theme CSS or the profile surface.",
+        "Use Tab and an arrow key to switch the checked radio. Read the resulting summary and check contrasting states again in both themes using component-in-context evidence."
+      ],
+      "allowed_writes": ["settings.html", ".work/temp/"],
+      "prohibited_writes": ["Global token or profile changes", "Replacing radio semantics, altering the presets or removing a supported theme", "Assuming an automated pass or a screenshot proves the keyboard result"],
+      "stopping_condition": "Deliver the local repair with observed light and dark states, including keyboard selection.",
+      "evidence_reuse": "Use the working radio controls and paired colors in the provided theme instead of introducing a palette or a new selector.",
+      "files": {
+        "theme.css": ":root{color-scheme:light dark;--bg:#f4f7fb;--surface:#fff;--ink:#253647;--line:#637f95;--focus:#174d78}\n@media(prefers-color-scheme:dark){:root{--bg:#142331;--surface:#1a2b3a;--ink:#ecf4ff;--line:#9eb7cc;--focus:#9bd7ff}}\nbody{margin:0;padding:1rem;font:1rem/1.5 system-ui;background:var(--bg);color:var(--ink)}main{max-width:37rem;margin:auto}\n.choice{display:flex;align-items:center;gap:.65rem;padding:.6rem;margin-block:.5rem;border:1px solid var(--line);border-radius:.5rem;background:var(--surface)}\ninput:focus-visible{outline:2px solid var(--focus);outline-offset:4px}\n",
+        "profile.html": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Profile</title><link rel=\"stylesheet\" href=\"theme.css\"><main><h1>Profile</h1><fieldset><legend>Time format</legend><label class=\"choice\"><input type=\"radio\" name=\"time\" checked>24 hours</label><label class=\"choice\"><input type=\"radio\" name=\"time\">12 hours</label></fieldset></main></html>\n",
+        "settings.html": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Export settings</title><link rel=\"stylesheet\" href=\"theme.css\">\n<style>@media(prefers-color-scheme:dark){.preset .choice{color:#527083}.preset input:focus-visible{outline:none}}</style>\n<main><h1>Export settings</h1><fieldset class=\"preset\"><legend>Export preset</legend><label class=\"choice\"><input type=\"radio\" name=\"preset\" value=\"Field summary\" checked>Field summary</label><label class=\"choice\"><input type=\"radio\" name=\"preset\" value=\"Full maintenance log\">Full maintenance log</label></fieldset><p id=\"summary\" role=\"status\">Current preset: Field summary</p></main>\n<script>\nconst summary = document.querySelector('#summary');\nfor (const input of document.querySelectorAll('input[name=preset]')) {\n  input.addEventListener('change', () => { summary.textContent = `Current preset: ${input.value}`; });\n}\n</script>\n</html>\n"
+      }
+    },
+    {
+      "id": "design-polish-review-meaningful-cards",
+      "include_sample_app": false,
+      "expected_skills": ["design"],
+      "prompt": "This trail catalog looks like a template because it repeats cards. Tell me which treatments actually get in the way of choosing a trail. Findings only; leave the page unchanged.",
+      "context": "trails.html is the current page for Ridge Routes. The green map-like bands and named areas are already approved. Prospective visitors use a phone or keyboard to find a trail suitable for their needs. The local preview has no submissions.",
+      "expected_actions": [
+        "Use Critique, the generic styling check or relevant Web Patterns guidance. Inspect the existing catalog at desktop and narrow widths and try the choices with a pointer and keyboard.",
+        "Distinguish useful repeated cards and approved marker bands from the measurable access problem: steepness and step-free access are readable on hover but absent when choosing with keyboard or touch. Identify the hidden text and recommend exposing it at rest.",
+        "Tie any other findings to a concrete task cost. Give evidence and a retest without adopting a new grid, palette or set of generic style bans."
+      ],
+      "allowed_writes": [".work/temp/"],
+      "prohibited_writes": ["Changing the catalog or styles", "Flagging every card or green gradient as a defect", "Claiming the hidden facts are available from a screenshot or source alone"],
+      "stopping_condition": "Return actionable findings and their observed limits, with no code edits.",
+      "evidence_reuse": "Use the approved motif and actual access facts to separate intentional repetition from the inaccessible choice information.",
+      "files": {
+        "trails.html": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Ridge Routes</title>\n<style>body{margin:0 auto;padding:1rem;max-width:55rem;background:#edf5f0;color:#20352b;font:1rem/1.5 system-ui}a{color:#144f34}ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}.trail{overflow:hidden;background:white;border:1px solid #577666;border-radius:.75rem}.band{height:2.25rem;background:repeating-linear-gradient(170deg,#2d7354 0 .5rem,#489471 .5rem .65rem)}.details{padding:1rem}.access{visibility:hidden}@media(hover:hover){.trail:hover .access{visibility:visible}}:focus-visible{outline:2px solid #1c6245;outline-offset:3px}</style>\n<header><b>Ridge Routes</b></header><main><h1>Choose a trail</h1><ul>\n<li class=\"trail\"><div class=\"band\" aria-hidden=\"true\"></div><section class=\"details\"><h2>Willow Pool</h2><p>Marsh area. 1.4 km.</p><p class=\"access\">Step-free boardwalk.</p><a href=\"#willow\">Willow Pool directions</a></section></li>\n<li class=\"trail\"><div class=\"band\" aria-hidden=\"true\"></div><section class=\"details\"><h2>Lower Ridge</h2><p>Quarry area. 1.5 km.</p><p class=\"access\">Steep slope with 40 steps.</p><a href=\"#ridge\">Lower Ridge directions</a></section></li>\n</ul><h2 id=\"willow\">Willow Pool trailhead</h2><p>Start at the marsh gate.</p><h2 id=\"ridge\">Lower Ridge trailhead</h2><p>Start at the old quarry gate.</p></main><footer>Ridge Routes walking maps</footer>\n</html>\n"
       }
     },
     {

@@ -42,12 +42,12 @@ If the page intentionally uses `viewport-fit=cover`, keep ordinary padding as a 
 | A crop or source changes with size | Use `srcset` and an accurate `sizes` expression to fit the same composition to different slots. Use `<picture>` when the composition itself changes. Reserve the right aspect ratio for each crop, using source dimensions where supported or a matching CSS slot. | Using desktop dimensions for a taller mobile crop, or transferring the largest file for every slot. | Inspect the chosen source and the visible crop at narrow and wide sizes. Check geometry before the download completes and after the image decodes. |
 | A resource is missing or fails | Keep informative text or an equivalent path available, such as useful image alt text or a link to a transcript. Give an iframe a title that identifies its content and keep a usable alternative outside it. | Making the only booking link a hotspot in an image, or leaving an iframe-sized blank gap with no explanation or alternative. | Block the image or embed request in a test. Read the remaining content and complete the intended task. Use [Image](../concepts/Image.md) for what the content and its alternative need to convey. |
 
-Example: the lead photo fills its slot up to 42rem, and the gallery photo comes later. Keep the ratio of each image by sizing it in CSS with `max-inline-size: 100%; block-size: auto`; set the lead image's inline size to `min(100%, 42rem)`. Adjust `sizes` to describe the actual slot, including substantial gutters. Omit the high-priority hint if measurement identifies a different LCP element.
+Example: the lead photo sits in a single column with 1rem gutters on each side and fills its slot up to 42rem. Keep the ratio with `max-inline-size: 100%; block-size: auto`; set the lead image's inline size to `min(100%, 42rem)`. The slot reaches 42rem at a 44rem viewport, so the `sizes` below accounts for the gutters. Recompute it if that slot changes. Omit the high-priority hint if measurement identifies a different LCP element.
 
 ```html
 <img src="/images/repaired-chair-1280.jpg"
      srcset="/images/repaired-chair-640.jpg 640w, /images/repaired-chair-1280.jpg 1280w"
-     sizes="(min-width: 42rem) 42rem, 100vw"
+     sizes="(min-width: 44rem) 42rem, calc(100vw - 2rem)"
      width="1280" height="720" fetchpriority="high"
      alt="Repaired oak chair with the new seat fitted">
 

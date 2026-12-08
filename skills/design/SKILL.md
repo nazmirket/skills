@@ -1,11 +1,13 @@
 ---
 name: design
-description: "Design visual artifacts and interfaces. Required before implementing visual work or changing UI layout, styling, interaction, motion or accessibility, including code-first work. Use for design critique, interface polish and visual or interaction verification."
+description: "Design, critique and verify visual work. Use to polish an existing UI or fix a generic, templated look. Required before implementing visual work or changing UI layout, styling, interaction, motion or accessibility, including code-first work."
 ---
 
 # Design
 
 Apply Design before implementing a visual artifact or changing UI layout, styling, interaction, motion or accessibility, including code-first and delegated work. Combine it with engineering or other guidance for the rest of the task.
+
+For an existing interface that should feel clearer, more finished or less generic, start with [Polish](references/flows/Polish.md) before editing. Inspect the running interface and preserve the established design and behavior. Use [Redesign](references/flows/Redesign.md) when the request changes the structure or direction and [Critique](references/flows/Critique.md) for findings only.
 
 1. **Ground each material design decision.** Inspect the approved target or the closest working product pattern. Use [Choose a design reference](references/flows/ChooseReference.md) for new direction, layout or interaction. Identify the user task, what must carry over and what could break. Use an outside example or a platform pattern when a material choice remains open. A settled direction needs no new brief or mockup.
 2. **Read and apply the relevant guide before editing.** Use [Web Design's decision table](references/formats/WebDesign.md#open-the-guides-that-apply) for a web page, component or feature. For a known behavior-only repair, go directly to the [interaction check](references/flows/CollectEvidence.md#check-an-interaction) and the matching [web pattern](references/formats/WebPatterns.md) or [mobile guide](references/formats/MobileDesign.md). For other work select the matching [format](references/formats/README.md), [craft guide](references/concepts/README.md) or [style reference](references/styles/README.md). Open the actual guide; apply it to a decision and its check. Reuse relevant guidance already in context when the decision and conditions still match.
@@ -18,7 +20,7 @@ Apply Design before implementing a visual artifact or changing UI layout, stylin
 | Resize, crop or export approved artwork to exact specifications | [Image](references/concepts/Image.md) or [Vector Design](references/formats/VectorDesign.md). Preserve the source, use a deterministic edit or export, and reopen the output to check the requested geometry or format. |
 | Compare visual or interaction approaches | [Prototype a comparison](references/flows/Create.md#compare-approaches-without-changing-production) |
 | Change an existing interface's structure or direction, including for a concept or supplied target | [Redesign](references/flows/Redesign.md) |
-| Improve an established direction or remove generic AI styling | [Polish](references/flows/Polish.md) |
+| Refine existing UI, fix visual drift or remove generic styling | [Polish](references/flows/Polish.md) and the [affected craft decisions](references/concepts/InterfaceFinish.md) |
 | Critique a preview, export or interaction design | [Critique](references/flows/Critique.md) and the deliverable's format |
 | Verify a specific interaction outcome, such as focus returning after Escape | [Check an interaction](references/flows/CollectEvidence.md#check-an-interaction) |
 | Explain how to inspect or export with a named design tool | The matching [tool guide](references/tools/README.md) |

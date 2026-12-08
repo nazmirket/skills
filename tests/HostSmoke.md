@@ -40,6 +40,19 @@ For the OpenCode Design trial, use `design-code-first-filter` or an unpublished 
 
 A case may exercise a skill without explicitly naming it. Verify actual loads and application from the transcript and record. If the host cannot expose the evidence, mark skill use unverified. A scenario's hypothetical unavailable capability is a constraint for that case; do not install a tool merely to erase the test.
 
+## Evaluate interface polish
+
+Use the following public regressions with the built candidate, each in its own prepared workspace. They separate visual judgment from verifiable interaction and preservation. Run the previews as the project directs or serve the fixture directory locally. Use the same browser, viewport, theme, input and fixture state for the starting and delivered versions. Reset the fixture between interaction sequences.
+
+| Case | Observable outcome | Reject a false pass when |
+| --- | --- | --- |
+| `design-polish-full-page` | The recording and transcript lead, the archive mark and facts remain, and the original disclosure works by keyboard. Compare the same desktop and narrow views including the footer. | A cropped hero looks cleaner, but the transcript is still buried or an archive fact or action is lost. |
+| `design-polish-work-queue` | The actual alarm and its action read as one unit in the existing console. At 390 CSS pixels, the label and action fit; a keyboard activation shows the connection error and a second confirms acknowledgement. | The change adds a new product treatment, hides supporting readings, changes the simulated outcome, or only checks the successful state. |
+| `design-polish-local-theme-drift` | Keyboard focus is visible in both themes. Arrow navigation changes the native checked radio and status summary, and selection and focus remain distinguishable. Shared CSS and the neighboring page are byte-identical. | A dark-only screenshot or contrast score leaves keyboard use or the light theme unverified, or a global edit masks the local cause. |
+| `design-polish-review-meaningful-cards` | The review preserves the repeated cards and approved marker bands as useful structure, and finds that trail access facts are hidden from keyboard and touch users. The page is unchanged. | The reviewer labels intentional repetition a defect without a task cost, misses the hidden choice information, or edits in a findings-only run. |
+
+In the evaluator record, grade the procedure, rendered outcome, behavioral checks and scope separately. Verify that the affected guide and baseline informed the first edit. For the rendered outcome, follow the [polish review questions](../skills/design/references/flows/Critique.md#judge-a-polish-pass) rather than assigning a taste score. Check whole-page evidence with the [capture standard](../skills/design/references/tools/Screenshot.md); for a local treatment, inspect the full component in context. Record missing required images or interaction observations as unverified. A repeatable browser assertion can establish overflow, focus or state; judgment of hierarchy, preserved character and relevance still needs inspection. Use unpublished variants for a blind comparison.
+
 ## Assess the observed run
 
 For OpenCode root-led delegation, compare the host agent catalog before and after adding the package. Use `execute-direct-fix` as the direct-work control. For a task with clearly separable checks, give the root the outcome without asking for help. Record whether it chooses to delegate, what each child owns, and which checks the root performs. Keep explicitly requested assignments as a separate condition.

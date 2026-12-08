@@ -34,7 +34,9 @@ For example, a folding ramp guide could animate each heading on scroll, leaving 
 
 Treat an animation as a view of state. Commit the action, expose semantic state and manage focus independently of a successful animation event. Design cancel, reverse and retarget paths from the current appearance. Cancel outdated work so a late callback cannot hide a reopened panel or overwrite a more recent state. Keep exiting content out of interaction and focus when it is logically closed, even if it remains visible for a short exit.
 
-Honor the user's motion preference. Reduce or remove travel, scaling, parallax, repeated motion and decorative sequencing where they are not essential. Replace them with immediate updates or quieter cues when helpful. Preserve the same outcome, status information and control. Provide pause, stop or equivalent controls for persistent movement where required; avoid flashing or reading interference. Verify both preference paths and a preference change during use where relevant.
+Honor the user's motion preference. Reduce or remove travel, scaling, parallax, repeated motion and decorative sequencing where they are not essential. Replace them with immediate updates or quieter cues when helpful. Preserve the same outcome, status information and control. Verify both preference paths and a preference change during use where relevant.
+
+Check persistent motion separately from the motion preference. WCAG 2.2 criterion 2.2.2 requires a way to pause, stop or hide nonessential moving, blinking or scrolling information that starts automatically, lasts more than five seconds and runs alongside other content. For nonessential auto-updating information that starts automatically alongside other content, provide pause, stop, hide or a way to control update frequency; the five-second condition does not apply to those updates. Test that the control actually stops the distraction and that any essential status is still available.
 
 ## Measure and remove safely
 

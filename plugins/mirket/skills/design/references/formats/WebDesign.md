@@ -1,6 +1,6 @@
 # Web design
 
-Use before creating or materially changing a website, web app or browser component. A redesign starts from the live baseline. For a known behavior-only repair, go to the matching [web pattern](WebPatterns.md) and [interaction check](../flows/CollectEvidence.md#check-an-interaction) directly.
+Use before creating or materially changing a website, web app or browser component. For refinement of an existing direction, start with the live baseline and [Polish](../flows/Polish.md). For a known behavior-only repair, use the matching [web pattern](WebPatterns.md) and [focused interaction check](../flows/CollectEvidence.md#check-an-interaction).
 
 ## Define the web result
 
@@ -21,7 +21,8 @@ Read the relevant sections before implementation. A narrowly scoped change can g
 
 | The change affects | Read and apply |
 | --- | --- |
-| Page structure, visual hierarchy, typography or a generic-looking design | [Composition](../concepts/Composition.md) for grouping and priority; [Typography](../concepts/Typography.md) or [Colors](../concepts/Colors.md) when those roles change. Use [Polish](../flows/Polish.md#remove-generic-styling) to replace a generic treatment. |
+| Existing UI feels generic, inconsistent or unfinished | [Polish](../flows/Polish.md) to ground the change, [Interface Finish](../concepts/InterfaceFinish.md) for details and [matched review](../flows/Critique.md#judge-a-polish-pass) to verify what improved and what survived. |
+| Page structure, visual hierarchy or text roles | [Composition](../concepts/Composition.md) for grouping and priority; [Typography](../concepts/Typography.md) or [Colors](../concepts/Colors.md) when those roles change. |
 | An offer, section sequence, action label or recovery copy | [Content and interface copy](../concepts/Content.md) for the facts and words that support the next decision. |
 | A component, variant, theme or shared token | [Design Systems](../concepts/DesignSystem.md#specify-a-reusable-component) for relevant state combinations, system reuse and changes across callers. |
 | Buttons, links, focus rings, hit areas or touch | [Web Patterns: controls, focus and touch](WebPatterns.md#controls-focus-and-touch) and [Accessibility](../concepts/Accessibility.md) for applicable criteria. |

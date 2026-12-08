@@ -22,7 +22,6 @@ Use [delivery pipeline practices](references/DeliveryPipelines.md) for CI/CD des
 
 ## Operate and recover
 
-- **Assess health.** Pin the service, environment, affected users and relevant dependencies or changes. Check the consumer path and component status against runbook objectives. Check signal freshness and coverage, and compare expected events or revisions with actual status. Distinguish accepted, pending, failed and completed work. Report missing thresholds. For a watch, define mechanism, scope, duration and escalation owner.
-- **Mitigate.** Establish impact and timeline, preserve sanitized evidence and prioritize authorized, reversible action. Distinguish transient lag from persistent failure. Reconcile state before bounded retries and use verified checkpoints. Use the rollout steps for software recovery and Migrate for state. [Debug](../debug/SKILL.md) investigates causes. External messages require authority.
-- **Verify recovery.** Recheck the consumer path and original health condition over a meaningful window. Verify backup recovery by restoring in an authorized isolated environment and reconciling data and permissions. Record backlog, lost work and manual reconciliation. Address runbook gaps and recurring failures within scope.
-- Report the observed window and scope, continuing monitoring, unresolved issues and the next owner and action.
+Start with [health and recovery](references/operations/HealthAndRecovery.md) for stale or conflicting signals, an incident, or backup recovery. For a simple check, pin the service and target, verify the current consumer path and freshness, and report the observed window and gaps.
+
+Health-only work ends with the judgment and any agreed watch. For authorized mitigation, preserve evidence and prefer reversible action. Use [rollout and recovery steps](#roll-out-and-observe) when switching software, [Migrate](../migrate/SKILL.md) when reconciling state, and [Debug](../debug/SKILL.md) for a cause that needs separate investigation. Report recovered behavior, remaining backlog or loss, and who acts next. External messages require authority.

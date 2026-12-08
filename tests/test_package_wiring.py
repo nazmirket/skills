@@ -207,7 +207,7 @@ class PackageWiringTest(unittest.TestCase):
                 if anchor:
                     self.assertIn(anchor, heading_anchors(destination.read_text(encoding="utf-8")))
 
-    def test_engineering_workflows_link_directly_to_core_procedures(self):
+    def test_workflows_link_directly_to_core_procedures(self):
         # A link from an index or another skill does not serve the workflow at its decision point.
         procedures = {
             "adapt": {"adapt/references/TraceProjectBehavior.md"},
@@ -215,12 +215,16 @@ class PackageWiringTest(unittest.TestCase):
             "audit": {"audit/references/SecurityReview.md", "code/references/EngineeringPractices.md"},
             "code": {"code/references/ModuleInterfaces.md", "code/references/EngineeringPractices.md"},
             "debug": {"debug/references/FirstDivergence.md", "code/references/EngineeringPractices.md"},
+            "deploy": {"deploy/references/operations/HealthAndRecovery.md"},
+            "design": {"design/references/flows/CollectEvidence.md", "design/references/formats/WebDesign.md"},
             "equip": {"equip/references/FitScenarios.md"},
-            "execute": {"execute/references/VerifyDelivery.md", "code/references/EngineeringPractices.md"},
+            "execute": {"execute/references/VerifyDelivery.md", "execute/references/VersionedDistribution.md",
+                        "code/references/EngineeringPractices.md"},
             "migrate": {"migrate/references/PreservationAndRecovery.md"},
             "plan": {"plan/references/TestableSlices.md"},
             "preflight": {"preflight/references/EnvironmentReadiness.md"},
             "refactor": {"refactor/references/ReversibleRefactors.md", "code/references/EngineeringPractices.md"},
+            "search": {"search/references/AssessEvidence.md"},
             "test": {"test/references/BehaviorTests.md"},
         }
         for skill, guides in procedures.items():

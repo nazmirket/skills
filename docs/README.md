@@ -54,12 +54,12 @@ Use the object form of `plugins` in your global `~/.config/opencode/opencode.jso
 
 | Option | Default | Effect |
 | --- | --- | --- |
-| `skillPrefix` | `"mirket"` | Sets the lowercase kebab-case prefix, e.g. `team-design`. `""` uses bare IDs. Reserve the chosen namespace for Mirket; OpenCode's native source precedence applies if a project defines the exact same ID. |
+| `skillPrefix` | `"mirket"` | Sets the lowercase kebab-case prefix, e.g. `team-design`. `""` uses bare IDs. If a project skill takes the exact same ID, choose an unused prefix so the packaged skill can load. |
 | `instructions` | `true` | Adds the packaged routing and the configured IDs for Execute and Design. Set to `false` if you manage Mirket guidance separately. |
-| `designPaths` | `[]` | Lists files or directories relative to the project root. Native `edit` actions affecting them require a successful `skill` tool load of the packaged Design in the writing session. |
+| `designPaths` | `[]` | Lists files or directories relative to the project root. Native `edit` actions affecting them require the writing session to load packaged Design with `skill` and open a packaged Design guide with `read`. |
 | `rootDelegation` | `true` | Reserves native subagent calls for the root session. Set to `false` to use OpenCode's delegation behavior alone. |
 
-Choose paths where Design should be required. The path rule applies to every native edit there, including literal edits. Project permissions still control the edit after Design loads. The gate checks the skill load; reference selection and rendered verification remain agent instructions. External editors and shell writes fall outside the native `edit` permission. A child editing a protected path loads Design in its own session.
+Choose paths where Design should be required. The path rule applies to every native edit there, including literal edits. The gate checks for a completed load and a completed read of a Markdown guide inside Design's `references/`; indexes do not count. Selecting and applying the guide for the current change and verifying the result in use remain agent instructions. Project permissions still control the edit. Each writing session, including a child, needs its own evidence in context. External editors and shell writes fall outside the native `edit` permission.
 
 Your selected agent owns the task. It handles simple or tightly coupled changes itself. When splitting the work clearly saves time or effort, it can assign native subagents without a separate request. For example, while one child investigates an export format, another can trace its consumers. If the investigation changes an assumption about the format, the root sends the update to the second child and checks the result against the new information.
 
@@ -104,7 +104,7 @@ A skill is a Markdown workflow with a trigger, guidance, and sometimes more deta
 | Release, roll out, and operate | [Versioned distribution](../skills/execute/references/VersionedDistribution.md) for preparation and publication; [Deploy](../skills/deploy/SKILL.md) for activation and [service health and recovery](../skills/deploy/SKILL.md#operate-and-recover) |
 | Coordinate, hand off, pause, or resume work | [Plan](../skills/plan/SKILL.md#coordinate-workers) for assignments and integration checks; [Brief](../skills/brief/SKILL.md) for handoffs and continuity |
 
-For interface work, open [Web Design](../skills/design/references/formats/WebDesign.md) before writing UI code and use its table to find the guides for the decisions, states and controls being changed. Start with the approved or existing product reference and verify the affected flow in use. See [Design Sources](DesignSources.md) for the upstream materials behind the packaged guidance.
+For web interface work, use [Web Design's decision table](../skills/design/references/formats/WebDesign.md#open-the-guides-that-apply) to find the guides for the decisions, states and controls being changed. For a known behavior repair, go directly to the [interaction check](../skills/design/references/flows/CollectEvidence.md#check-an-interaction) and the affected pattern. Start with the approved or existing product reference and verify the affected flow in use. See [Design Sources](DesignSources.md) for the upstream materials behind the packaged guidance.
 
 For engineering work, start with the skill for the requested outcome. Its local references give worked examples, common failures and checks for the decisions it covers. See [Engineering Sources](EngineeringSources.md) for the upstream sources and where their techniques are applied.
 

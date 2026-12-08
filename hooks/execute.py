@@ -5,20 +5,19 @@ import json
 from pathlib import Path
 import sys
 
-SKILLS = Path(__file__).resolve().parents[1] / "skills"
-EXECUTE = SKILLS / "execute" / "SKILL.md"
-DESIGN = SKILLS / "design" / "SKILL.md"
+PACKAGE = Path(__file__).resolve().parents[1]
 
 
 def handle(payload):
     if not isinstance(payload, dict) or payload.get("hook_event_name") != "SessionStart":
         return {}
+    guidance = (PACKAGE / "instructions/AGENTS.md").read_text(encoding="utf-8").strip()
+    for name in ("execute", "design"):
+        path = f"skills/{name}/SKILL.md"
+        guidance = guidance.replace(f"`{path}`", f"`{PACKAGE / path}`")
     return {"hookSpecificOutput": {
         "hookEventName": "SessionStart",
-        "additionalContext": (
-            f"The root agent owns the task. Use Mirket Execute ({EXECUTE}) for general guidance. "
-            f"Before visual work or UI changes, load Design ({DESIGN}) and read the applicable guide before editing."
-        ),
+        "additionalContext": guidance,
     }}
 
 

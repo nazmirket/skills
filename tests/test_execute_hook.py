@@ -8,7 +8,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 HOOKS = ROOT / "hooks"
-EXECUTE = HOOKS / "execute.py"
+EXECUTE = ROOT / "plugins/mirket/hooks/execute.py"
 EXECUTE_SKILL = ROOT / "skills/execute/SKILL.md"
 DESIGN_SKILL = ROOT / "skills/design/SKILL.md"
 
@@ -31,17 +31,19 @@ class ExecuteHookTest(unittest.TestCase):
         self.assertIn("/hooks/execute.py", commands[0])
 
     def test_session_context_points_to_installed_guidance(self):
-        self.assertTrue(EXECUTE_SKILL.is_file())
-        self.assertTrue(DESIGN_SKILL.is_file())
+        packaged = EXECUTE.parents[1]
+        guidance = (ROOT / "instructions/AGENTS.md").read_text(encoding="utf-8").strip()
+        for skill in (EXECUTE_SKILL, DESIGN_SKILL):
+            relative = skill.relative_to(ROOT)
+            self.assertTrue((packaged / relative).is_file())
+            placeholder = f"`{relative.as_posix()}`"
+            self.assertIn(placeholder, guidance)
+            guidance = guidance.replace(placeholder, f"`{packaged / relative}`")
         for source in ("startup", "resume", "compact"):
             with self.subTest(source=source):
                 output = invoke({"hook_event_name": "SessionStart", "source": source})["hookSpecificOutput"]
                 self.assertEqual(output["hookEventName"], "SessionStart")
-                context = output["additionalContext"]
-                self.assertIn("The root agent owns the task", context)
-                self.assertIn(str(EXECUTE_SKILL), context)
-                self.assertIn(f"load Design ({DESIGN_SKILL}) and read the applicable guide before editing", context)
-                self.assertLess(len(context) - len(str(EXECUTE_SKILL)) - len(str(DESIGN_SKILL)), 200)
+                self.assertEqual(output["additionalContext"], guidance)
 
     def test_unknown_or_invalid_events_have_no_effect(self):
         for payload in ("", "{", [], {"hook_event_name": "Stop"},

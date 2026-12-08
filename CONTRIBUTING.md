@@ -2,7 +2,7 @@
 
 Edit the shared catalog in `skills/` and the host manifests and hooks at the repository root. Codex and Claude Code install the generated `plugins/mirket/` directory. OpenCode uses the [npm package allowlist](package.json) and its [server entry point](hooks/opencode.js). The [marketplace decision](docs/decisions/0006-MarketplacePackage.md) explains why local installs also need a separate package directory.
 
-After changing runtime sources, run `python3 scripts/sync_marketplace.py` and include the updated package in the change. `--check` verifies the inventory and file contents without writing. If a resource moves or is retired, review and remove its obsolete generated copy before syncing. Keep local work records in the ignored `.work/` directory; publish architecture decisions under `docs/decisions/`.
+After changing runtime sources, run `python3 scripts/sync_marketplace.py` and include the updated package in the change. `--check` verifies the inventory and file contents without writing. If a resource moves or is retired, review and remove its obsolete generated copy before syncing. Edit the shared startup instructions in [AGENTS.md](instructions/AGENTS.md); the same command generates the optional [CLAUDE.md](instructions/CLAUDE.md) template. Keep local work records in the ignored `.work/` directory; publish architecture decisions under `docs/decisions/`.
 
 ## Skills
 
@@ -10,7 +10,7 @@ Extend the guidance that answers the question. Each skill has a lowercase name, 
 
 The [other-agent guide](docs/OtherAgents.md) uses `npx skills add`, which copies individual skill directories. Keep skill links within the catalog and shared skill references in [Execute](skills/execute/references/Routing.md). Root reference redirects preserve old repository links and are omitted from install packages. Keep the [catalog license](skills/execute/LICENSE) and [standalone Design license](skills/design/LICENSE) identical to the [root license](LICENSE).
 
-Write original guidance from project requirements, research and observed behavior. Package procedures that say when a pattern fits, what fails, and how to verify the result. Link core procedures directly from their skill entry points and use indexes for formats or tools chosen as needed. All links in skill guidance must resolve inside the catalog. Design can also install on its own, so keep its references, fixtures and capture helper inside its folder. Record upstream research and what it informed in [Design Sources](docs/DesignSources.md) or [Engineering Sources](docs/EngineeringSources.md). Check version-sensitive advice against the installed stack or primary sources during authoring. Preserve applicable license notices. The root license is included in the plugin package.
+Write original guidance from project requirements, research and observed behavior. Package procedures that say when a pattern fits, what fails, and how to verify the result. Link core procedures directly from their skill entry points and use indexes for formats or tools chosen as needed. All links in skill guidance must resolve inside the catalog. Markdown under a skill's `references/` is packaged recursively; keep drafts and raw evidence in `.work/`. Design can also install on its own, so keep its references, fixtures and capture helper inside its folder. Record upstream research and what it informed in [Design Sources](docs/DesignSources.md) or [Engineering Sources](docs/EngineeringSources.md). Check version-sensitive advice against the installed stack or primary sources during authoring. Preserve applicable license notices. The root license is included in the plugin package.
 
 ## Markdown filenames
 
@@ -40,7 +40,7 @@ Use the [versioned distribution guide](skills/execute/references/VersionedDistri
 
 ## Lifecycle hooks
 
-Codex and Claude Code use a `SessionStart` hook to point the agent to the installed [Execute](skills/execute/SKILL.md) workflow and require [Design](skills/design/SKILL.md) before visual or UI implementation. The hook runs with Python 3.8 or later on the host's `PATH`.
+Codex and Claude Code use a `SessionStart` hook to inject the [shared working instructions](instructions/AGENTS.md) with installed paths for [Execute](skills/execute/SKILL.md) and [Design](skills/design/SKILL.md). The hook runs with Python 3.8 or later on the host's `PATH`.
 
 OpenCode adds the [packaged working instructions](instructions/AGENTS.md) with configured Execute and Design IDs to root and child sessions, including on resume. See the [OpenCode plugin options](docs/README.md#configure-mirket-in-opencode).
 

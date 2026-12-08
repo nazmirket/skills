@@ -25,6 +25,7 @@ Read the relevant sections before implementation. A narrowly scoped change can g
 | An offer, section sequence, action label or recovery copy | [Content and interface copy](../concepts/Content.md) for the facts and words that support the next decision. |
 | A component, variant, theme or shared token | [Design Systems](../concepts/DesignSystem.md#specify-a-reusable-component) for relevant state combinations, system reuse and changes across callers. |
 | Buttons, links, focus rings, hit areas or touch | [Web Patterns: controls, focus and touch](WebPatterns.md#controls-focus-and-touch) and [Accessibility](../concepts/Accessibility.md) for applicable criteria. |
+| Accessible names, reading order, live feedback, zoom or assistive technology | [Accessibility: check the applicable standard](../concepts/Accessibility.md#check-the-applicable-standard) and the affected pattern for task-level verification. |
 | Navigation, deep links, disclosure, dialog, popover or tab panel | [Web Patterns: navigation and overlays](WebPatterns.md#navigation-disclosure-and-overlays) for the element, keyboard contract and state that belongs in the URL. |
 | Data entry, validation or choosing a value | [Web Patterns: forms and choices](WebPatterns.md#forms-and-choices) for input attributes, feedback and recovery. |
 | Search, filters, lists, tables, sorting or bulk actions | [Web Patterns: collections and tables](WebPatterns.md#collections-and-tables) and [Interface States](../concepts/InterfaceStates.md) for empty, filtered, failed and stale results. |

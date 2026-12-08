@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync, readdirSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, symlinkSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import plugin from '../hooks/opencode.js';
@@ -13,18 +15,14 @@ test('the OpenCode package contains the catalog, adapter and runtime files only'
   const root = new URL('../', import.meta.url);
   const [pack] = JSON.parse(execFileSync('npm', ['pack', '--dry-run', '--json', '--offline', '--ignore-scripts'], { cwd: root }));
   const shipped = new Set(pack.files.map(file => file.path));
+  const marketplace = fileURLToPath(new URL('plugins/mirket/', root));
+  const shared = readdirSync(join(marketplace, 'skills'), { recursive: true, withFileTypes: true })
+    .filter(entry => entry.isFile())
+    .map(entry => relative(marketplace, join(entry.parentPath, entry.name)).split(sep).join('/'));
+  assert.deepEqual([...shipped].filter(path => path.startsWith('skills/')).sort(), shared.sort());
   assert.deepEqual([...shipped].filter(path => /^skills\/[^/]+\/SKILL\.md$/.test(path)).map(path => path.split('/')[1]).sort(), catalog);
   assert.deepEqual([...shipped].filter(path => path.startsWith('hooks/')), ['hooks/opencode.js']);
-  for (const path of [
-    'instructions/AGENTS.md',
-    'skills/design/references/formats/WebDesign.md', 'skills/design/references/formats/WebPatterns.md',
-    'skills/design/references/formats/WebLayout.md',
-    'skills/design/references/flows/ChooseReference.md', 'skills/design/references/concepts/InterfaceStates.md',
-    'skills/design/references/concepts/Content.md', 'skills/execute/references/VerifyDelivery.md',
-    'skills/design/assets/content-stress.json', 'skills/design/scripts/full-page.mjs',
-  ]) {
-    assert.ok(shipped.has(path), `Missing runtime file: ${path}`);
-  }
+  assert.ok(shipped.has('instructions/AGENTS.md'));
   for (const path of shipped) {
     assert.doesNotMatch(path, /^(?:plugins|website|tests|\.work|references)\//);
   }
@@ -35,7 +33,7 @@ test('the OpenCode package contains the catalog, adapter and runtime files only'
   }
 });
 
-async function host(entries = [], options) {
+async function host(entries = [], options, location = { directory: '/project/nested', project: { directory: '/project' } }) {
   const skills = new Map(entries.map(entry => [entry.id, entry]));
   const contextHooks = [];
   const transcripts = new Map();
@@ -44,18 +42,21 @@ async function host(entries = [], options) {
   let permissionHook;
   await plugin.setup({
     options,
-    location: { directory: '/project/nested', project: { directory: '/project' } },
-    skill: { transform: register => register({
-      get: id => skills.get(id),
-      add: entry => { assert.ok(!skills.has(entry.id)); skills.set(entry.id, entry); },
-    }) },
+    location,
+    skill: {
+      list: async () => ({ data: [...skills.values()] }),
+      transform: register => register({
+        get: id => skills.get(id),
+        add: entry => { assert.ok(!skills.has(entry.id)); skills.set(entry.id, entry); },
+      }),
+    },
     permission: { hook: (name, fn) => { assert.equal(name, 'evaluate'); permissionHook = fn; } },
     session: {
       get: async ({ sessionID }) => { lookups.push(sessionID); return sessions.get(sessionID); },
       context: async ({ sessionID }) => {
         lookups.push(sessionID);
-        if (!transcripts.has(sessionID)) throw new Error('No transcript');
-        return transcripts.get(sessionID);
+        if (!sessions.has(sessionID)) throw new Error('Unknown session');
+        return transcripts.get(sessionID) ?? [];
       },
       hook: (name, fn) => { assert.equal(name, 'context'); contextHooks.push(fn); },
     },
@@ -124,7 +125,7 @@ test('only the root can delegate, without changing its existing permission decis
   assert.doesNotMatch((await native.system('child')).join(' '), /Only the root can delegate/);
 });
 
-test('configured design paths require a completed native load of packaged Design in the writing session', async () => {
+test('configured design paths require packaged Design and a guide read in the writing session', async () => {
   const { decision, transcripts, lookups } = await host([], {
     skillPrefix: 'team', rootDelegation: false, designPaths: ['src/components/', 'nested/styles.css'],
   });
@@ -137,20 +138,47 @@ test('configured design paths require a completed native load of packaged Design
   assert.equal(blocked.effect, 'deny');
   assert.match(blocked.message, /`team-design`/);
 
-  const setLoad = ({ id = 'team-design', directory = designDirectory, status = 'completed' }) => {
-    transcripts.set('root', [{
-      type: 'assistant', content: [{ type: 'tool', name: 'skill', state: { status, input: { id }, metadata: { directory } } }],
-    }]);
-  };
+  const skillLoad = ({ id = 'team-design', directory = designDirectory, status = 'completed' } = {}) =>
+    ({ type: 'tool', name: 'skill', state: { status, input: { id }, metadata: { directory } } });
+  const guide = `${designDirectory}/references/formats/WebDesign.md`;
+  const read = (path, status = 'completed') => ({ type: 'tool', name: 'read', state: { status, input: { path } } });
+  const setTranscript = (...content) => transcripts.set('root', [{ type: 'assistant', content }]);
   for (const load of [{ id: 'design' }, { directory: '/project/skills/design' }, { status: 'error' }]) {
-    setLoad(load);
+    setTranscript(skillLoad(load), read(guide));
     assert.equal((await decision('root', 'edit', 'ask', resources)).effect, 'deny');
   }
-  setLoad({});
+  for (const unsuccessfulRead of [read(guide, 'error'), read(`${designDirectory}/references/formats/README.md`),
+    read(`${designDirectory}/references/`), read('/project/skills/design/references/formats/WebDesign.md')]) {
+    setTranscript(skillLoad(), unsuccessfulRead);
+    const blocked = await decision('root', 'edit', 'ask', resources);
+    assert.equal(blocked.effect, 'deny');
+    assert.match(blocked.message, /read.*Design guide/i);
+  }
+  setTranscript(read(guide), skillLoad());
   assert.equal((await decision('root', 'edit', 'ask', resources)).effect, 'ask');
   assert.equal((await decision('root', 'edit', 'allow', ['/project/src/components/Panel.tsx'])).effect, 'allow');
   assert.equal((await decision('child', 'edit', 'allow', resources)).effect, 'deny');
+  assert.equal((await decision('missing', 'edit', 'allow', resources)).effect, 'deny');
   for (const path of ['', '.', '/project', '../src']) {
     await assert.rejects(host([], { designPaths: [path] }), /designPaths/);
   }
+});
+
+test('Design path enforcement diagnoses an occupied skill ID without replacing the project skill', async () => {
+  const projectSkill = { id: 'team-design', path: '/project/.opencode/skills/team-design/SKILL.md' };
+  const { decision, skills } = await host([projectSkill], { skillPrefix: 'team', designPaths: ['src'] });
+  assert.equal(skills.get('team-design'), projectSkill);
+  const blocked = await decision('root', 'edit', 'allow', ['../src/Panel.tsx']);
+  assert.equal(blocked.effect, 'deny');
+  assert.match(blocked.message, /`team-design`.*skillPrefix/);
+});
+
+test('Design path enforcement follows a directory alias even for a new file', async (t) => {
+  const directory = mkdtempSync(join(tmpdir(), 'mirket-test-'));
+  t.after(() => rmSync(directory, { recursive: true }));
+  mkdirSync(join(directory, 'protected'));
+  symlinkSync(join(directory, 'protected'), join(directory, 'alias'), 'junction');
+  const { decision } = await host([], { designPaths: ['protected'] }, { directory, project: { directory } });
+  assert.equal((await decision('root', 'edit', 'allow', ['alias/new.txt'])).effect, 'deny');
+  assert.equal((await decision('root', 'edit', 'allow', ['protected-old/new.txt'])).effect, 'allow');
 });

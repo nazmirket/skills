@@ -11,7 +11,7 @@ Use this workflow to recommend keeping, adjusting, piloting or replacing a tool 
 
 - Identify the outcome, hard requirements and project conventions. For an unspecified routine choice, use the established tool when it fits. Depart only for a material improvement.
 - For recurring friction, check supported extensions and simpler capabilities already in the project before adding a workaround. If the existing stack meets the requirements and resolves the friction, stop there. When the choice remains open, [compare fit and evidence](references/FitScenarios.md#compare-fit) with a credible outside option. Explain a mismatch that changes the recommendation.
-- If a requested tool or format fails a hard requirement, identify what would be lost and recommend an option that preserves the outcome. Wait for approval before substituting it. Continue preparation common to both.
+- Distinguish a required tool or format from a suggestion. If a required choice cannot meet the contract, explain the loss and ask before replacing it. For an optional suggestion, use a suitable equivalent within existing access, cost and privacy limits.
 
 ## Recommend the next step
 

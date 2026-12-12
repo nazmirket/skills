@@ -6,7 +6,7 @@ Use for a substantial change, delegated implementation, or any result that depen
 
 | Claim | Evidence that covers it | Common false pass |
 | --- | --- | --- |
-| The defect is fixed | Repeat the original input through the affected entry point; check the visible result and relevant side effects. | A helper or a mock passes while the caller still takes the broken path. |
+| The defect is fixed | [Replay the affected workflow](../../test/references/BehaviorTests.md#replay-a-workflow-regression) with the original input; check the final result and relevant side effects. | A helper or a mock passes while the caller still takes the broken path. |
 | The candidate is ready | Build or assemble the intended files; inspect the actual diff and artifact; run the required checks for that input. | A lint pass is reported as a successful build, a command's exit status is lost in log filtering, or generated files differ from their sources. |
 | A deployed or installed result works | Confirm the intended environment uses the candidate and run a representative, authorized consumer check there. | Local or CI results, a release tag, or a successful upload are treated as proof of the active instance. |
 | Assigned work is integrated | Inspect what landed, recheck changed premises, and test the interaction between separately verified parts. | The individual reports are green but the assembled pieces disagree on the interface. |

@@ -39,7 +39,7 @@ class ExecuteHookTest(unittest.TestCase):
             placeholder = f"`{relative.as_posix()}`"
             self.assertIn(placeholder, guidance)
             guidance = guidance.replace(placeholder, f"`{packaged / relative}`")
-        for source in ("startup", "resume", "compact"):
+        for source in ("startup", "resume", "clear", "compact", "fork"):
             with self.subTest(source=source):
                 output = invoke({"hook_event_name": "SessionStart", "source": source})["hookSpecificOutput"]
                 self.assertEqual(output["hookEventName"], "SessionStart")

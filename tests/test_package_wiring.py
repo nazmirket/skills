@@ -219,14 +219,14 @@ class PackageWiringTest(unittest.TestCase):
             "design": {"design/references/flows/CollectEvidence.md", "design/references/flows/Polish.md",
                        "design/references/concepts/InterfaceFinish.md", "design/references/formats/WebDesign.md"},
             "equip": {"equip/references/FitScenarios.md"},
-            "execute": {"execute/references/VerifyDelivery.md", "execute/references/VersionedDistribution.md",
+            "execute": {"execute/references/TaskRouting.md", "execute/references/VerifyDelivery.md", "execute/references/VersionedDistribution.md",
                         "code/references/EngineeringPractices.md"},
             "migrate": {"migrate/references/PreservationAndRecovery.md"},
-            "plan": {"plan/references/TestableSlices.md"},
+            "plan": {"plan/references/TestableSlices.md", "execute/references/TaskRouting.md"},
             "preflight": {"preflight/references/EnvironmentReadiness.md"},
             "refactor": {"refactor/references/ReversibleRefactors.md", "code/references/EngineeringPractices.md"},
             "search": {"search/references/AssessEvidence.md"},
-            "test": {"test/references/BehaviorTests.md"},
+            "test": {"test/references/BehaviorTests.md", "execute/references/TaskRouting.md"},
         }
         for skill, guides in procedures.items():
             entry = SKILLS / skill / "SKILL.md"

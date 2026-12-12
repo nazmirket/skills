@@ -5,7 +5,7 @@ description: "Compare technical designs and their threats or privacy tradeoffs, 
 
 # Architect
 
-Record settled changes to lasting boundaries, such as interfaces, data ownership or host inputs, in an architecture decision record (ADR). Keep local choices in the diff or plan. [Refactor](../refactor/SKILL.md) handles structure within a settled contract.
+Use an architecture decision record (ADR) when requested or when the project records lasting changes such as interfaces, data ownership or host inputs. Keep local choices in the diff or plan. [Refactor](../refactor/SKILL.md) handles structure within a settled contract.
 
 ## Compare the options
 
@@ -21,7 +21,7 @@ Identify protected assets, affected people and who crosses each trust or data bo
 
 ## Record the decision
 
-- Give open recommendations in chat. Save a proposed ADR when requested or required and an accepted ADR for a settled boundary change.
+- Return the decision and rationale in chat unless saving is in scope. Mark an ADR accepted only when the decision is settled; label a proposal as such.
 - Follow project instructions, index, format and numbering in the collection governing the affected component. Use `.work/decisions/` and the [numbering rules](../execute/references/Workspace.md#numbered-records) for a first collection. Link the ADR from the active plan if present. Report the intended path if a save fails.
 - Capture the choice, rationale, consequences and evidence using the [decision record fields](references/BoundaryDecisions.md#write-the-record). Include private material only when authorized.
 - Give [Plan](../plan/SKILL.md) the ADR when implementation needs sequencing. Implementation requires authority.

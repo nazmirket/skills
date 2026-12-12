@@ -1,6 +1,6 @@
 # Project workspace
 
-Use the project's designated locations. Mirket's default scratch location is `.work/temp/<task>/` at the current worktree root (`git rev-parse --show-toplevel`), or at the project root for non-Git work. Point scratch scripts, tool output, captures, logs and intermediate exports at the verified private location before running the tool. Use designated paths for deliverables, maintained fixtures and docs. An ordinary edit that needs no scratch data needs no workspace setup.
+Use the project's designated locations. An ordinary edit needs no workspace setup. Use an existing private scratch area or a host-provided temporary directory when permitted. If local scratch is needed and the project has no convention, `.work/temp/<task>/` is a suggested location under the worktree or project root. Do not create a directory tree or change ignore rules merely to follow these examples. Keep deliverables and maintained fixtures in their designated locations.
 
 | Path | What belongs there |
 | --- | --- |

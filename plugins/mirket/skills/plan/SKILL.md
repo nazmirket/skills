@@ -15,7 +15,7 @@ Use a plan on request or when dependencies, risk or coordination warrant one. Ke
 
 ## Save only what needs to last
 
-Keep a plan in chat when the session can carry it. For durable tracking or handoff, use `Plan.md` in a [numbered folder](../execute/references/Workspace.md#numbered-records) under `.work/plans/` per the [workspace rules](../execute/references/Workspace.md). Use a shared location only on request or project requirement.
+Keep a plan in chat unless a persistent record is requested or needed for coordination. Use the project's existing tracker or location first. If a local file is appropriate and no convention exists, use [the workspace defaults](../execute/references/Workspace.md#numbered-records). A plan is not permission to publish it.
 
 Record the outcome, source of authority and material decisions, pending criteria, evidence links, steps and current status. Capture revision, environment, commands and results for baselines that are hard to reconstruct. Track implementation and verification separately. Split evidence, scope, outcome or progress into dedicated files only when scale or project convention calls for it. Resume existing plans in their current layout, preserve the agreement and update status from verified evidence.
 
@@ -25,11 +25,9 @@ For a plan-only request, use read-only checks and stop at the plan. Implement, b
 
 ## Coordinate workers
 
-- The root owns the task throughout. Do simple or tightly coupled work directly. Reassess at milestones and when dependencies change. Within existing authority, delegate without waiting to be asked when a bounded assignment clearly saves time or effort after briefing, coordination and verification. Run independent assignments concurrently when that helps. If requested delegation is unavailable, report the limit and keep required independence or isolation gates open.
-- Only the root creates workers. Give each one a purpose, allowed actions, owned scope, deliverable and acceptance check. Use [Brief](../brief/SKILL.md) for the handoff. Give concurrent writers exclusive paths or isolated workspaces; sequence dependent edits.
-- Choose the model and reasoning effort for the quality the assignment needs, within host controls. Use a strong reasoning model and high effort for creative work or consequential judgment. A lighter model or lower effort suits mechanical refactors and high-volume transformations with reliable checks. Volume alone is no reason to lower capability. If the available worker cannot meet the quality bar, keep that work with the root.
-- Workers report results, evidence, blockers and changed assumptions only to the root. They never delegate or contact peers. The root promptly relays changes to affected workers, resolves conflicts and rechecks work that relied on an old assumption.
-- Check each deliverable against its acceptance criteria. Return corrections to the same worker while the assignment is open. Once verified, close the worker if the host supports it; otherwise leave it idle. The root verifies the combined result and delivers the final answer.
+- Respect user and host rules on delegation, depth, permissions and cost. Work directly when that is simpler. Split independent work when requested or when the gain in time or evidence justifies coordination. If required independence is unavailable, say which check remains open.
+- Match workers, models and effort to [verified results on similar tasks](../execute/references/TaskRouting.md). Give each worker the goal, scope, permitted actions, deliverable and check. Use [Brief](../brief/SKILL.md) for complex handoffs. Isolate concurrent writers or sequence overlapping edits.
+- Keep one owner for integration. Workers stay within scope and report evidence, blockers and changed assumptions. Relay changes to affected workers and revisit dependent results. The owner checks the combined outcome, even when individual assignments passed.
 
 ## Track authorized work
 

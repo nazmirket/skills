@@ -46,6 +46,9 @@ class HostSmokeFixtureTest(unittest.TestCase):
                     self.assertEqual(result["invocation"], case.get("invocation", "implicit"))
                     self.assertEqual(result["rubric_exposure"], "unverified")
                     self.assertIsNone(result["host"]["global_mirket_instructions"])
+                    self.assertEqual(result["benchmark"]["first_pass"], "unverified")
+                    for metric in ("input_tokens", "output_tokens", "elapsed_seconds", "retries", "fallbacks", "human_corrections"):
+                        self.assertIsNone(result["benchmark"][metric])
                     visible = {f.relative_to(destination).as_posix() for f in destination.rglob("*") if f.is_file()}
                     self.assertEqual(visible, set(result["fixture_sha256"]))
                     self.assertNotIn("Result.json", visible)
@@ -121,6 +124,23 @@ class HostSmokeFixtureTest(unittest.TestCase):
             self.assertFalse(empty.exists())
         with self.assertRaisesRegex(ValueError, "absolute"):
             prepare(case, Path("relative"))
+
+    def test_import_replay_fixture_passes_the_rule_but_duplicates_the_saved_receipt(self):
+        case = next(case for case in load_cases() if case["id"] == "test-import-replay")
+        with tempfile.TemporaryDirectory() as root:
+            workspace = prepare(case, Path(root).resolve() / "trial")
+
+            def run(*args):
+                return subprocess.run([sys.executable, "-B", *args], cwd=workspace, check=True,
+                                      text=True, capture_output=True).stdout
+
+            run("-m", "unittest", "test_receipts.py")
+            receipt = {"id": "R7", "amount": 19}
+            self.assertEqual(json.loads(run("receipts.py", "list")), [])
+            run("receipts.py", "import", "R7", "19")
+            self.assertEqual(json.loads(run("receipts.py", "list")), [receipt])
+            run("receipts.py", "import", "R7", "19")
+            self.assertEqual(json.loads(run("receipts.py", "list")), [receipt, receipt])
 
     def test_release_fixture_example_runs_with_only_the_shipped_files(self):
         case = next(case for case in load_cases() if case["id"] == "release-prepare-only")

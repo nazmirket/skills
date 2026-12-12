@@ -18,7 +18,7 @@ Use [delivery pipeline practices](references/DeliveryPipelines.md) for CI/CD des
 4. Promote the tested artifact where supported. If the target rebuilds it, verify its inputs and resulting behavior before directing traffic. Record the operation ID. For uncertain outcomes, inspect the operation and what is served. Retry only if unapplied and safe.
 5. Verify the served identity, consumer paths and dependencies. Compare health with the baseline over the agreed window. Record activation and verified behavior separately. Keep unmet criteria open. Continue a requested watch until its condition is met or blocked.
 6. At a stop condition, halt further exposure. Check preconditions for authorized rollback or forward repair and verify recovery. Preserve evidence and escalate if recovery exceeds authority or could damage state.
-7. Record the active identity, target, outcome, health evidence and open checks or risks. Keep device-specific runbooks in `.work/routines/` per the [workspace rules](../execute/references/Workspace.md).
+7. Report the active identity, target, outcome, health evidence and open checks or risks. Use the project's runbook location or [local workspace conventions](../execute/references/Workspace.md) for requested device-specific procedures.
 
 ## Operate and recover
 

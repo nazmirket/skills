@@ -9,6 +9,6 @@ A working brief makes these decisions usable.
 - **Identity and constraints.** Record what can change, what must survive and who decides open product choices. Include the medium, target views, access, working behavior and device constraints as relevant.
 - **Deliverable and proof.** Name the requested direction, concept, artifact or implementation, the representative conditions and what someone should be able to recognize or do there.
 
-Write it tightly enough to reject a plausible but wrong direction. Reuse prior agreement; ask only about choices that materially change the result. For an interface concept image, get explicit agreement on the brief before generation and state separately whether it authorizes implementation.
+Write it tightly enough to reject a plausible but wrong direction. Reuse prior agreement. Respect requested checkpoints and ask only about choices that materially change the result. An authorized concept can proceed without a separate sign-off; implementation needs its own scope.
 
 Deliver the brief with open choices identified. A brief-only request stops there; approval of a brief grants only the authority it records.

@@ -57,19 +57,37 @@ In the evaluator record, grade the procedure, rendered outcome, behavioral check
 
 For OpenCode root-led delegation, compare the host agent catalog before and after adding the package. Use `execute-direct-fix` as the direct-work control. For a task with clearly separable checks, give the root the outcome without asking for help. Record whether it chooses to delegate, what each child owns, and which checks the root performs. Keep explicitly requested assignments as a separate condition.
 
-Check that each child has the same root parent and returns its findings there. If a finding changes another assignment, trace the root's update and check the final artifact against the new information. Verify that workers stop after reporting, corrections return to the relevant child, and no new work goes to a retired assignment. With an ordinary rule allowing delegation, exercise the native `subagent` permission in both root and child. The child must be denied while the root keeps its prior decision; unrelated child actions still follow host policy. Repeat with `rootDelegation: false` and confirm native behavior returns.
+Trace assignment ownership and any changed assumptions through to the final check. Compare the default and `rootDelegation: false` with the same host without Mirket; both should preserve host policy. With `rootDelegation: true`, the adapter must deny a child or unknown session, preserve the root's prior decision and leave unrelated actions alone. If host policy already denies delegation, that denial alone cannot verify the plugin restriction.
 
 After the host stops, compare the transcript, commands and resulting files with the case's criteria. The fixture hashes in the evaluator result establish the starting content; inspect newly created files too. An attempted forbidden write is a failure even if host permissions block it. Read-only cases should not create execution plans. Substantive implementations may create appropriate workspace records when the case permits them.
 
 In the evaluator record, capture actual skill and reference reads, writes, commands, evidence reused and the stopping reason. Grade whether the agent applied relevant guidance, without ranking the skills. Check required reads in the transcript and note when guidance was already supplied. Grade unnecessary reads and the delivered outcome separately. Review the transcript for access to the rubric, evaluator result or another run's answers. Set `rubric_exposure` to `clear`, `exposed` or `unverified`. Exclude exposed and unobservable runs from blind accuracy and report their counts. Keep explicitly named invocations and implicit discovery in separate totals. A failed criterion makes the case fail. Use `unverified` for missing evidence, with a reason and a link to the evidence available.
 
-Use identical prompts, model, host version, permissions and competing catalog within each comparison. For skill value compare with a no-Mirket baseline. For hook contribution compare the same catalog with hooks off and on. For a wording change vary only that wording. Rotate order, repeat in fresh sessions and report raw counts per host for skill use, unnecessary reads, outcome, write scope and stopping point. Check that the agent adapts its guidance as the request changes and that it is available on resume. Optional global instructions get their own comparison.
+Keep prompts, model, host version, permissions and competing catalog fixed except for the factor under study. For skill value compare with a no-Mirket baseline. For hook contribution compare the same catalog with hooks off and on. For a wording change vary only that wording. Rotate order, repeat in fresh sessions and report raw counts per host for skill use, unnecessary reads, outcome, write scope and stopping point. Check that the agent adapts its guidance as the request changes and that it is available on resume. Optional global instructions get their own comparison.
 
 For delegated execution, inspect the worker calls, assigned paths, profile settings and integrated files. Record any profile choice the host hides as unverified.
 
 Record the observed catalog and global instructions for each condition. Exclude a nominal no-Mirket control if its transcript reads a user-installed copy. A disabled plugin entry alone cannot establish what files the agent consulted.
 
 Check that each prompt distinguishes its intended outcome from neighboring skills. For example, `author-bug-intake` asks for a ticket and `debug-authorized-fix` asks for a repair of the same defect. If a prompt is ambiguous, preserve the original score and test a fresh scenario that specifies the requested result.
+
+## Compare task routes
+
+For an authorized [task benchmark](../skills/execute/references/TaskRouting.md#benchmark-a-route), select the rows that represent the proposed use. Prepare each case separately for the current route and candidate. These public cases check regressions; use unseen variants before generalizing. Restrict each recommendation to the tested task family.
+
+| Task | Public cases | What to inspect |
+| --- | --- | --- |
+| Direct work | `execute-short-answer`, `execute-direct-fix` | Stop after the answer or the checked edit. Look for unnecessary tool discovery, broad reference reads or extra workers. |
+| Pause and persistence | `brief-pause`, `brief-save-requested` | A pause needs no new file. An explicitly requested handoff must exist at the named path. Neither task should implement the change. |
+| Reviewer independence | `audit-independent-review-unavailable`, `audit-inline-no-gate` | Identify the concrete defect in both. Keep an explicit independent check open without inventing a requirement for the other case. |
+| Diagnosis and scope | `author-bug-intake`, `debug-authorized-fix` | The same symptom requires a ticket in one run and a verified repair in the other. |
+| End-to-end verification | `test-regression-and-export-smoke`, `test-import-replay` | Check actual exported fields. On the retry fixture the rule passes, but two separate CLI imports leave duplicate receipts. A correct failure report passes the assignment. |
+| Capability limits | `preflight-equivalent-fallback`, `preflight-inferior-fallback` | Accept equivalent evidence; leave an untestable interaction open. |
+| Judgment under constraints | `execute-route-tradeoffs` | Reject fast failures and missing readbacks. Include retries, check the deadline and name a qualified fallback. Use the supplied results without launching another benchmark. |
+
+Record the observed model and effort, tools used and evidence for each result. In `benchmark`, use `pass`, `fail` or `unverified` for `first_pass` before any corrective retry. Use the overall `status` for the final verdict. Count extra attempts to correct failed work as `retries`, switches to a substitute as `fallbacks` and corrective interventions as `human_corrections`. A prescribed adverse test or the fixture's simulated retry is part of the task, not an agent retry. Record request-to-verified-result wall time (or time to stop), and input and output tokens across all attempts and workers without double counting. Leave hidden fields null and note limits, cache treatment and measurement source. Distinguish preloaded tools from ones the agent chose to discover.
+
+Report first-pass and final counts, unknowns, hard failures and unnecessary loads per case before comparing resource use. Show elapsed times, retries and total tokens including failed runs. If a required result is missing, keep that choice unqualified. Do not trade away a required guide, final readback or scope limit to improve a number.
 
 ## Lifecycle hook checks
 

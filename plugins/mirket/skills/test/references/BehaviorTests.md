@@ -20,6 +20,15 @@ When a test-first approach helps clarify new behavior, take one caller-visible o
 - Keep the behavior under test real. Substitute the external capability that would make the case slow, unsafe or unreliable, with responses that respect its contract. A fake store can exercise business policy; a real test store is needed to verify that store's isolation or rollback.
 - For async work, prefer an explicit completion signal. If only observable state is available, wait for that condition with the harness's bounded wait and record the last observed state on timeout. A fixed sleep followed by a broad "did not crash" assertion provides neither reliable timing nor a verdict on completion.
 
+## Replay a workflow regression
+
+When a defect crossed boundaries, pair the focused regression with one end-to-end check of the broken journey. Reuse an existing check if it covers both. Keep permutations in the faster focused suite.
+
+1. Reset an isolated fixture. Reproduce the triggering input and starting state through the user's actual command, interaction or consumer. Keep the suspect connection real. If access ends at a substitute, state exactly where verification stops.
+2. Check the final output or persisted state independently, including an important effect that must **not** occur. For example, a successful import message can hide a dropped row. Read the saved rows through the normal reader and compare their values and count with the input contract.
+3. Replay a relevant adverse path where it changes the verdict. For a retry-safe import, repeat the same request after a lost reply and verify one saved row, not two. Use the same store for the replay, a clean store for a new trial. Avoid replaying a live write with an uncertain outcome.
+4. Keep a repeatable end-to-end case when the defect depends on wiring that narrower checks miss. Otherwise record the journey and observations alongside the focused regression. A passing helper and failing journey leave the workflow broken.
+
 ## Example: an export link expires on the boundary
 
 An accepted example says that an export published at 10:00:00 UTC can be downloaded for ten minutes. In the existing harness, seed a completed export with known bytes. Run the normal download operation at 10:09:59 and expect those bytes; run it at 10:10:00 and expect `link_expired` with no bytes. Set both times through the service's clock, rather than asking the test to wait or letting the request choose the time.

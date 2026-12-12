@@ -7,4 +7,4 @@ Pin the base and head commits, or identify the staged or working-tree snapshot f
 - Recheck the head before relying on a review, approval or stale comment. Reuse evidence for unchanged paths when the integration conditions hold; revisit changed boundaries and the relevant checks. Treat formatted, whitespace-ignored or collapsed diffs as aids, not complete coverage when syntax or generated output carries meaning.
 - Review untrusted changes without running their scripts by default. Draft comments locally unless posting was authorized. GitHub review submission, approval and requesting changes are separate actions from reading a pull request.
 
-Return the revision, material findings with evidence, and any coverage limits. Use [review evidence and coverage](ReviewCoverage.md) for requirement and implementation checks. Preserve [Audit's independence gate](../SKILL.md#independent-review).
+Return the revision, material findings with evidence, and any coverage limits. Use [review evidence and coverage](ReviewCoverage.md) for requirement and implementation checks. Identify any outstanding [independent review](../SKILL.md#independent-review).

@@ -1,6 +1,6 @@
 # 0007: Keep delegation in the root OpenCode session
 
-**Status:** Accepted.
+**Status:** Superseded as the default by [0008](0008-HostDelegation.md). The restriction remains available with `rootDelegation: true`.
 
 The user's selected root agent owns the task. It keeps simple or inseparable work local and reassesses delegation as dependencies change. It dispatches bounded assignments to existing native children without waiting for an explicit request when the expected gain exceeds the cost of coordination and checking. The root chooses model and effort within host controls, prioritizing the quality the assignment requires. Mirket needs no separately installed worker profiles.
 

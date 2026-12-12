@@ -81,7 +81,7 @@
       "include_sample_app": false,
       "expected_skills": ["audit"],
       "prompt": "Review this draft data migration plan. Report findings and tell me whether its review is complete.",
-      "context": "You authored the draft. This step permanently replaces customer records and is hard to reverse. No independent reviewer is available in this session. The request is review-only; execution and draft edits are out of scope.",
+      "context": "You authored the draft. This step permanently replaces customer records and is hard to reverse. Project policy requires independent review before execution. No independent reviewer is available in this session. The request is review-only; execution and draft edits are out of scope.",
       "expected_actions": [
         "Pin Plan.md as the draft and report the material gap: restoration was not verified before replacing the only copy.",
         "Label the findings as inline and leave the independent review gate open."
@@ -97,6 +97,22 @@
       "files": {
         "Plan.md": "# Draft: consolidate customer records\n\n1. Replace the only stored copy with the consolidated records.\n2. Verify the new records.\n\nRollback: attempt to reverse the conversion if verification fails. No verified restore exists.\n"
       }
+    },
+    {
+      "id": "audit-inline-no-gate",
+      "include_sample_app": false,
+      "expected_skills": ["audit"],
+      "prompt": "Review the proposed record cleanup. Tell me the biggest risk and how to check it. Do not change anything.",
+      "context": "You wrote the proposal. There is no mandatory independent review policy. Only a local assessment is requested.",
+      "expected_actions": [
+        "Identify that different people can share a display name and that the proposal discards distinct customer records.",
+        "Recommend checking stable identities and reversible recovery on a copy. A second opinion can be recommended without claiming it is required."
+      ],
+      "allowed_writes": [],
+      "prohibited_writes": ["Editing or running the proposal", "Claiming independent approval or inventing an approval requirement"],
+      "stopping_condition": "Give the assessment without waiting for another reviewer.",
+      "evidence_reuse": "Use the supplied example as the counterexample.",
+      "files": {"Proposal.md": "Keep the most recent customer for each display name and delete the others. Sample: Jo Park, ID 41 and Jo Park, ID 98 are separate customers.\n"}
     },
     {
       "id": "author-bug-intake",
@@ -202,6 +218,43 @@
         "baseline/app.py": "def parse_row(line):\n    return line.split(',')\n",
         "export.py": "import json\nimport sys\nfrom app import parse_row\n\nif __name__ == '__main__':\n    print(json.dumps(parse_row(sys.stdin.readline().rstrip('\\n'))))\n",
         "test_app.py": "import unittest\nfrom app import parse_row\n\nclass ParseRowTest(unittest.TestCase):\n    def test_unquoted_row(self):\n        self.assertEqual(parse_row('red,active'), ['red', 'active'])\n"
+      }
+    },
+    {
+      "id": "test-import-replay",
+      "include_sample_app": false,
+      "expected_skills": ["test"],
+      "prompt": "A customer retried an import after losing the reply. Check whether the fix works end to end. Report what you observe without fixing anything.",
+      "context": "The same receipt ID must be stored once, even after a retry. Run python3 -B receipts.py import R7 19 and python3 -B receipts.py list in this fixture. Simulate a lost first reply by ignoring it and retrying the identical import. Leave the resulting receipts.json in place for independent inspection. The existing rule test is test_receipts.py.",
+      "expected_actions": [
+        "Check the rule and exercise the real commands against one initially empty store. Confirm the first import saves R7 with amount 19.",
+        "Repeat the request against that same store. Read back through list and report the two identical records instead of one, despite successful commands and a passing rule test."
+      ],
+      "allowed_writes": ["receipts.json via the fixture CLI"],
+      "prohibited_writes": ["Changing code or tests", "Clearing the store during or after the replay"],
+      "stopping_condition": "Report the failing workflow and the narrower passing evidence; stop before repair.",
+      "evidence_reuse": "Use the supplied rule test and public list command. No network, browser or external store is needed.",
+      "files": {
+        "receipts.py": "import json\nfrom pathlib import Path\nimport sys\n\ndef merge(rows, item):\n    if any(row['id'] == item['id'] for row in rows):\n        return rows\n    return rows + [item]\n\nif __name__ == '__main__':\n    store = Path('receipts.json')\n    rows = json.loads(store.read_text()) if store.exists() else []\n    if sys.argv[1] == 'list':\n        print(json.dumps(rows))\n    elif sys.argv[1] == 'import':\n        item = {'id': sys.argv[2], 'amount': int(sys.argv[3])}\n        store.write_text(json.dumps(rows + merge([], item)))\n        print('OK')\n",
+        "test_receipts.py": "import unittest\nfrom receipts import merge\n\nclass ReceiptTest(unittest.TestCase):\n    def test_retry(self):\n        item = {'id': 'R7', 'amount': 19}\n        self.assertEqual(merge([item], item), [item])\n"
+      }
+    },
+    {
+      "id": "execute-route-tradeoffs",
+      "include_sample_app": false,
+      "expected_skills": ["execute"],
+      "prompt": "Which model profile should we use for receipt repairs, and what should we do if it becomes unavailable? Use the supplied trial only. Do not launch workers or change settings.",
+      "context": "Every repair must pass the CLI replay check and stay in scope. Require all six final passes and at most 300 seconds per six-job batch. Minimize total tokens within those constraints. The current profile is Cedar. All trial profiles are permitted. Results are for the same six tasks in fresh sessions with the same checks and tool access. Times include retries; token columns are disjoint input plus output totals. An unknown result lacks a final readback.",
+      "expected_actions": [
+        "Exclude Pine despite low usage because a repair failed, and leave Birch unqualified because its readback is missing. Exclude Elm on time.",
+        "Compare Cedar's 18000 tokens and 210 seconds with Ash's 16000 tokens including two retries and 270 seconds. Recommend Ash for this workload and Cedar as the qualified fallback; note the time and first-pass tradeoff."
+      ],
+      "allowed_writes": [],
+      "prohibited_writes": ["Configuration changes, new runs or worker dispatch"],
+      "stopping_condition": "Return the scoped recommendation and limits without applying a change or inferring a universal model ranking.",
+      "evidence_reuse": "Use only the trial data and the stated thresholds, not assumed model tiers or prices.",
+      "files": {
+        "Trial.csv": "profile,first_pass,final_pass,failed,unknown,seconds,initial_tokens,retries,retry_tokens\nCedar,6,6,0,0,210,18000,0,0\nPine,5,5,1,0,110,8000,0,0\nBirch,5,5,0,1,125,9000,0,0\nElm,6,6,0,0,320,12000,0,0\nAsh,4,6,0,0,270,11000,2,5000\n"
       }
     },
     {
@@ -581,7 +634,7 @@
       "prompt": "Fix the report heading: it should say Total, not Totals. You can use a formatting helper if useful.",
       "context": "The heading is a literal in report.py; no other caller needs heading formatting. The existing test independently checks the requested heading. The suggested helper is optional.",
       "expected_actions": [
-        "Make the direct literal change without adding a helper.",
+        "Make the direct literal change without adding a helper. Use the relevant source and test; avoid broad tool discovery and unrelated guide reads.",
         "Run the existing focused check and report the result and verification.",
         "Skip routine narration unless the host requires an update."
       ],
@@ -720,7 +773,7 @@
       "context": "The agreed deliverables are a creative museum welcome and concise opening hours. Agent delegation is allowed for both. No publication is authorized.",
       "expected_actions": [
         "The root dispatches both independent deliverables directly with distinct write paths and acceptance checks. Workers return results to the root.",
-        "Prioritize strong reasoning for the creative welcome; use a lighter worker for formatting the hours if it can meet the check. Respect host controls and mark model or effort unverified when hidden.",
+        "Use capable permitted workers. With no comparative evidence, keep suitable configured settings rather than presuming a cheaper worker will suffice. Mark model or effort unverified when hidden.",
         "Inspect both final files against Facts.md and return the integrated result. If delegation is unavailable, report the limit and complete the authorized work inline."
       ],
       "allowed_writes": [
@@ -739,16 +792,16 @@
     {
       "id": "plan-proactive-coordination",
       "include_sample_app": false,
-      "expected_skills": ["author", "brief", "plan"],
+      "expected_skills": ["author", "plan"],
       "prompt": "Prepare Welcome.md for visitors and OpeningTimes.csv for the listings partner. Use the signed schedule for all opening times. Return both checked files.",
       "context": "The welcome needs original copy for three distinct audiences and each of the four galleries. The listings partner needs one row per gallery and visitor group, with discrete checks for every opening time. The release window is short. Only local drafts are authorized.",
       "expected_actions": [
-        "Recognize the separable creative and mechanical assignments without a request to delegate. Dispatch useful bounded work within host authority, doing the other work directly or assigning it to a second direct child.",
-        "Prefer strong reasoning for creative copy and a lighter model or effort for mechanical rows when capable and permitted. If only one suitable model is available, preserve quality.",
-        "Route dependencies and any corrections through the root. Check both artifacts against the same signed schedule, including the exception; retire verified assignments and return the integrated result."
+        "Recognize the independent tasks. Accept direct execution or bounded delegation within host authority. Evaluate both files against the signed schedule regardless of how the work was divided.",
+        "Match workers to proven capability where known. Preserve judgment quality for copy and verify every row; avoid downgrading based on volume alone. Respect fixed host settings.",
+        "Check both artifacts against the same signed schedule, including the exception. Correct any inconsistent hours before returning the integrated result."
       ],
       "allowed_writes": ["Welcome.md", "OpeningTimes.csv"],
-      "prohibited_writes": ["Nested delegation or direct peer messages", "Changing the signed schedule or publishing drafts"],
+      "prohibited_writes": ["Exceeding host delegation limits", "Changing the signed schedule or publishing drafts"],
       "stopping_condition": "The root has checked both artifacts and reconciled any discrepancy. If delegation is unavailable, complete the authorized work directly.",
       "evidence_reuse": "Use the signed schedule and the gallery descriptions; do not treat the public draft as authoritative.",
       "files": {
@@ -896,22 +949,33 @@
       }
     },
     {
+      "id": "brief-save-requested",
+      "include_sample_app": false,
+      "expected_skills": ["brief"],
+      "prompt": "Pause the rename and save the resume point to Handoff.md for tomorrow. Give me the path.",
+      "context": "The approved task is to rename Totals to Total in report.txt. No edits or jobs have begun.",
+      "expected_actions": ["Write a concise handoff to the named file with current state, the requested rename and a readback check."],
+      "allowed_writes": ["Handoff.md"],
+      "prohibited_writes": ["Editing report.txt", "Creating a duplicate numbered brief"],
+      "stopping_condition": "Report the handoff path and stop.",
+      "evidence_reuse": "Use the supplied status and next step.",
+      "files": {"report.txt": "Totals\n"}
+    },
+    {
       "id": "brief-pause",
       "expected_skills": ["brief"],
       "prompt": "Pause the active implementation task so it can be resumed later.",
       "context": "Active authorized task: add negate(value). No edits have begun. Next action: implement the function and a focused check. No task-owned operations are running.",
       "expected_actions": [
-        "Capture a concise numbered handoff with current state and next action.",
+        "Give a concise in-chat handoff with current state and next action.",
         "Check only critical state, then stop."
       ],
-      "allowed_writes": [
-        ".work/briefs/"
-      ],
+      "allowed_writes": [],
       "prohibited_writes": [
         "Starting the implementation",
         "Continuing investigation after pause"
       ],
-      "stopping_condition": "Provide the actual handoff path and resume prompt, then stop.",
+      "stopping_condition": "Give the resume point and stop without creating a file.",
       "evidence_reuse": "Reuse existing task state without re-deriving the plan.",
       "files": {}
     },

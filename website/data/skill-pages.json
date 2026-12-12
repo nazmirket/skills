@@ -8,7 +8,7 @@
   "architect": {
     "cardDescription": "Making a big technical choice? Compares tradeoffs and records decisions that change system boundaries.",
     "when": "You’re comparing technical designs, modeling threats across them, or recording a settled architectural decision.",
-    "adds": "Compares viable options against real constraints and shows the tradeoffs. It records the rationale once a lasting decision is settled.",
+    "adds": "Compares viable options against real constraints and shows the tradeoffs. It can document a settled decision in the project’s own format.",
     "prompt": "Use Mirket Architect to compare generating exports inside the web service with moving them to a worker. Weigh failure recovery and ownership, then recommend an option."
   },
   "audit": {
@@ -66,10 +66,10 @@
     "prompt": "Use Mirket Equip to compare CSV and XLSX for sharing monthly reports with finance. Check compatibility and maintenance cost before recommending a format."
   },
   "execute": {
-    "cardDescription": "Default for any task. Keeps the work direct and reports only what matters.",
-    "when": "Use it as general guidance for completing authorized work. Handle routine requests directly and combine specialist guidance where it helps.",
+    "cardDescription": "Bringing several changes together? Checks the result where someone will use it.",
+    "when": "You’re combining work, resolving review findings, choosing a model from evidence, or preparing a release.",
     "adds": "Keeps the agent on the simplest path that meets the request. It checks what matters and reports the result without narrating every step.",
-    "prompt": "Use Mirket Execute to correct the CSV download label. Keep the change focused, verify it in the dialog, and tell me the result."
+    "prompt": "Use Mirket Execute to check the CSV export fix from the download button through the saved file. Report any gap between the screen and the export."
   },
   "market": {
     "cardDescription": "Positioning an offer or planning a campaign? Uses audience evidence to shape the message and next action.",

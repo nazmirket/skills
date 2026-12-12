@@ -9,6 +9,7 @@ Confirm the React version and renderer, SSR or hydration setup, and existing sta
 
 ## Make components easier to change and measure
 
+- Check where the wait starts. If a dashboard loads its account summary and only then requests an independent activity feed, trace both start times before tuning renders. Start independent reads together at their shared owner when allowed, preserving cancellation, failure isolation and loading states. Keep a dependent or permission-gated read behind its prerequisite. Compare time to usable content under the same cache and network conditions.
 - Preserve ownership of controlled and uncontrolled state. Extract a custom hook for a cohesive lifecycle or repeated behavior, and return just what the consumer needs. Test visible transitions rather than calls to internal hooks.
 - Use a reducer when multiple events mutate a coordinated state and the transitions need a readable place to live. Keep it deterministic. Keep broad context or shared stores for state with real cross-tree consumers; check updates against the existing selectors and memoization model.
 - Use the React Profiler and a browser performance trace when rendering appears slow. Separate rerenders from DOM, network and asset work, and compare the same interaction before and after. Prefer a narrow state owner or simpler render path before introducing cache and identity concerns.

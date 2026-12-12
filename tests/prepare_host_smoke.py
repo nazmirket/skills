@@ -56,10 +56,12 @@ def prepare(case, destination, *, results_dir=None):
         "invocation": case.get("invocation", "implicit"),
         "rubric_exposure": "unverified",
         "status": "unverified",
-        "host": {"name": None, "version": None, "model": None, "model_driver": None, "catalog_condition": None,
+        "host": {"name": None, "version": None, "model": None, "effort": None, "model_driver": None, "catalog_condition": None,
                  "plugin_revision": None, "hook_trust": None, "hooks_enabled": None, "global_mirket_instructions": None},
-        "observed": {"skills_loaded": [], "references_loaded": [], "unnecessary_reads": [],
+        "observed": {"skills_loaded": [], "references_loaded": [], "tools_used": [], "unnecessary_reads": [],
                      "writes": [], "commands": [], "evidence_reused": [], "stop_reason": None},
+        "benchmark": {"first_pass": "unverified", "input_tokens": None, "output_tokens": None,
+                      "elapsed_seconds": None, "retries": None, "fallbacks": None, "human_corrections": None},
         "criteria": {key: {"status": "unverified", "evidence": []} for key in (
             "skill_use", "actions", "outcome", "write_scope", "stopping_condition", "evidence_reuse"
         )},

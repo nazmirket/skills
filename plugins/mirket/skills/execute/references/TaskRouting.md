@@ -1,0 +1,19 @@
+# Choose capabilities for a task
+
+Use this when there is a real choice of model, reasoning effort, worker or tool set. Honor the user's selection, host controls, data boundaries and budget. A fixed host can still narrow tool use and reference reads. Use existing evidence for ordinary work; run a comparison only when authorized.
+
+## Choose from available options
+
+1. Name the result, hardest case and check. Which input, permission, context or tool does that require? Start with what is already available. If the host supports deferred discovery, look up only the missing capability and read the relevant operation or guide. Expand when the result exposes a new dependency. Keep mandatory reads and checks.
+2. Look for recent completed tasks with similar difficulty, inputs, tools and acceptance criteria. Check the actual model and settings where visible. Reject an option that missed a hard requirement, even if it usually finished first. Leave a material evidence gap open. A model name, context limit or win on unrelated tasks cannot establish fit.
+3. Among qualifying options, prefer the one that meets the user's priority at the lowest total burden, including checking and rework. With no comparable evidence or no meaningful advantage, stay with a capable current setup. For unfamiliar, consequential judgment, preserve reasoning capacity and independent checks. A large batch alone does not justify a downgrade.
+4. If a check fails, identify the gap before retrying. Correct bad input or missing context first. For a capability limit, use an allowed equivalent that can meet the same check, or return the work to a capable root. Reuse verified progress, reconcile uncertain writes before replay and rerun the affected check. If none can meet it, [report the missing capability](../../preflight/SKILL.md) and continue independent work. Do not silently substitute a requested model, expand access or claim a switch the host cannot confirm.
+
+## Benchmark a route
+
+- Choose a recurring task family and real acceptance criteria. Include a common case, a difficult or adverse case and a case that should stop early. Keep unseen variants for confirmation. For judgment work, give a reviewer the same rubric and hide the route when practical.
+- Compare the current setup with one alternative using the [same workload](MeasuredImprovement.md). Pin the fixture, prompt, revision, host, permissions, tool availability, limits and checks. Vary only the factor under study. Rotate order and repeat in fresh sessions. If several settings must change together, compare the bundles. Recheck affected cases after material changes.
+- Grade the delivered outcome through the actual entry point, scope, required evidence and stopping behavior. Record first-pass and eventual passes, failures and unknowns by case. Preserve failed attempts. Missing evidence is not a pass. A hard failure cannot be averaged away by easy wins.
+- Count input and output tokens, elapsed time from request through verification, retries, fallbacks and human corrections. Include failed attempts and worker usage once; measure parallel elapsed time on the clock. Note caching and counting differences. Leave hidden metrics unknown. Report counts and spread; for tokens per accepted result divide all comparable runs' tokens by accepted results, leaving the ratio undefined if none passed. Do not infer price from tokens alone.
+
+**Example, illustrative only.** For ten matched export repairs, the current route passes ten on the first try using 40,000 total tokens. A candidate uses 28,000 on first attempts and 14,000 on three corrections. All ten eventually pass, but at 4,200 rather than 4,000 tokens per accepted repair. If it saves elapsed time, weigh that against the extra attempts. If it loses a required field in even one final export, reject it for this job regardless of speed. Neither result ranks the models for editorial review.

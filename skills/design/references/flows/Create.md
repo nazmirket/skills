@@ -1,6 +1,6 @@
 # Create visual work
 
-Use for a new direction, artifact or implementation of a supplied visual target. Start from the request, actual content, medium and [design reference](ChooseReference.md). For a materially changed existing interface, follow [Redesign](Redesign.md) for its live baseline and preservation rules. When the direction is settled and any required baseline has been checked, proceed to implementation and verification.
+Use for a new direction, artifact or implementation of a supplied visual target. Start from the request, actual content, medium and [design reference](ChooseReference.md). For a materially changed existing interface, follow [Redesign](Redesign.md) to establish what must survive. When the direction is settled, go straight to the relevant implementation and checks.
 
 ## Set the direction
 
@@ -12,13 +12,13 @@ Open the relevant [format](../formats/README.md) when the medium changes accepta
 
 ## Generate an interface concept
 
-- Inspect the product and authorized references. A redesign starts with the live baseline. Get explicit agreement on the audience, main action, hierarchy, content, visual direction, target views and constraints before generating. Reuse agreement on the same brief unless direction, scope or a material constraint changes.
+- Use the request as the brief when it gives you enough to act. If the user requests exploration, choose a concrete direction and show it on representative content. For example, a field guide might lead with the identifying detail of a specimen rather than a generic welcome panel. Ask first when the user requested a checkpoint or a missing decision would change the purpose, scope or rights to use the material.
 - Generate the fewest views that answer the brief with an appropriate tool and approved inputs. Inspect the output against the brief, flag drift and placeholders, and show the direction. If the concept image is the deliverable, deliver it and stop.
-- Implement a fitting concept only when the approved brief authorizes implementation. Ask before adopting a concept that changes direction or scope.
+- Implement the concept when the request includes implementation. Ask before adopting a concept that changes direction or scope.
 
 ## Implement a supplied visual reference
 
-- If the reference changes an existing interface's structure or direction, first establish the [live redesign baseline](Redesign.md), even if the new appearance is approved. Use it to identify working behavior and states the reference does not show.
+- If the reference changes an existing interface's structure or direction, establish the [redesign baseline](Redesign.md). Identify working behavior and states the reference does not show.
 - Identify the reference's viewport, content and state. Map section order, hierarchy, alignment, proportion, type roles, color, surfaces, imagery and crop. Preserve hierarchy, tone and relationships. Match requested literal details at the reference size first.
 - Distinguish visible details from inferred values, unseen states, missing assets and unknown behavior. Use approved copy and assets. Label sample data. A static view establishes appearance at its captured state.
 - Preserve semantic controls and access. Compare equivalent content, size and state, then test important alternate views and the real action. Record meaningful departures.

@@ -11,7 +11,7 @@ For a specific behavior question, identify the starting state, input and expecte
 - Open the actual artifact or runtime. Record its location or version, entry point, content and state, input, viewport or physical size. Distinguish direct observations from supplied images, reports and inferences.
 - Reuse or obtain a [verified original covering the claim](../tools/Screenshot.md) for each reviewed state. Record any gap in coverage, state or density.
 - Use the matching [tool guide](../tools/README.md) before giving a requested procedure or attempting an unfamiliar operation. For example, a Figma handoff procedure uses [Figma](../tools/Figma.md). A tool name in already sufficient evidence adds no procedure of its own.
-- Inventory available content, approved assets, brand cues, interaction conventions and known constraints. Record source, permissions and freshness of material assets. For a redesign, inspect the current interface live before editing. Gather the primary path and important navigation, feedback, error and access states. If the runtime is unavailable, leave the live baseline open.
+- Inventory available content, approved assets, brand cues, interaction conventions and constraints. Record source, permissions and freshness of material assets. For a [redesign](Redesign.md), prefer the current running interface. Gather the primary path and important navigation, feedback, error and access states. If the runtime is unavailable, distinguish what other evidence establishes from what still needs a live check.
 
 ## Stress content
 

@@ -39,7 +39,7 @@ Ask for the result you want, or name a skill directly:
 - “This test is failing. Find the cause and verify the fix.”
 - “Use Mirket Plan to outline this change and how we’ll verify it.”
 
-To use Mirket by default, merge the [Codex instructions](instructions/AGENTS.md) into `~/.codex/AGENTS.md` or the [Claude Code instructions](https://github.com/nazmirket/skills/blob/main/instructions/CLAUDE.md) into `~/.claude/CLAUDE.md`.
+The native plugins provide startup guidance. If the session hook is unavailable, use the [instructions](instructions/AGENTS.md) as a fallback, resolving the two skill paths against your installation. Avoid injecting both copies.
 
 ![Your agent owns the task, uses relevant skills, and verifies the result. You decide changes in scope.](https://raw.githubusercontent.com/nazmirket/skills/main/docs/diagrams/mirket-loop.svg)
 

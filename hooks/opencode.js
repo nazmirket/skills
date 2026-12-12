@@ -4,11 +4,10 @@ import { fileURLToPath } from "node:url";
 
 const skillsDirectory = fileURLToPath(new URL("../skills/", import.meta.url));
 const designDirectory = join(skillsDirectory, "design");
-const designEntry = join(designDirectory, "SKILL.md");
 const designReferences = join(designDirectory, "references");
 const instructionsPath = fileURLToPath(new URL("../instructions/AGENTS.md", import.meta.url));
 
-function readOptions({ skillPrefix = "mirket", instructions = true, rootDelegation = true, designPaths = [] } = {}) {
+function readOptions({ skillPrefix = "mirket", instructions = true, rootDelegation = false, designPaths = [] } = {}) {
   if (typeof skillPrefix !== "string" || (skillPrefix !== "" && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(skillPrefix))) {
     throw new Error("Mirket option skillPrefix must be empty or lowercase kebab-case.");
   }
@@ -32,11 +31,11 @@ async function sessionRole(session, sessionID) {
   return "unknown";
 }
 
-const delegationGuidance = "Work directly unless a bounded native subagent assignment saves time or improves evidence. Match worker capability to the assignment, give each child a scope and acceptance check, coordinate changes and verify its result. If you are a child session, work only on your assignment, report to the parent and wait for corrections. Only the root can delegate.";
+const delegationGuidance = "Only the root can delegate. Children report results and blockers to the root.";
 
 function loadSkills(skillID) {
   return readdirSync(skillsDirectory, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
+    .filter((entry) => entry.isDirectory() && !entry.name.startsWith("."))
     .map(({ name: slug }) => {
       const path = join(skillsDirectory, slug, "SKILL.md");
       const source = readFileSync(path, "utf8");
@@ -70,36 +69,51 @@ function editsDesignPath(resources, directory, roots) {
   return targets.some((target) => matches(pathOnDisk(target), diskRoots));
 }
 
-async function designEditDenial({ session, skill, location }, sessionID, designID) {
-  let tools;
+// Later transforms can replace an ID after our registration callback runs.
+async function registeredSkills(skill) {
   try {
-    const messages = await session.context({ sessionID });
-    tools = messages.flatMap((message) => message.type === "assistant" ? message.content : [])
-      .filter((part) => part.type === "tool" && part.state.status === "completed");
+    return (await skill.list()).data;
+  } catch {
+    return undefined;
+  }
+}
+
+function routeProblem(entries, id, slug) {
+  const selected = entries?.find(entry => entry.id === id);
+  if (!selected) return `Mirket ${slug} is unavailable. Check the active skill registry.`;
+  if (selected.path !== join(skillsDirectory, slug, "SKILL.md")) {
+    return `Another skill uses ${id}. Choose an unused Mirket skillPrefix.`;
+  }
+}
+
+async function designEditDenial({ session, location, skill }, sessionID, designID) {
+  let messages;
+  try {
+    messages = await session.context({ sessionID });
   } catch {
     return "Mirket could not verify the Design guidance in this session. Keep changes to this design path on hold.";
   }
 
-  const loadedDesign = tools.some(({ name, state }) => name === "skill" &&
-    state.input?.id === designID && state.metadata?.directory === designDirectory);
-  if (!loadedDesign) {
-    const registry = await skill.list().catch(() => undefined);
-    const registered = registry?.data?.find((entry) => entry.id === designID);
-    if (registered && registered.path !== designEntry) {
-      return `Another skill uses \`${designID}\`. Set Mirket's skillPrefix to an unused prefix to load packaged Design.`;
+  // Evidence must still be in the writing session after compaction or resume.
+  let loaded = false;
+  let guide = false;
+  for (let i = messages.length - 1; i >= 0; i--) {
+    if (messages[i].type !== "assistant") continue;
+    for (const { type, name, state } of messages[i].content) {
+      if (type !== "tool" || state?.status !== "completed") continue;
+      if (name === "skill" && state.input?.id === designID && state.metadata?.directory === designDirectory) loaded = true;
+      if (!guide && name === "read" && typeof state.input?.path === "string") {
+        const path = resolve(location.directory, state.input.path);
+        if (path.startsWith(designReferences + sep) && path.endsWith(".md") && basename(path) !== "README.md") {
+          guide = statSync(path, { throwIfNoEntry: false })?.isFile();
+        }
+      }
+      if (loaded && guide) return;
     }
-    return `Load the packaged \`${designID}\` with the skill tool before editing this design path.`;
   }
-
-  const readGuide = tools.some(({ name, state }) => {
-    if (name !== "read" || typeof state.input?.path !== "string") return false;
-    const path = resolve(location.directory, state.input.path);
-    return path.startsWith(designReferences + sep) && path.endsWith(".md") && basename(path) !== "README.md" &&
-      statSync(path, { throwIfNoEntry: false })?.isFile();
-  });
-  if (!readGuide) {
-    return "Use the read tool to open the applicable packaged Design guide before editing this path. A reference index alone does not count.";
-  }
+  if (!loaded) return routeProblem(await registeredSkills(skill), designID, "design") ??
+    `Load the packaged \`${designID}\` with the skill tool before editing this design path.`;
+  return "Use the read tool to open the applicable packaged Design guide before editing this path. A reference index alone does not count.";
 }
 
 export default {
@@ -118,19 +132,25 @@ export default {
     });
 
     if (instructions) {
-      const guidance = readFileSync(instructionsPath, "utf8").trim()
-        .replace("`skills/execute/SKILL.md`", `\`${skillID("execute")}\``)
-        .replace("`skills/design/SKILL.md`", `\`${designID}\``);
-      const invocation = "In OpenCode, load skills with the native `skill` tool and respect its permissions.";
-      const text = [guidance, invocation, ...(rootDelegation ? [delegationGuidance] : [])].join("\n\n");
-      await session.hook("context", (request) => {
-        request.system.push({ type: "text", text });
+      const guidance = readFileSync(instructionsPath, "utf8").trim();
+      await session.hook("context", async (request) => {
+        const entries = await registeredSkills(skill);
+        const routed = guidance.replace(/`skills\/(execute|design)\/SKILL\.md`/g, (_, slug) => {
+          const id = skillID(slug);
+          const problem = routeProblem(entries, id, slug);
+          return problem ? `Mirket ${slug} only if available (${problem})` : `\`${id}\``;
+        });
+        const text = rootDelegation ? `${routed}\n\n${delegationGuidance}` : routed;
+        if (!request.system.some(part => part.type === "text" && part.text === text)) {
+          request.system.push({ type: "text", text });
+        }
       });
     }
 
     if (rootDelegation || designPaths.length) {
       const designRoots = designPaths.map((path) => resolve(ctx.location.project.directory, path));
       await ctx.permission.hook("evaluate", async (check) => {
+        if (check.effect === "deny") return;
         if (rootDelegation && check.action === "subagent") {
           const role = await sessionRole(session, check.sessionID);
           if (role === "root") return;

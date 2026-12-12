@@ -1,5 +1,18 @@
 # Engineering references and sources
 
+## Catalog comparison
+
+The [skills.sh directory](https://skills.sh/) informed the shortlist. Install counts signal adoption, not whether a particular workflow improves a result. [SkillsBench](https://arxiv.org/abs/2602.12670) found benefits from curated, focused guidance that varied by task and model. It did not evaluate Mirket. Use [matched host trials](../tests/HostSmoke.md#assess-the-observed-run) to check a change here.
+
+| Reference | Decision in Mirket | How to tell if it helps |
+| --- | --- | --- |
+| [Anthropic Skill Creator](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md) and [Agent Skills specification](https://agentskills.io/specification) | Use specific triggers and on-demand guides. Distinguish Code implementation, Audit findings, Clean commit scope and Execute integration. | Compare realistic prompts with near misses. A one-line correction should not start a general workflow. Check both the actual result and unnecessary reads. |
+| [Superpowers Systematic Debugging](https://github.com/obra/superpowers/blob/main/skills/systematic-debugging/SKILL.md) | [Debug](../skills/debug/SKILL.md) asks for a probe that distinguishes causes. End diagnosis once the evidence explains the failure. | For stale UI data, check the response before changing either the cache or the renderer. Reproduce the original symptom after the repair to check it is gone. |
+| [Vercel React Best Practices](https://github.com/vercel-labs/agent-skills/blob/main/skills/react-best-practices/SKILL.md) | [React](../skills/code/references/React.md) prioritizes tracing request waterfalls before adding render optimizations. | Compare request start times and time to usable content. Check that an authorization dependency remains sequential. |
+| [Anthropic Frontend Design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md) | [Create](../skills/design/references/flows/Create.md) draws a distinctive treatment from the actual subject. [Polish](../skills/design/references/flows/Polish.md) keeps useful project patterns. | Compare the task and identity cues in the rendered result. A requested concept can proceed from a sufficient brief; a request to see the brief first must stop there. |
+
+## Source snapshots
+
 Mirket's engineering references contain original procedures and examples that work offline. These upstream snapshots informed the guidance. Check implementation details against the project's actual contracts and installed versions. Mirket uses the techniques where they improve the decision or evidence: it does not require the upstream tools, templates, agent topology, or approval and commit rituals.
 
 | Skill | Sources reviewed | What the local reference teaches |

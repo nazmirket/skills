@@ -1,6 +1,6 @@
 ---
 name: code
-description: "Use for engineering principles, code structure, testability and performance, and for advice on languages, frameworks, runtimes, databases and CLI contracts."
+description: "Implement features, design APIs and CLI contracts, tune performance, or answer language, framework, runtime and database questions."
 ---
 
 # Code

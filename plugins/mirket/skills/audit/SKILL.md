@@ -22,4 +22,4 @@ Retain only sanitized evidence needed for the review in authorized locations. Ex
 
 ## Independent review
 
-Serious potential harm, hard-to-reverse consequences or an explicit gate require a reviewer who did not author the work. If unavailable or unauthorized, label the review inline and leave the gate open.
+For serious or hard-to-reverse consequences, identify the assumption most worth a second opinion. For destructive data changes, explain how to check both the affected records and recovery on an isolated copy. When independence is required by the request or project, the reviewer must not have authored the work. If unavailable, still give the inline findings and leave that requirement open. A fresh read by the author is not independent.

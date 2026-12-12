@@ -61,9 +61,9 @@ async function host(entries = [], options, location = { directory: '/project/nes
       hook: (name, fn) => { assert.equal(name, 'context'); contextHooks.push(fn); },
     },
   });
-  async function system(sessionID = 'root') {
+  async function system(sessionID = 'root', previous = []) {
     const ambient = { type: 'text', text: 'Existing project instructions' };
-    const event = { sessionID, system: [ambient] };
+    const event = { sessionID, system: [ambient, ...previous.map(text => ({ type: 'text', text }))] };
     for (const hook of contextHooks) await hook(event);
     assert.equal(event.system[0], ambient);
     return event.system.slice(1).map(part => part.text);
@@ -86,10 +86,9 @@ test('Mirket uses stable namespaced IDs without replacing a project skill', asyn
   assert.equal(skills.get('mirket-design').autoinvoke, true);
   for (const id of ['root', 'child']) {
     const [guidance] = await system(id);
-    assert.match(guidance, /The root agent owns the task and verifies the final result/);
-    assert.match(guidance, /Apply requested and required skills, and combine other guidance/);
     assert.match(guidance, /`mirket-execute`/);
-    assert.match(guidance, /Before implementing[^\n]+load `mirket-design` and read the guide/);
+    assert.match(guidance, /`mirket-design`/);
+    assert.deepEqual(await system(id, [guidance]), [guidance]);
   }
   assert.deepEqual(lookups, []);
 });
@@ -110,15 +109,55 @@ test('plugin options namespace IDs and toggle session instructions', async () =>
   assert.deepEqual([...bare.skills.keys()].sort(), catalog);
 });
 
-test('only the root can delegate, without changing its existing permission decision', async () => {
-  const { system, decision } = await host();
+test('ordinary installs leave delegation to the host without ancestry lookups', async () => {
+  const { decision, lookups } = await host();
+  for (const id of ['child', 'missing']) {
+    for (const effect of ['ask', 'allow', 'deny']) assert.equal((await decision(id, 'subagent', effect)).effect, effect);
+  }
+  assert.deepEqual(lookups, []);
+});
+
+test('neither startup nor an edit denial routes to a shadowing project skill', async () => {
+  const occupied = ['design', 'execute'].map(id => ({ id, path: `/project/${id}/SKILL.md` }));
+  const { system, skills, decision } = await host(occupied, { skillPrefix: '', designPaths: ['src'] });
+  const [instructions] = await system();
+  assert.doesNotMatch(instructions, /`(?:execute|design)`/);
+  assert.match(instructions, /skillPrefix/);
+  assert.equal(skills.get('execute'), occupied[1]);
+  assert.match((await decision('root', 'edit', 'ask', ['../src/a'])).message, /skillPrefix/);
+});
+
+test('pre-existing denials need no context inspection', async () => {
+  const { decision, lookups } = await host([], { rootDelegation: true, designPaths: ['src'] });
+  await decision('child', 'subagent', 'deny');
+  await decision('root', 'edit', 'deny', ['../src/Panel.tsx']);
+  assert.deepEqual(lookups, []);
+});
+
+test('routing follows the effective registry after later transforms and reloads', async () => {
+  const { system, skills, decision } = await host([], { designPaths: ['src'] });
+  const packaged = skills.get('mirket-design');
+  assert.match((await system())[0], /`mirket-design`/);
+  skills.set(packaged.id, { id: packaged.id, path: '/project/.opencode/skills/mirket-design/SKILL.md' });
+  const [conflict] = await system();
+  assert.doesNotMatch(conflict, /`mirket-design`/);
+  assert.match(conflict, /`mirket-execute`/);
+  assert.match((await decision('root', 'edit', 'allow', ['../src/file'])).message, /skillPrefix/);
+  skills.delete(packaged.id);
+  assert.doesNotMatch((await system())[0], /`mirket-design`/);
+  skills.set(packaged.id, packaged);
+  assert.match((await system())[0], /`mirket-design`/);
+});
+
+test('opt-in root delegation preserves existing root permission decisions', async () => {
+  const { system, decision } = await host([], { rootDelegation: true });
   assert.match((await system('root')).join(' '), /Only the root can delegate/);
   for (const effect of ['allow', 'ask']) assert.equal((await decision('root', 'subagent', effect)).effect, effect);
   for (const id of ['child', 'missing']) {
     assert.equal((await decision(id, 'subagent', 'allow')).effect, 'deny');
     assert.equal((await decision(id, 'read', 'ask')).effect, 'ask');
   }
-  const noGuidance = await host([], { instructions: false });
+  const noGuidance = await host([], { instructions: false, rootDelegation: true });
   assert.equal((await noGuidance.decision('child', 'subagent', 'allow')).effect, 'deny');
   const native = await host([], { rootDelegation: false });
   assert.equal((await native.decision('child', 'subagent', 'allow')).effect, 'allow');
@@ -154,9 +193,16 @@ test('configured design paths require packaged Design and a guide read in the wr
     assert.equal(blocked.effect, 'deny');
     assert.match(blocked.message, /read.*Design guide/i);
   }
-  setTranscript(read(guide), skillLoad());
+  transcripts.set('root', [
+    { type: 'assistant', content: [skillLoad()] },
+    { type: 'user', content: [] },
+    { type: 'assistant', content: [read(guide)] },
+  ]);
   assert.equal((await decision('root', 'edit', 'ask', resources)).effect, 'ask');
   assert.equal((await decision('root', 'edit', 'allow', ['/project/src/components/Panel.tsx'])).effect, 'allow');
+  // A compacted context can lose the original calls even under the same session ID.
+  transcripts.set('root', [{ type: 'assistant', content: [{ type: 'text', text: 'Design was loaded.' }] }]);
+  assert.equal((await decision('root', 'edit', 'allow', resources)).effect, 'deny');
   assert.equal((await decision('child', 'edit', 'allow', resources)).effect, 'deny');
   assert.equal((await decision('missing', 'edit', 'allow', resources)).effect, 'deny');
   for (const path of ['', '.', '/project', '../src']) {
@@ -170,7 +216,7 @@ test('Design path enforcement diagnoses an occupied skill ID without replacing t
   assert.equal(skills.get('team-design'), projectSkill);
   const blocked = await decision('root', 'edit', 'allow', ['../src/Panel.tsx']);
   assert.equal(blocked.effect, 'deny');
-  assert.match(blocked.message, /`team-design`.*skillPrefix/);
+  assert.match(blocked.message, /team-design.*skillPrefix/);
 });
 
 test('Design path enforcement follows a directory alias even for a new file', async (t) => {

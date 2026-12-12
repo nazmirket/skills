@@ -10,6 +10,8 @@ Use when the interface feels generic, inconsistent or unfinished and its directi
 
 ## Repair what gets in the way
 
+For shared components, reproduce the state in the existing [component preview](../formats/ComponentPreview.md) or [Storybook story](../tools/Storybook.md) and check a real consumer. If the isolated state is correct, inspect the consumer's constraints before changing the shared default. Reuse the canonical story instead of creating a second showcase for the same state.
+
 - Tie each issue to an observed path, state and cost. Start with blocked or misleading actions, access and recovery. Then fix hierarchy, reflow and system drift. Refine type, spacing, icons, decoration and motion once those are sound. A lint warning or a style detector gives a lead; it does not establish that a treatment harms the user or that a clean report means the interface is ready.
 - Trace inconsistent treatment to its owner. Match a local outlier to the existing variant or token; fix a shared rule only when the evidence shows the rule itself is wrong. For a shared fix, inspect another caller that exercises a different width, density or theme. Use [Interface Finish](../concepts/InterfaceFinish.md) to pick focused repairs and [Web Design](../formats/WebDesign.md#open-the-guides-that-apply) for the web behavior affected. Fix one representative instance before applying the same change elsewhere.
 - Change the smallest set that improves the actual path. Keep necessary terms visible where the user decides, preserve familiar controls and retain distinct states. For an aesthetic-only request, report a separate functional defect that falls outside its scope.

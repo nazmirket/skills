@@ -88,6 +88,7 @@ test('Mirket uses stable namespaced IDs without replacing a project skill', asyn
     const [guidance] = await system(id);
     assert.match(guidance, /`mirket-execute`/);
     assert.match(guidance, /`mirket-design`/);
+    assert.doesNotMatch(guidance, /every native edit/);
     assert.deepEqual(await system(id, [guidance]), [guidance]);
   }
   assert.deepEqual(lookups, []);
@@ -165,9 +166,12 @@ test('opt-in root delegation preserves existing root permission decisions', asyn
 });
 
 test('configured design paths require packaged Design and a guide read in the writing session', async () => {
-  const { decision, transcripts, lookups } = await host([], {
+  const { decision, transcripts, lookups, system } = await host([], {
     skillPrefix: 'team', rootDelegation: false, designPaths: ['src/components/', 'nested/styles.css'],
   });
+  const [guidance] = await system('child');
+  assert.match(guidance, /`team-design`/);
+  assert.match(guidance, /every native edit.*src\/components\/.*nested\/styles.css.*even literal edits/);
   for (const [action, resource] of [['edit', '/project/src/components-old/service.ts'], ['read', 'styles.css'], ['edit', 'api.ts']]) {
     assert.equal((await decision('root', action, 'allow', [resource])).effect, 'allow');
   }

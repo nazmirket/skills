@@ -1,14 +1,13 @@
 ---
 name: execute
-description: "Integrate and verify multi-part work, resolve review findings, choose model or tool scope from evidence, or prepare and publish a versioned artifact."
+description: "Integrate multi-part work, resolve findings, select models or tools from evidence, or prepare and publish versioned artifacts."
 ---
 
 # Execute
 
-Start with the requested outcome and the simplest check that would distinguish success from a plausible mistake. Work within the user's authority and preserve unrelated changes. Use judgment for reversible implementation choices; ask when an unresolved decision materially changes the outcome or authority.
+Start with the requested outcome. What observable result would distinguish success from a plausible mistake? Use that to choose the work and the check. Preserve unrelated changes. Decide reversible details directly; ask when a decision changes scope, authority or a material commitment.
 
-- Work directly on routine tasks. A reference is a resource, not a required next step unless a rule makes it one. Reuse context. Consult [routing](references/Routing.md) for unclear ownership or [task evidence](references/TaskRouting.md) when selecting models, effort or tools.
-- Load [Design](../design/SKILL.md) before implementing a visual artifact or changing UI layout, styling, interaction, motion or accessibility. Apply its relevant guide before editing, including in settled or delegated work. For a known interaction defect, use the [focused interaction check](../design/references/flows/CollectEvidence.md#check-an-interaction). A backend-only change or literal edit with no material design effect can proceed directly.
-- Use [Plan](../plan/SKILL.md) for dependencies, risk or [coordination](../plan/SKILL.md#coordinate-workers). When an attempt fails, use the evidence to change the next step. Reconcile uncertain writes before retrying. Continue independent work when a prerequisite is missing.
-- Follow project conventions for deliverables and [private scratch data](references/Workspace.md). Apply the relevant [engineering practices](../code/references/EngineeringPractices.md). For release preparation or publication, follow [Versioned Distribution](references/VersionedDistribution.md).
-- Inspect the result, including delegated changes. Reuse applicable evidence, run required checks and [verify the actual delivery boundary](references/VerifyDelivery.md). For authorized corrections, [resolve findings and recheck](references/ReviewLoop.md). Use [Clean](../clean/SKILL.md) for distinct cleanup or commit work. Report material limits.
+- **Choose a method.** Work directly when the path is clear. Use [routing](references/Routing.md) for ambiguous tasks, [task evidence](references/TaskRouting.md) for model or tool choices and [Plan](../plan/SKILL.md) for dependencies, risk or coordination.
+- **Implement.** Apply relevant [engineering practices](../code/references/EngineeringPractices.md). Before visual work or UI layout, styling, interaction, motion or accessibility changes, load [Design](../design/SKILL.md) and its applicable guide, including for delegated edits. Follow project conventions for [scratch data](references/Workspace.md).
+- **Recover.** Let the failure change the next attempt. Reconcile uncertain writes before retrying. Continue independent work around blockers.
+- **Deliver.** Inspect the combined result, including delegated changes. Reuse valid evidence, run outstanding required checks and [verify what the recipient gets](references/VerifyDelivery.md). [Resolve in-scope findings and recheck](references/ReviewLoop.md). For releases follow [Versioned Distribution](references/VersionedDistribution.md). Report material limits.

@@ -1,16 +1,17 @@
 ---
 name: code
-description: "Implement features, design APIs and CLI contracts, tune performance, or answer language, framework, runtime and database questions."
+description: "Implement features, design API or CLI contracts, tune performance and answer language, framework, runtime or database questions."
 ---
 
 # Code
 
-Apply [Engineering Practices](references/EngineeringPractices.md) to the affected code. The implementer checks the diff against the applicable principles, corrects in-scope violations and verifies the affected contract before delivery. For advice or read-only review, explain what the caller would observe and how to check it.
+Trace a representative caller. Identify what should change and which outputs, errors and side effects must stay stable. Match local conventions and apply [engineering practices](references/EngineeringPractices.md) to the affected path.
 
-Before implementing a visual artifact or changing UI layout, styling, interaction, motion or accessibility, load [Design](../design/SKILL.md) and apply its relevant guide before editing. Use engineering guidance for the implementation decisions that remain.
+Before visual work or changes to UI layout, styling, interaction, motion or accessibility, load [Design](../design/SKILL.md) and its relevant guide.
 
-Choose the reference by the decision. Use [module interfaces](references/ModuleInterfaces.md) when callers coordinate several steps or depend on infrastructure details. For [writes that may fail or be retried](references/EngineeringPractices.md#protect-transactional-state), start with the invariant and what callers can rely on after each outcome.
+- When callers coordinate several steps or depend on infrastructure details, consider a [module interface](references/ModuleInterfaces.md).
+- For [writes and retries](references/EngineeringPractices.md#protect-transactional-state), define the invariant and what callers can rely on after failure or an uncertain result.
+- For a [CLI](references/CommandLineInterfaces.md), check commands, output streams and exit status from the caller's perspective.
+- When behavior depends on the stack, use the specific [stack guide](references/README.md) and verify version-sensitive details against the installed implementation.
 
-For a [command-line contract](references/CommandLineInterfaces.md), start with the caller, commands, output and exit status. When the answer depends on a particular stack, identify the language, framework, runtime, versions and conventions from available project evidence and open the most specific [stack guide](references/README.md). Add another only for a distinct concern at a boundary the change crosses. Verify version-sensitive behavior against the installed stack.
-
-Use [Architect](../architect/SKILL.md) for lasting system choices, [Debug](../debug/SKILL.md) for unexplained failures and [Refactor](../refactor/SKILL.md) for behavior-preserving structural changes.
+Inspect the diff, correct in-scope violations and verify the caller's result. For advice, explain the observable behavior and how to check it.

@@ -1,28 +1,20 @@
 ---
 name: brief
-description: "Hand off work, send material coordination updates, or pause and resume on request."
+description: "Hand off work, relay material changes, or pause and resume a task on request."
 ---
 
 # Brief
 
-[Plan](../plan/SKILL.md#coordinate-workers) assigns work and identifies who needs a material update.
+Give the recipient the outcome, next action, authority and checks. Link accessible evidence and note gaps. Omit secrets and unnecessary personal data. Verify current state, correct routine drift within scope and pause affected work for material conflicts.
 
-## Prepare the handoff
+- **Future session:** identify the task, status and workspace or plan.
+- **Worker:** specify scope, dependencies, deliverable and acceptance check. Return evidence and changed assumptions to the [integration owner](../plan/SKILL.md#coordinate-workers).
+- **Update:** relay the change, impact and next action to affected recipients. Flag unconfirmed delivery. Obtain authority before sending outside the task.
 
-Give the recipient the outcome, next action, source of authority, evidence limits and checks. Link accessible plans and evidence. Copy only what the recipient needs to act promptly. Omit secrets and unnecessary personal information.
-
-Verify state and authority for the next action. Correct routine drift within scope. Escalate material conflicts about authority, goal, ownership, interface or acceptance, pausing only affected work.
-
-## Adapt to the target
-
-- **Future session.** Include task identity, status and workspace or plan location.
-- **Worker.** Specify owned scope, deliverable, dependencies and acceptance check. Return evidence and changes that affect other assignments to the root.
-- **Coordination update.** Give affected recipients the change, impact and next action. For changes between worker assignments, the root relays the update. Flag unconfirmed delivery.
-
-Use the coordination channel for immediate work. When saving is requested or required, use the designated location or a [numbered brief](../execute/references/Workspace.md#numbered-records) in `.work/briefs/`. Get authorization before sending outside the task.
+Use the active coordination channel. Save only when requested or required, at the designated location or as a [numbered brief](../execute/references/Workspace.md#numbered-records) in `.work/briefs/`.
 
 ## Pause or resume
 
-On pause, stop starting work. Check only what the resume point requires. Stop task-owned workers when safe and supported. Note operations left running and any uncertainty. Give the resume point in chat unless a durable handoff is requested or required. A pause alone does not authorize new files. Wait for the human to resume.
+On pause, stop starting work. Stop task-owned workers when safe and supported. Check only what the resume point requires. Note running operations and uncertainties. Give the resume point in chat and wait for the human to resume.
 
-On resume, use the named handoff or the one for the identified task. Verify state and authority, then continue the authorized next action.
+On resume, use the handoff for the identified task. Verify state and authority before continuing the agreed next action.

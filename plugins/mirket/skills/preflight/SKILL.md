@@ -1,20 +1,18 @@
 ---
 name: preflight
-description: "Check environment readiness or diagnose a missing capability that blocks the task."
+description: "Check environment readiness, diagnose missing capabilities or verify setup in the target runtime."
 ---
 
 # Preflight
 
-## Diagnose the blocker
+Identify the target and required capability. If an approved equivalent already answers the question, use it. Otherwise check the configuration that actually governs execution, such as a container, lockfile or CI job.
 
-Identify the target and required capabilities, using existing [tool requirements](../equip/SKILL.md) where available. Use an approved, equivalent tool directly if it already answers the question. Otherwise inspect the configuration that governs execution, such as the container, lockfile or CI job. Report what is ready, missing, incompatible or unknown without exposing secrets.
-
-When a tool is installed but the task still fails, or several runtimes or worktrees could be in use, follow [Verify environment readiness](references/EnvironmentReadiness.md) to check the actual execution boundary and run the smallest representative probe.
+When installation and behavior disagree or several runtimes could be active, [probe the actual environment](references/EnvironmentReadiness.md) with the smallest representative operation. Distinguish missing, incompatible and unknown capabilities without exposing secrets.
 
 ## Use equivalent evidence
 
-For keyboard behavior, a host browser exercising the same build can run the [interaction check](../design/references/flows/CollectEvidence.md#check-an-interaction). Report where the check ran: a matched local run can verify behavior while CI execution remains unverified. Report useful partial observations and leave the unmet criterion open unless the human accepts a weaker substitute.
+A host browser exercising the same build can verify [keyboard behavior](../design/references/flows/CollectEvidence.md#check-an-interaction) while CI execution remains unverified. State where the check ran and what it proves. Keep unmet criteria open unless the human accepts a weaker substitute.
 
-## Set up and hand back
+## Verify setup
 
-Verify the setup command and its effects before authorized changes. For recurring missing capabilities, identify the shared setup fix and apply it only under authority for that shared environment. Verify basic function in the target. Report readiness and blocked acceptance checks, and reuse that evidence in [Deploy](../deploy/SKILL.md) or [Migrate](../migrate/SKILL.md) as applicable.
+Check the command and its effects before authorized setup. For recurring gaps, identify the shared fix and confirm authority for that environment. Verify basic function in the target, then resume the original check when in scope.

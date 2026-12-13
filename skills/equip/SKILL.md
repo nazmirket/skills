@@ -1,22 +1,16 @@
 ---
 name: equip
-description: "Choose a tool, dependency or format, assess recurring friction with the current choice, or design a bounded pilot before replacing it."
+description: "Choose a tool, dependency or format, resolve recurring friction or compare alternatives in a pilot."
 ---
 
 # Equip
 
-Use this workflow to recommend keeping, adjusting, piloting or replacing a tool or format. Use [Search](../search/SKILL.md) for external evidence, [Debug](../debug/SKILL.md) for incorrect behavior and [Architect](../architect/SKILL.md) to compare shared abstractions.
+Identify the outcome, constraints and cost of the current approach. For routine choices, use the established tool when it fits. Check simpler capabilities and supported extensions before adding workarounds.
 
-## Check fit
-
-- Identify the outcome, hard requirements and project conventions. For an unspecified routine choice, use the established tool when it fits. Depart only for a material improvement.
-- For recurring friction, check supported extensions and simpler capabilities already in the project before adding a workaround. If the existing stack meets the requirements and resolves the friction, stop there. When the choice remains open, [compare fit and evidence](references/FitScenarios.md#compare-fit) with a credible outside option. Explain a mismatch that changes the recommendation.
-- Distinguish a required tool or format from a suggestion. If a required choice cannot meet the contract, explain the loss and ask before replacing it. For an optional suggestion, use a suitable equivalent within existing access, cost and privacy limits.
+If the choice remains open, [compare fit](references/FitScenarios.md#compare-fit) with a credible alternative. For a required tool that cannot meet the contract, explain the loss and ask before replacing it. For a suggestion, use a suitable equivalent within existing cost, access and privacy limits.
 
 ## Recommend the next step
 
-For uncertain benefits, report the measured cost of staying or the missing baseline. Explain the alternative's potential benefit. [Define a representative pilot](references/FitScenarios.md#define-a-pilot), its success threshold and expected effort. Run it only under existing or newly granted authority.
+When benefits are uncertain, give the baseline or missing measurement. [Define a pilot](references/FitScenarios.md#define-a-pilot) with a representative workload, success threshold and expected effort. Run it within granted authority. Use [comparable measurements](../execute/references/MeasuredImprovement.md) for performance claims.
 
-Compare results on the same workload and requirements. For a performance claim, follow the [measurement method](../execute/references/MeasuredImprovement.md). Weigh observed gains against setup, compatibility, migration, rollback and ongoing ownership. Use [Test](../test/SKILL.md) for specialist comparisons. Confirm authority before a material switch, cost or expansion of access or data sharing.
-
-Return the recommendation and the evidence that would change it. When readiness or setup is also in scope, give [Preflight](../preflight/SKILL.md) the chosen tool, environment and required capabilities. Preflight verifies basic function after authorized setup. See [fit scenarios](references/FitScenarios.md) for worked examples.
+Recommend keeping, adjusting, piloting or switching. Weigh observed gains against setup, compatibility, migration, rollback and upkeep. Name what would change the recommendation. Confirm authority for material cost, switching, access or sharing changes. For authorized setup, [verify readiness](../preflight/SKILL.md).

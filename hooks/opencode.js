@@ -1,4 +1,5 @@
-import { readdirSync, readFileSync, realpathSync, statSync } from "node:fs";
+import { realpathSync, statSync } from "node:fs";
+import { readdir, readFile } from "node:fs/promises";
 import { basename, dirname, isAbsolute, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -33,21 +34,21 @@ async function sessionRole(session, sessionID) {
 
 const delegationGuidance = "Only the root can delegate. Children report results and blockers to the root.";
 
-function loadSkills(skillID) {
-  return readdirSync(skillsDirectory, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && !entry.name.startsWith("."))
-    .map(({ name: slug }) => {
-      const path = join(skillsDirectory, slug, "SKILL.md");
-      const source = readFileSync(path, "utf8");
-      const header = /^---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(source);
-      const name = header?.[1].match(/^name: ([a-z0-9-]+)\r?$/m)?.[1];
-      const description = header?.[1].match(/^description: ("[^"\r\n]+")\r?$/m)?.[1];
-      if (name !== slug || !description) throw new Error(`Invalid Mirket skill metadata in ${path}`);
-      return {
-        id: skillID(slug), name: `Mirket ${slug[0].toUpperCase()}${slug.slice(1)}`,
-        description: JSON.parse(description), path, content: source.slice(header[0].length).trimStart(), autoinvoke: true,
-      };
-    });
+async function loadSkills(skillID) {
+  const entries = await readdir(skillsDirectory, { withFileTypes: true });
+  const folders = entries.filter(entry => entry.isDirectory() && !entry.name.startsWith("."));
+  return Promise.all(folders.map(async ({ name: slug }) => {
+    const path = join(skillsDirectory, slug, "SKILL.md");
+    const source = await readFile(path, "utf8");
+    const header = /^---\r?\n([\s\S]*?)\r?\n---\r?\n/.exec(source);
+    const name = header?.[1].match(/^name: ([a-z0-9-]+)\r?$/m)?.[1];
+    const description = header?.[1].match(/^description: ("[^"\r\n]+")\r?$/m)?.[1];
+    if (name !== slug || !description) throw new Error(`Invalid Mirket skill metadata in ${path}`);
+    return {
+      id: skillID(slug), name: `Mirket ${slug[0].toUpperCase()}${slug.slice(1)}`,
+      description: JSON.parse(description), path, content: source.slice(header[0].length).trimStart(), autoinvoke: true,
+    };
+  }));
 }
 
 function pathOnDisk(path) {
@@ -123,7 +124,10 @@ export default {
     const { skillPrefix, instructions, rootDelegation, designPaths } = readOptions(ctx.options);
     const skillID = (id) => skillPrefix ? `${skillPrefix}-${id}` : id;
     const designID = skillID("design");
-    const catalog = loadSkills(skillID);
+    const [catalog, guidance] = await Promise.all([
+      loadSkills(skillID),
+      instructions ? readFile(instructionsPath, "utf8") : undefined,
+    ]);
 
     await skill.transform((editor) => {
       for (const entry of catalog) {
@@ -132,15 +136,20 @@ export default {
     });
 
     if (instructions) {
-      const guidance = readFileSync(instructionsPath, "utf8").trim();
+      const rules = [guidance.trim()];
+      if (designPaths.length) rules.push(
+        `For every native edit under ${JSON.stringify(designPaths)} (project-relative), even literal edits, ` +
+        "this session needs a completed Design skill load and a read of a packaged Design guide."
+      );
+      if (rootDelegation) rules.push(delegationGuidance);
+      const template = rules.join("\n\n");
       await session.hook("context", async (request) => {
         const entries = await registeredSkills(skill);
-        const routed = guidance.replace(/`skills\/(execute|design)\/SKILL\.md`/g, (_, slug) => {
+        const text = template.replace(/`skills\/(execute|design)\/SKILL\.md`/g, (_, slug) => {
           const id = skillID(slug);
           const problem = routeProblem(entries, id, slug);
           return problem ? `Mirket ${slug} only if available (${problem})` : `\`${id}\``;
         });
-        const text = rootDelegation ? `${routed}\n\n${delegationGuidance}` : routed;
         if (!request.system.some(part => part.type === "text" && part.text === text)) {
           request.system.push({ type: "text", text });
         }

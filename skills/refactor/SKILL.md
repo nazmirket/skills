@@ -1,21 +1,14 @@
 ---
 name: refactor
-description: "Use for distinct structural work that simplifies existing code while preserving its observable contract."
+description: "Simplify code structure while preserving observable behavior."
 ---
 
 # Refactor
 
-Handle incidental simplification as part of the current task. Use [Architect](../architect/SKILL.md) for lasting boundary changes.
+Trace caller-visible outputs, ordering, errors and side effects. Resolve material contract conflicts before dependent edits. Treat incidental simplification as part of the current task.
 
-## Establish what must stay true
+1. Reuse matching baseline evidence or run focused checks. Characterize important untested behavior at risk. Investigate overlapping failures and note unrelated ones.
+2. Apply [engineering practices](../code/references/EngineeringPractices.md). Consolidate rules that must change together. Use [reversible refactors](references/ReversibleRefactors.md) when moving a rule or redirecting several callers.
+3. Inspect the diff for contract changes. Repeat the baseline cases and run remaining required checks. Report the simplification, discrepancies and outstanding checks. Support runtime claims with [comparable measurements](../execute/references/MeasuredImprovement.md).
 
-- Trace caller-visible outputs, ordering, errors and effects. Use [Adapt](../adapt/SKILL.md) for a distinct orientation gap. Resolve material contract conflicts or necessary behavior changes before affected edits.
-- Reuse matching baseline evidence or run focused existing checks. Investigate overlapping failures and record unrelated ones. Characterize important untested behavior the edit could change. Run the same cases before and after.
-
-## Simplify and verify
-
-Apply [Engineering Practices](../code/references/EngineeringPractices.md) and make the smallest useful structural change. Use [reversible refactors](references/ReversibleRefactors.md) when moving a rule or redirecting several callers. Consolidate rules whose callers must change together. Inspect the diff for contract changes.
-
-Report defects discovered during the refactor. Fix an established violation separately when authorized and verify that correction. Use [Debug](../debug/SKILL.md) for unclear causes. Ask before changing product rules.
-
-Compare results to the baseline and run remaining required checks. Report the simplification, results, pre-existing failures and any [outstanding checks](../test/SKILL.md#run-and-report). Claim runtime gains only with [comparable measurements](../execute/references/MeasuredImprovement.md).
+If you uncover a defect, distinguish the existing behavior from the intended rule. Verify any authorized correction separately. Ask before changing product rules.

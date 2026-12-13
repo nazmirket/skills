@@ -1,27 +1,23 @@
 ---
 name: architect
-description: "Compare technical designs and their threats or privacy tradeoffs, test feasibility, choose a lasting system boundary, or record an ADR."
+description: "Compare system designs, test feasibility, model threats and privacy tradeoffs, choose boundaries or write an ADR."
 ---
 
 # Architect
 
-Use an architecture decision record (ADR) when requested or when the project records lasting changes such as interfaces, data ownership or host inputs. Keep local choices in the diff or plan. [Refactor](../refactor/SKILL.md) handles structure within a settled contract.
+Trace a representative operation, data ownership and relevant decisions. Compare [credible alternatives](references/BoundaryDecisions.md) against the requirement that separates them. Test the assumption most likely to reverse the choice. Keep accepted decisions in force unless evidence challenges their rationale.
 
-## Compare the options
+Recommend a design and explain the tradeoff. Resolve consequential product, cost, security or operating choices with the human. When implementation is authorized, proceed on settled decisions.
 
-- Check relevant ADRs and trace representative behavior, owners and data paths. Use [boundary decisions](references/BoundaryDecisions.md) to compare credible contracts, identify a deciding assumption and test it where needed.
-- Decide within the approved outcome. Bring unsettled requirements and consequential product, cost, security or operating tradeoffs to the human. Stop when evidence supports a recommendation or identifies the deciding question.
-- Flag a potentially stale assumption and name the deciding check. Keep accepted decisions in force until evidence challenges their rationale. Preserve the record and link any successor.
-
-For a system diagram, trace a representative operation to the actor that performs each read, write or transfer. Label consequential connections with the operation and source location at the inspected revision. Distinguish observed, proposed and unknown connections for [Design](../design/references/formats/DiagramDesign.md).
+For [system diagrams](../design/references/formats/DiagramDesign.md), identify who performs each read, write or transfer. Label consequential connections with the operation and source at the inspected revision. Distinguish observed, proposed and unknown paths.
 
 ## Model threats during design
 
-Identify protected assets, affected people and who crosses each trust or data boundary. [Compare exposure and safeguards](references/BoundaryDecisions.md#compare-exposure) across the options. The human decides access, retention and sharing policy. Use [Audit](../audit/SKILL.md#security-and-privacy-review) to assess an existing target separately.
+Identify protected assets, affected people and actors crossing trust or data boundaries. [Compare exposure and safeguards](references/BoundaryDecisions.md#compare-exposure). Leave access, retention and sharing policy to the human. For an existing target use [security review](../audit/SKILL.md#security-and-privacy-review).
 
 ## Record the decision
 
-- Return the decision and rationale in chat unless saving is in scope. Mark an ADR accepted only when the decision is settled; label a proposal as such.
-- Follow project instructions, index, format and numbering in the collection governing the affected component. Use `.work/decisions/` and the [numbering rules](../execute/references/Workspace.md#numbered-records) for a first collection. Link the ADR from the active plan if present. Report the intended path if a save fails.
-- Capture the choice, rationale, consequences and evidence using the [decision record fields](references/BoundaryDecisions.md#write-the-record). Include private material only when authorized.
-- Give [Plan](../plan/SKILL.md) the ADR when implementation needs sequencing. Implementation requires authority.
+Write an architecture decision record (ADR) when requested or required by project practice for a lasting change. Otherwise give the rationale in chat or the current plan.
+
+- Follow the component's collection, index and numbering. For a first collection use `.work/decisions/` and [numbering rules](../execute/references/Workspace.md#numbered-records). Link from the active plan. Report the intended path if saving fails.
+- Record [choice, rationale, evidence and consequences](references/BoundaryDecisions.md#write-the-record). Mark proposals as such until settled. Preserve superseded records and link successors. Include private material only when authorized.

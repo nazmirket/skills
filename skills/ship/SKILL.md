@@ -1,11 +1,11 @@
 ---
 name: ship
-description: "Use for product discovery, strategy, prioritization, roadmaps, requirements, pricing, localization, launch readiness, and learning from outcomes."
+description: "Guide product discovery, strategy, prioritization, roadmaps, requirements, pricing, localization, launch readiness and outcome reviews."
 ---
 
 # Ship
 
-Use this guidance for product discovery, requirements and recommendations on strategy, prioritization, readiness and shipped outcomes. The human decides strategy, product rules, pricing and launch commitments. Identify the decision, who it affects and the cost of being wrong. Follow the matching guide below to determine what evidence the decision needs.
+Identify the decision, who it affects and the cost of being wrong. Use the relevant guide to choose evidence. The human decides strategy, product rules, pricing and launch commitments.
 
 | Product decision | Guide |
 | --- | --- |
@@ -19,4 +19,4 @@ Use this guidance for product discovery, requirements and recommendations on str
 | Metrics or an experiment for an uncertain change | [Metrics and experiments](references/MetricsAndExperiments.md) |
 | Observed outcomes and the next decision | [Product review](references/ProductReview.md) |
 
-Return the recommendation or decision record, supporting evidence, uncertainty and next check or decision. Use [Search](../search/SKILL.md) for external evidence and [Market](../market/SKILL.md) for positioning and launch communications. Use [Plan](../plan/SKILL.md) to sequence agreed work, [versioned distribution](../execute/references/VersionedDistribution.md) to prepare or publish a release and [Deploy](../deploy/SKILL.md) for activation. Keep launch or rollout pending where readiness evidence or authority is missing.
+Give the recommendation or decision record, evidence, uncertainty and next check. Keep launch pending where evidence or authority is missing. Distinguish product readiness from [launch communications](../market/SKILL.md), [release packaging](../execute/references/VersionedDistribution.md) and [production activation](../deploy/SKILL.md).

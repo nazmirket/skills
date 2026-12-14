@@ -27,9 +27,10 @@ Read the relevant sections before implementation. A narrowly scoped change can g
 | A component, variant, theme or shared token | [Design Systems](../concepts/DesignSystem.md#specify-a-reusable-component) for relevant state combinations, system reuse and changes across callers. |
 | Buttons, links, focus rings, hit areas or touch | [Web Patterns: controls, focus and touch](WebPatterns.md#controls-focus-and-touch) and [Accessibility](../concepts/Accessibility.md) for applicable criteria. |
 | Accessible names, reading order, live feedback, zoom or assistive technology | [Accessibility: check the applicable standard](../concepts/Accessibility.md#check-the-applicable-standard) and the affected pattern for task-level verification. |
-| Navigation, deep links, disclosure, dialog, popover or tab panel | [Web Patterns: navigation and overlays](WebPatterns.md#navigation-disclosure-and-overlays) for the element, keyboard contract and state that belongs in the URL. |
-| Data entry, validation or choosing a value | [Web Patterns: forms and choices](WebPatterns.md#forms-and-choices) for input attributes, feedback and recovery. |
-| Search, filters, lists, tables, sorting or bulk actions | [Web Patterns: collections and tables](WebPatterns.md#collections-and-tables) and [Interface States](../concepts/InterfaceStates.md) for empty, filtered, failed and stale results. |
+| Navigation or deep links | [Addressable destinations](WebPatterns.md#make-destinations-addressable) for history, URL state and focus. |
+| Disclosure, dialog, popover or tab panel | [Overlays and panels](WebOverlays.md) for keyboard behavior, dismissal and scroll boundaries. |
+| Data entry, validation or choosing a value | [Forms and choices](WebForms.md) for input attributes, feedback and recovery. |
+| Search, filters, lists, tables, sorting or bulk actions | [Collections and tables](WebCollections.md) and [Interface States](../concepts/InterfaceStates.md) for empty, filtered, failed and stale results. |
 | Async feedback, empty states, retries or permissions | [Interface States](../concepts/InterfaceStates.md) for state transitions, accessible feedback and data preservation. |
 | Grid, wrapping, zoom, sticky chrome or narrow containers | [Web Layout: where layout adapts](WebLayout.md#choose-where-layout-adapts) for CSS choices and fallbacks; [Responsive](../concepts/Responsive.md) for content limits and ordering. |
 | Images, embeds, deferred content or layout shifts | [Web Layout: size and load media](WebLayout.md#size-and-load-media) and [stable layout](WebLayout.md#keep-content-stable-as-it-arrives) for the loading order, reserved space and a slow-path check. |

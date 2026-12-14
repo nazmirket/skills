@@ -1,6 +1,6 @@
 # Choose a design reference
 
-Use this before a new or materially changed visual direction, layout or interaction. A reference can be an approved frame, an existing product screen or component, a comparable public example, or a platform pattern. Use it to settle a named decision.
+Use a reference to settle a specific question about direction, layout or interaction. For original work, the source material itself can lead: the rhythm of a score, the shape of a tool or the sequence of a repair. Test the idea on actual content. Look elsewhere only for a gap that affects the result.
 
 ## Start with the project's evidence
 

@@ -9,6 +9,8 @@ Use for a measurement request or an authorized improvement to latency, throughpu
 
 **Authorized improvement:** Continue from the baseline:
 
-3. Locate the expensive work using existing instrumentation, profiling or targeted measurements. Form a hypothesis and change one material variable at a time where practical. Preserve public behavior, security and accessibility.
+3. Locate the expensive work on the path to the user's result. Check whether it can be skipped, shared or moved off that path before tuning it. Change one material variable at a time where practical. Preserve public behavior, security and accessibility.
 4. Re-run the same workload and correctness checks against the changed target. Compare distributions or repeated values where noise matters; report relevant regressions, costs and changes in conditions. If measurements are not comparable, record the gap.
 5. Keep the change if it meets the agreed goal and guardrails. If it does not, report the result and undo only the experiment's own changes when safe, or bring the tradeoff to the human. Report the baseline, observed result, method, uncertainty and any incomplete check. A faster-looking run is not proof of a durable gain.
+
+**Watch for displaced cost.** An export endpoint now acknowledges a queued job in 50 ms instead of returning the file in 2 s. Measure until the same file is usable, including queue delay, retries and download. Report acknowledgement separately. Fewer queries alone establish neither lower latency nor fewer bytes transferred.

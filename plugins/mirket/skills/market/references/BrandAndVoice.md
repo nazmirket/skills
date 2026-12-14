@@ -5,7 +5,7 @@ Use to define how the brand behaves in language or bring inconsistent work into 
 ## Turn identity into editing decisions
 
 - Collect a few approved samples from contrasting surfaces and actual customer phrasing. Identify repeatable choices in vocabulary, sentence rhythm, technical depth and point of view. Check whether a repeated habit serves the audience or just leaked from one author.
-- Write three or four traits only if each changes a sentence. Pair each with what to do, where to dial it back, a counterexample, and a repaired line. For example, “practical” means naming the next step; “Don't worry, it's easy” does neither that nor useful reassurance.
+- Keep traits that change a sentence. Show where a trait helps or goes too far. For example, a practical voice replaces “Don't worry, it's easy” with “Bring the receipt and the card you used.”
 - Separate stable voice from situational tone. For a discovery page, explain the value in the audience's terms. In onboarding, name the action and result. In an incident, lead with impact and current status; remove humor and unverified certainty. In billing, state amounts, terms, and dates plainly.
 - Build a short lexicon of preferred product names, audience terms, avoided jargon, and claim limits. Keep localization and inclusive language in view: idioms, cultural references, and humor do not travel unchanged. Do not invent a founder quote, testimonial, guarantee, or personality based only on competitors.
 

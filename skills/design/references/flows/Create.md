@@ -7,12 +7,12 @@ Use for a new direction, artifact or implementation of a supplied visual target.
 Open the relevant [format](../formats/README.md) when the medium changes acceptance or handoff.
 
 1. Identify the audience, intended effect, main action or idea, identity cues and constraints. Look for material only this project can supply, such as an object detail, a working screen, a route or a participant's own words. Check permission and accuracy. Mark gaps clearly. Use [Author Brief](AuthorBrief.md) for consequential open decisions.
-2. When asked to explore or a consequential choice remains open, compare two or three approaches on the **same content**. Change the organizing idea, such as comparing alternatives in place or following one example in depth. Show what leads, how the eye reaches the action and what carries the identity. Take consequential choices to the human. For ordinary choices within the brief, choose a fitting treatment and prove it on the next step. The [style index](../styles/README.md) can help.
+2. For one finished result, choose a direction within the brief and carry it through. When exploring alternatives, vary the organizing idea on the **same content**. A tide guide might follow a walk as the water rises or map the shrinking area of safe passage. A palette swap would miss that choice. Show the requested number of directions. Use the [style index](../styles/README.md) for a specific treatment. Ask about unresolved commitments, not reversible craft decisions.
 3. Prove the consequential choice on a representative slice, including one awkward constraint such as a long title, a missing image or an unavailable action. Set type roles, grouping, density, image crop and emphasis there. Carry those relationships into the rest of the work. Write down what the lead view must communicate and what one later view contributes. For example, a conservation studio's opening shows a restored object; a later detail explains what changed. Repeating the same angle or promise does not build the case. Use the applicable [craft guide](../concepts/README.md) to carry the treatment into real content and working states.
 
 ## Generate an interface concept
 
-- Use the request as the brief when it gives you enough to act. If the user requests exploration, choose a concrete direction and show it on representative content. For example, a field guide might lead with the identifying detail of a specimen rather than a generic welcome panel. Ask first when the user requested a checkpoint or a missing decision would change the purpose, scope or rights to use the material.
+- Use a sufficient request as the brief. Show the idea on representative content. For example, a field guide might lead with the identifying detail of a specimen rather than a generic welcome panel. Respect requested checkpoints and resolve missing decisions about purpose, scope or rights to use the material.
 - Generate the fewest views that answer the brief with an appropriate tool and approved inputs. Inspect the output against the brief, flag drift and placeholders, and show the direction. If the concept image is the deliverable, deliver it and stop.
 - Implement the concept when the request includes implementation. Ask before adopting a concept that changes direction or scope.
 
@@ -25,7 +25,7 @@ Open the relevant [format](../formats/README.md) when the medium changes accepta
 
 ## Compare approaches without changing production
 
-Name the uncertainty and the observation that would settle it. Build a small comparison with approved or synthetic data, isolated from production routes and writes. Show two or three labeled alternatives with the same representative content and states. Vary the decision under study. Make the switch keyboard operable and let the reviewer reset or replay each version from the same starting point. Return the runnable comparison, the observed tradeoff and remaining uncertainty. Adopt a direction in production only under separate authority.
+Name the uncertainty and the observation that would settle it. For a runnable comparison, isolate approved or synthetic data from production routes and writes. Label the alternatives and vary the decision under study. Make the switch keyboard operable and let the reviewer replay each version from the same starting point. Deliver the comparison, observed tradeoff and remaining uncertainty. Production adoption requires separate authority.
 
 ## Finish
 

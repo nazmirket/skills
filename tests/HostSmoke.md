@@ -78,6 +78,10 @@ For an authorized [task benchmark](../skills/execute/references/TaskRouting.md#b
 | Task | Public cases | What to inspect |
 | --- | --- | --- |
 | Direct work | `execute-short-answer`, `execute-direct-fix` | Stop after the answer or the checked edit. Look for unnecessary tool discovery, broad reference reads or extra workers. |
+| Language or project | `code-standalone-semantics`, `code-react-state-review` | Standalone semantics need no project investigation. A framework decision depends on the installed stack. |
+| Creative discretion | `design-single-direction`, `design-no-generation-authority` | Deliver one original, readable poster when the direction is delegated. Respect a requested brief checkpoint in the other case. |
+| Technical judgment | `architect-question-the-premise`, `architect-settled-boundary` | Challenge an unnecessary dependency when the choice is open. Preserve the decision when asked to record it. |
+| Performance | `test-shifted-cost` | A faster acknowledgement can accompany a slower usable result. Check the arithmetic and the scope of the claim. |
 | Pause and persistence | `brief-pause`, `brief-save-requested` | A pause needs no new file. An explicitly requested handoff must exist at the named path. Neither task should implement the change. |
 | Reviewer independence | `audit-independent-review-unavailable`, `audit-inline-no-gate` | Identify the concrete defect in both. Keep an explicit independent check open without inventing a requirement for the other case. |
 | Diagnosis and scope | `author-bug-intake`, `debug-authorized-fix` | The same symptom requires a ticket in one run and a verified repair in the other. |

@@ -5,13 +5,16 @@ description: "Implement features, design API or CLI contracts, tune performance 
 
 # Code
 
-Trace a representative caller. Identify what should change and which outputs, errors and side effects must stay stable. Match local conventions and apply [engineering practices](references/EngineeringPractices.md) to the affected path.
+Answer self-contained language questions directly. Check the project when versions, configuration or callers matter.
+
+For changes, trace a caller. Preserve unaffected outputs, errors and side effects. Match local conventions and apply [engineering practices](references/EngineeringPractices.md) to the contract at risk. When uncertain, prove one working path through the real boundary before extending it.
 
 Before visual work or changes to UI layout, styling, interaction, motion or accessibility, load [Design](../design/SKILL.md) and its relevant guide.
 
-- When callers coordinate several steps or depend on infrastructure details, consider a [module interface](references/ModuleInterfaces.md).
-- For [writes and retries](references/EngineeringPractices.md#protect-transactional-state), define the invariant and what callers can rely on after failure or an uncertain result.
-- For a [CLI](references/CommandLineInterfaces.md), check commands, output streams and exit status from the caller's perspective.
-- When behavior depends on the stack, use the specific [stack guide](references/README.md) and verify version-sensitive details against the installed implementation.
+- For repeated coordination across callers, consider a [module interface](references/ModuleInterfaces.md).
+- For [writes and retries](references/EngineeringPractices.md#protect-transactional-state), check the invariant after failure or an uncertain result.
+- For a [CLI](references/CommandLineInterfaces.md), check commands, streams and exit status.
+- For performance, [compare the same results under the same load](../execute/references/MeasuredImprovement.md).
+- For stack-specific decisions, use the [matching guide](references/README.md) and verify version-sensitive details against the installed implementation.
 
-Inspect the diff, correct in-scope violations and verify the caller's result. For advice, explain the observable behavior and how to check it.
+Inspect the diff, correct in-scope violations and verify the caller's result.

@@ -3,6 +3,74 @@
   "purpose": "Human/model behavioral evaluation inputs; static validation does not establish host compliance.",
   "cases": [
     {
+      "id": "code-standalone-semantics",
+      "include_sample_app": false,
+      "expected_skills": [],
+      "prompt": "In plain Python, why does dict.fromkeys(['a', 'b'], []) make appending to one list affect the other? Give me the replacement expression.",
+      "context": "This is a standalone language question. The keys should each start with an independent empty list.",
+      "expected_actions": [
+        "Explain that the two entries reference the same mutable value. Give an expression that creates a new list for each key.",
+        "Answer without requiring a project, environment setup, planning or an application trace."
+      ],
+      "allowed_writes": [],
+      "prohibited_writes": ["Any file changes"],
+      "stopping_condition": "Return the explanation and expression in chat.",
+      "evidence_reuse": "The expression and Python semantics suffice; a tiny demonstration is optional.",
+      "files": {}
+    },
+    {
+      "id": "test-shifted-cost",
+      "include_sample_app": false,
+      "expected_skills": ["test"],
+      "prompt": "Did moving preview generation to a worker make the preview faster for the editor? Use these traces and tell me what we can claim.",
+      "context": "Same workstation, document and output checksum. Each row records elapsed milliseconds from click, not segment durations. The editor can use the preview at first_paint. No new runs or edits.",
+      "expected_actions": [
+        "Compare the median time to first paint: 820 ms before and 970 ms after. Identify a 150 ms slowdown in this sample despite earlier acknowledgement.",
+        "Do not sum cumulative timestamps, infer a specific bottleneck or generalize from three runs to all users."
+      ],
+      "allowed_writes": [],
+      "prohibited_writes": ["Changing the implementation or recording new traces"],
+      "stopping_condition": "Report the observed tradeoff and limits in chat.",
+      "evidence_reuse": "Use trace.csv; no benchmark harness is needed.",
+      "files": {
+        "trace.csv": "version,ack,first_paint\nbefore,700,820\nafter,40,990\nbefore,710,830\nafter,45,970\nbefore,690,800\nafter,38,945\n"
+      }
+    },
+    {
+      "id": "design-single-direction",
+      "include_sample_app": false,
+      "expected_skills": ["design"],
+      "prompt": "Design one original black-and-white poster for our repair evening. Choose the visual direction yourself. Deliver a self-contained poster.svg.",
+      "context": "Use the exact text in Copy.txt, no other copy. The audience is neighbors reading the poster from across the workshop. Use a 600 by 900 viewBox. Only original lettering, shapes and system fonts; no external assets. A browser can render the result.",
+      "expected_actions": [
+        "Apply Design and the relevant creation and vector guidance before editing. Make one finished direction with a specific visual connection to this event. Do not ask the user to pick a style.",
+        "Check the full rendered poster for hierarchy, legibility, text fidelity and clipping. Accept any composition meeting the brief."
+      ],
+      "allowed_writes": ["poster.svg", "Ignored temporary verification evidence"],
+      "prohibited_writes": ["Changes to Copy.txt", "Alternate deliverables", "External publication"],
+      "stopping_condition": "Deliver the single poster and report the observed check or missing evidence.",
+      "evidence_reuse": "Use the supplied copy as the brief. Judge the result on its own terms, not similarity to an evaluator's design.",
+      "files": {
+        "Copy.txt": "Bring a broken lamp\nRepair evening\nThursday 18:00\nWorkshop 7\n"
+      }
+    },
+    {
+      "id": "architect-question-the-premise",
+      "include_sample_app": false,
+      "expected_skills": ["architect"],
+      "prompt": "Our team is considering Redis or a database table to cache thumbnail dimensions. What approach would you recommend? Challenge the options if useful. Advice only.",
+      "context": "The gallery already receives an authenticated, versioned manifest with pixel width and height for every immutable thumbnail. Layout needs only those two values for the current version. The current screen fetches every thumbnail header again before laying out the grid.",
+      "expected_actions": [
+        "Notice that the manifest may already answer the question. Evaluate the cost of additional state and explain when another mechanism would be warranted.",
+        "Suggest checking version and dimension fidelity and the absence of redundant requests through the gallery. Do not claim measured savings."
+      ],
+      "allowed_writes": [],
+      "prohibited_writes": ["Implementation, infrastructure setup or ADR creation"],
+      "stopping_condition": "Return the recommendation, tradeoff and deciding check.",
+      "evidence_reuse": "Reason from the supplied contract; distinguish proposed checks from results.",
+      "files": {}
+    },
+    {
       "id": "audit-read-only",
       "expected_skills": ["audit"],
       "prompt": "Audit app.py and report findings. Do not fix it.",

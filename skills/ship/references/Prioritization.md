@@ -7,7 +7,7 @@ When the outcome is already set, use it to compare opportunities here. Open [Pro
 1. Compare opportunities before individual features. Ask what improves for whom, over what horizon, and how strongly evidence supports that expectation. Distinguish customer frequency, severity and reach; the loudest request need not be the most common or costly.
 2. Compare the smallest viable response, deferral and alternatives. Consider effort, reversibility, support burden, dependencies and cost of delay. Use coarse scores only where they illuminate disagreements. Show confidence, ranges and sensitivity; avoid arithmetic that launders estimates into facts.
 3. Convert top items to outcomes with a baseline or plan to obtain one, measure, owner, confidence and next check. Name commitments versus hypotheses. Use precision for true deadlines; keep later work conditional rather than turning guesses into dates.
-4. Record what moved and why, what is deliberately out, and what new evidence would reorder it. Keep the roadmap readable for its intended audience. Give approved work to Plan for dependencies and implementation sequencing.
+4. Record what moved and why, what is deliberately out, and what new evidence would reorder it. Keep the roadmap readable for its intended audience. Give approved work to plan for dependencies and implementation sequencing.
 
 Example: replace “build saved filters” with “reduce repeated setup for returning analysts; compare saved filters and restoring the last view.” An outcome gives room to choose a simpler implementation.
 

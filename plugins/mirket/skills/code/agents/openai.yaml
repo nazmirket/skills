@@ -1,3 +1,3 @@
 interface:
-  display_name: "Code"
+  display_name: "code"
   short_description: "Apply practical patterns for readable, testable, efficient code"

@@ -1,6 +1,6 @@
 # Defensive security and privacy review
 
-Review a fixed target using [Audit's security and privacy rules](../SKILL.md#security-and-privacy-review). Start with an approved policy or control objective and the people, data or capabilities it protects. Choose the paths affected by the change or review question, including alternate entry points such as background work or exports when they handle the same assets.
+Review a fixed target using [audit's security and privacy rules](../SKILL.md#security-and-privacy-review). Start with an approved policy or control objective and the people, data or capabilities it protects. Choose the paths affected by the change or review question, including alternate entry points such as background work or exports when they handle the same assets.
 
 ## Trace the effective control
 

@@ -40,7 +40,7 @@ Start from the workspace root. Check the app's **Customizations → Skills** or 
 
 ### OpenCode
 
-OpenCode has a [native Mirket plugin](README.md#install-in-opencode) with `mirket-` skill IDs. For a skills-only project install, the Universal installer above also works through OpenCode's `.agents/skills/` compatibility location. Ask OpenCode to load `adapt` with its `skill` tool and confirm it can see the project copy. Pick one install method per project to avoid duplicate guidance. See [OpenCode skill discovery and permissions](https://opencode.ai/docs/skills/).
+OpenCode has a [native Mirket plugin](README.md#install-in-opencode) with plain skill IDs. For a skills-only project install, the Universal installer above also works through OpenCode's `.agents/skills/` compatibility location. Ask OpenCode to load `adapt` with its `skill` tool and confirm it can see the project copy. Pick one install method per project to avoid duplicate guidance. See [OpenCode skill discovery and permissions](https://opencode.ai/docs/skills/).
 
 ### Hermes Agent
 
@@ -48,7 +48,7 @@ Use a Git checkout: Hermes resolves project skills relative to its Git root. Aft
 
 ### Muse Code
 
-For Meta's Muse Code, open a trusted Git project and run `muse skills list` or `muse skills inspect adapt` from its root. Confirm the listed source is the project instead of a built-in or personal skill. See [Muse Code skill discovery](https://dev.meta.ai/docs/muse-code/extending#skills).
+For Meta's Muse Code, open a trusted Git project and run `muse skills list` or `muse skills inspect adapt` from its root. Confirm the listed source is the project instead of a built-in or personal skill. See [Muse code skill discovery](https://dev.meta.ai/docs/muse-code/extending#skills).
 
 ## Update or remove the catalog
 

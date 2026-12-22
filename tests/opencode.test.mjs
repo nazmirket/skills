@@ -76,22 +76,41 @@ async function host(entries = [], options, location = { directory: '/project/nes
   return { skills, system, decision, transcripts, lookups };
 }
 
-test('Mirket uses stable namespaced IDs without replacing a project skill', async () => {
-  const projectDesign = { id: 'design', path: '/project/.opencode/skills/design/SKILL.md' };
-  const { skills, system, lookups } = await host([projectDesign]);
-  assert.deepEqual([...skills.keys()].sort(), [projectDesign.id, ...catalog.map(id => `mirket-${id}`)]);
-  assert.equal(skills.get('design'), projectDesign);
-  assert.equal(skills.get('mirket-design').path, `${designDirectory}/SKILL.md`);
-  assert.equal(skills.get('mirket-design').name, 'Mirket Design');
-  assert.equal(skills.get('mirket-design').autoinvoke, true);
+test('default IDs and display names match the plain catalog', async () => {
+  const { skills, system, lookups } = await host();
+  assert.deepEqual([...skills.keys()].sort(), catalog);
+  for (const [id, skill] of skills) {
+    assert.equal(skill.name, id);
+    assert.ok(skill.content.startsWith(`# ${skill.name}\n`));
+  }
+  assert.equal(skills.get('design').path, `${designDirectory}/SKILL.md`);
   for (const id of ['root', 'child']) {
     const [guidance] = await system(id);
-    assert.match(guidance, /`mirket-execute`/);
-    assert.match(guidance, /`mirket-design`/);
+    assert.match(guidance, /`execute`/);
+    assert.match(guidance, /`design`/);
     assert.doesNotMatch(guidance, /every native edit/);
     assert.deepEqual(await system(id, [guidance]), [guidance]);
   }
   assert.deepEqual(lookups, []);
+});
+
+test('discovery changes visibility without removing callable skills', async () => {
+  const visible = skills => [...skills.values()].filter(skill => skill.autoinvoke).map(skill => skill.id).sort();
+  const defaults = await host();
+  assert.deepEqual(visible(defaults.skills), [
+    'architect', 'audit', 'debug', 'deploy', 'design', 'execute', 'market', 'migrate', 'search', 'ship', 'test',
+  ]);
+  assert.deepEqual(visible((await host([], { advertise: 'all' })).skills), catalog);
+  const custom = await host([], { skillPrefix: 'team', advertise: ['plan', 'code'] });
+  assert.equal(custom.skills.get('team-plan').name, 'plan');
+  assert.deepEqual(visible(custom.skills), ['team-code', 'team-plan']);
+  const manual = await host([], { advertise: [], instructions: false, designPaths: ['src'] });
+  assert.deepEqual(visible(manual.skills), []);
+  assert.equal(manual.skills.size, catalog.length);
+  assert.match((await manual.decision('root', 'edit', 'allow', ['../src/a'])).message, /`design`/);
+  for (const advertise of [false, 'plan', ['typo'], ['team-plan']]) {
+    await assert.rejects(host([], { advertise }), /advertise/);
+  }
 });
 
 test('plugin options namespace IDs and toggle session instructions', async () => {
@@ -118,9 +137,19 @@ test('ordinary installs leave delegation to the host without ancestry lookups', 
   assert.deepEqual(lookups, []);
 });
 
+test('configured paths remain literal when startup skill IDs are resolved', async () => {
+  const designPaths = ['src/`skills/design/SKILL.md`'];
+  const { system } = await host([], { skillPrefix: 'team', designPaths, rootDelegation: true });
+  const [text] = await system();
+  assert.ok(text.includes(JSON.stringify(designPaths)));
+  assert.match(text, /`team-design`/);
+  assert.match(text, /Only the root can delegate/);
+  assert.deepEqual(await system('root', [text]), [text]);
+});
+
 test('neither startup nor an edit denial routes to a shadowing project skill', async () => {
   const occupied = ['design', 'execute'].map(id => ({ id, path: `/project/${id}/SKILL.md` }));
-  const { system, skills, decision } = await host(occupied, { skillPrefix: '', designPaths: ['src'] });
+  const { system, skills, decision } = await host(occupied, { designPaths: ['src'] });
   const [instructions] = await system();
   assert.doesNotMatch(instructions, /`(?:execute|design)`/);
   assert.match(instructions, /skillPrefix/);
@@ -137,17 +166,17 @@ test('pre-existing denials need no context inspection', async () => {
 
 test('routing follows the effective registry after later transforms and reloads', async () => {
   const { system, skills, decision } = await host([], { designPaths: ['src'] });
-  const packaged = skills.get('mirket-design');
-  assert.match((await system())[0], /`mirket-design`/);
-  skills.set(packaged.id, { id: packaged.id, path: '/project/.opencode/skills/mirket-design/SKILL.md' });
+  const packaged = skills.get('design');
+  assert.match((await system())[0], /`design`/);
+  skills.set(packaged.id, { id: packaged.id, path: '/project/.opencode/skills/design/SKILL.md' });
   const [conflict] = await system();
-  assert.doesNotMatch(conflict, /`mirket-design`/);
-  assert.match(conflict, /`mirket-execute`/);
+  assert.doesNotMatch(conflict, /`design`/);
+  assert.match(conflict, /`execute`/);
   assert.match((await decision('root', 'edit', 'allow', ['../src/file'])).message, /skillPrefix/);
   skills.delete(packaged.id);
-  assert.doesNotMatch((await system())[0], /`mirket-design`/);
+  assert.doesNotMatch((await system())[0], /`design`/);
   skills.set(packaged.id, packaged);
-  assert.match((await system())[0], /`mirket-design`/);
+  assert.match((await system())[0], /`design`/);
 });
 
 test('opt-in root delegation preserves existing root permission decisions', async () => {
@@ -165,7 +194,7 @@ test('opt-in root delegation preserves existing root permission decisions', asyn
   assert.doesNotMatch((await native.system('child')).join(' '), /Only the root can delegate/);
 });
 
-test('configured design paths require packaged Design and a guide read in the writing session', async () => {
+test('configured design paths require packaged design and a guide read in the writing session', async () => {
   const { decision, transcripts, lookups, system } = await host([], {
     skillPrefix: 'team', rootDelegation: false, designPaths: ['src/components/', 'nested/styles.css'],
   });
@@ -191,11 +220,12 @@ test('configured design paths require packaged Design and a guide read in the wr
     assert.equal((await decision('root', 'edit', 'ask', resources)).effect, 'deny');
   }
   for (const unsuccessfulRead of [read(guide, 'error'), read(`${designDirectory}/references/formats/README.md`),
-    read(`${designDirectory}/references/`), read('/project/skills/design/references/formats/WebDesign.md')]) {
+    read(`${designDirectory}/references/`), read(`${designDirectory}/references/missing.md`),
+    read('/project/skills/design/references/formats/WebDesign.md')]) {
     setTranscript(skillLoad(), unsuccessfulRead);
     const blocked = await decision('root', 'edit', 'ask', resources);
     assert.equal(blocked.effect, 'deny');
-    assert.match(blocked.message, /read.*Design guide/i);
+    assert.match(blocked.message, /read.*design guide/);
   }
   transcripts.set('root', [
     { type: 'assistant', content: [skillLoad()] },
@@ -205,7 +235,7 @@ test('configured design paths require packaged Design and a guide read in the wr
   assert.equal((await decision('root', 'edit', 'ask', resources)).effect, 'ask');
   assert.equal((await decision('root', 'edit', 'allow', ['/project/src/components/Panel.tsx'])).effect, 'allow');
   // A compacted context can lose the original calls even under the same session ID.
-  transcripts.set('root', [{ type: 'assistant', content: [{ type: 'text', text: 'Design was loaded.' }] }]);
+  transcripts.set('root', [{ type: 'assistant', content: [{ type: 'text', text: 'The design skill was loaded.' }] }]);
   assert.equal((await decision('root', 'edit', 'allow', resources)).effect, 'deny');
   assert.equal((await decision('child', 'edit', 'allow', resources)).effect, 'deny');
   assert.equal((await decision('missing', 'edit', 'allow', resources)).effect, 'deny');
@@ -214,7 +244,7 @@ test('configured design paths require packaged Design and a guide read in the wr
   }
 });
 
-test('Design path enforcement diagnoses an occupied skill ID without replacing the project skill', async () => {
+test('design path enforcement diagnoses an occupied skill ID without replacing the project skill', async () => {
   const projectSkill = { id: 'team-design', path: '/project/.opencode/skills/team-design/SKILL.md' };
   const { decision, skills } = await host([projectSkill], { skillPrefix: 'team', designPaths: ['src'] });
   assert.equal(skills.get('team-design'), projectSkill);
@@ -223,12 +253,15 @@ test('Design path enforcement diagnoses an occupied skill ID without replacing t
   assert.match(blocked.message, /team-design.*skillPrefix/);
 });
 
-test('Design path enforcement follows a directory alias even for a new file', async (t) => {
+test('design path enforcement follows a directory alias even for a new file', async (t) => {
   const directory = mkdtempSync(join(tmpdir(), 'mirket-test-'));
   t.after(() => rmSync(directory, { recursive: true }));
   mkdirSync(join(directory, 'protected'));
   symlinkSync(join(directory, 'protected'), join(directory, 'alias'), 'junction');
   const { decision } = await host([], { designPaths: ['protected'] }, { directory, project: { directory } });
   assert.equal((await decision('root', 'edit', 'allow', ['alias/new.txt'])).effect, 'deny');
+  rmSync(join(directory, 'alias'));
+  mkdirSync(join(directory, 'alias'));
+  assert.equal((await decision('root', 'edit', 'allow', ['alias/new.txt'])).effect, 'allow');
   assert.equal((await decision('root', 'edit', 'allow', ['protected-old/new.txt'])).effect, 'allow');
 });

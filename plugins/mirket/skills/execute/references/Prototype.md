@@ -1,6 +1,6 @@
 # Prototype method
 
-Use for an authorized disposable experiment that answers a concrete question. Apply [Design](../../design/SKILL.md) to visual or interaction questions and [Architect](../../architect/SKILL.md) to technical models or boundaries. When exploring a product rule or workflow, bring the evidence back to the human for a decision.
+Use for an authorized disposable experiment that answers a concrete question. Apply [design](../../design/SKILL.md) to visual or interaction questions and [architect](../../architect/SKILL.md) to technical models or boundaries. When exploring a product rule or workflow, bring the evidence back to the human for a decision.
 
 ## Bound the experiment
 
@@ -9,7 +9,7 @@ Use for an authorized disposable experiment that answers a concrete question. Ap
 
 ## Choose one branch
 
-- For a visual or interaction comparison, follow [Design’s comparison procedure](../../design/references/flows/Create.md#compare-approaches-without-changing-production), including matched examples, keyboard switching and replay.
+- For a visual or interaction comparison, follow [design’s comparison procedure](../../design/references/flows/Create.md#compare-approaches-without-changing-production), including matched examples, keyboard switching and replay.
 - **Logic or state experiment:** Put the rule or model behind a small deterministic boundary, separate from the demo or harness. Expose inputs, actions and resulting state in the decision maker's language. Let them reset and explore freely, and cover the smallest set of cases that can settle the question. For a state transition, this may include a rejected action. Record what happened and what was supposed to happen; observed behavior does not establish a business rule.
 
 ## Close with evidence

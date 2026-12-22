@@ -1,11 +1,11 @@
 ---
 name: ship
-description: "Guide product discovery, strategy, prioritization, roadmaps, requirements, pricing, localization, launch readiness and outcome reviews."
+description: "Assess product strategy, requirements, pricing or launch readiness."
 ---
 
-# Ship
+# ship
 
-Identify the decision, who it affects and the cost of being wrong. Use the relevant guide to choose evidence. The human decides strategy, product rules, pricing and launch commitments.
+Identify the decision and what evidence could change it. The human owns product rules, pricing and launch commitments.
 
 | Product decision | Guide |
 | --- | --- |

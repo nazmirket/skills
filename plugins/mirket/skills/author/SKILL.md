@@ -1,14 +1,14 @@
 ---
 name: author
-description: "Draft, revise or review documents, reports and product copy. Triage bug reports and draft issue tickets."
+description: "Draft or revise documents, reports, product copy and bug tickets."
 ---
 
-# Author
+# author
 
-Write for the reader's next decision or action. Lead with what they need most. Match the destination, requested format and project voice. Preserve established facts, commitments and unrelated content.
+Write for the reader’s next decision. Preserve commitments and qualify uncertain claims. Check links, calculations and instructions in the delivered format.
 
-- Verify material claims, qualify uncertainty and cite sources where readers need them. For conversions or rewrites, check [source fidelity](references/SourceFidelity.md).
-- For bug reports and QA backlogs, use [issue triage](references/IssueTriage.md) to separate observed symptoms from proposed causes.
-- Check instructions, links and calculations in the delivered format. Use [workbook checks](references/WorkbookReports.md) for spreadsheets and the [capture standard](../design/references/tools/Screenshot.md) for layout-sensitive work at reading size.
+- Rewrites and conversions: [source fidelity](references/SourceFidelity.md).
+- Bug reports: separate symptoms from hypotheses during [issue triage](references/IssueTriage.md).
+- Reports: verify [workbook results](references/WorkbookReports.md) and [layout at reading size](../design/references/tools/Screenshot.md) where relevant.
 
-For review alone, return findings and evidence limits. For writing or revision, deliver the checked artifact where requested. Sending and publishing require authority.
+Review alone ends with findings. Sending or publishing needs authority.

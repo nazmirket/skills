@@ -1,20 +1,18 @@
 ---
 name: audit
-description: "Review diffs, pull requests, plans or systems for defects, requirement gaps, security and privacy risks. Recheck prior findings."
+description: "Review changes or systems for defects, security and privacy risks."
 ---
 
-# Audit
+# audit
 
-Pin the revision or draft, scope and criteria. Trace affected callers, boundaries and invariants. Apply [engineering practices](../code/references/EngineeringPractices.md) to changed code. For rendered interfaces distinguish [visual critique](../design/references/flows/Critique.md) from [interaction checks](../design/references/flows/CollectEvidence.md#check-an-interaction).
+Pin the revision and criteria. Trace callers across changed [contracts](../code/references/EngineeringPractices.md). Probe likely failures with focused, non-destructive checks. For [follow-ups](references/ReviewCoverage.md), identify which premise changed and whether the finding still holds.
 
-Reuse evidence for the target and workload. Run focused, non-destructive checks for gaps, using [scanner guidance](references/README.md) where applicable. For [coverage and follow-ups](references/ReviewCoverage.md), identify the prior conclusion, changed premise and current verdict.
-
-Lead with findings by impact and likelihood. Give location, trigger, evidence, consequence and next action. Separate defects from uncertain risks and improvements with a concrete benefit. State material gaps or the absence of findings. For review alone, stop here. When corrections are requested, fix and [recheck affected criteria](../execute/references/ReviewLoop.md).
+Lead with actionable findings by impact and likelihood. Show location, trigger, evidence and consequence. State coverage gaps. For review alone, stop. [Recheck authorized fixes](../execute/references/ReviewLoop.md) against the original failure.
 
 ## Security and privacy review
 
-Identify protected assets and affected people. [Trace sensitive paths and verify safeguards](references/SecurityReview.md). Keep only necessary sanitized evidence in authorized locations. Exclude secrets from reports and fixtures. Leave access, retention and sharing policy to the human. Carry incident findings and preservation needs into [operations](../deploy/SKILL.md#operate-and-recover).
+[Trace sensitive data and safeguards](references/SecurityReview.md). Use [scanners](references/README.md) where applicable. Sanitize evidence and preserve incident material for [recovery](../deploy/SKILL.md#operate-and-recover). Leave access, retention and sharing policy to the human.
 
 ## Independent review
 
-For serious consequences, name the assumption most worth a second opinion. For destructive data changes, explain how to check affected records and recovery on an isolated copy. If independence is required, the reviewer must be someone other than the author. If unavailable, give inline findings and leave that requirement open.
+Identify the assumption most worth challenging. For destructive changes, verify recovery on an isolated copy. Only a separate reviewer can satisfy an independence requirement; flag it if unavailable.

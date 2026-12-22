@@ -31,7 +31,15 @@ export function getInstallGuide() {
   }));
 }
 
+// Static export renders many pages per worker. Development must see edits to files outside Next's tree.
+let buildSkills: ReturnType<typeof readSkills> | undefined;
+
 export function getSkills() {
+  if (process.env.NODE_ENV !== "production") return readSkills();
+  return buildSkills ??= readSkills();
+}
+
+function readSkills() {
   return readdirSync(resolve(root, skillsPath), {withFileTypes: true})
     .filter(entry => entry.isDirectory() && /^[a-z][a-z0-9-]*$/.test(entry.name))
     .map(({name: slug}) => {
@@ -43,11 +51,12 @@ export function getSkills() {
       if (!frontmatter) throw new Error(`Missing skill frontmatter: ${path}`);
       const skill = parse(frontmatter[1]);
       const {interface: metadata} = parse(readSource(`${skillsPath}/${slug}/agents/openai.yaml`));
+      if (skill.name !== slug || metadata.display_name !== slug) throw new Error(`Skill name mismatch: ${path}`);
       return {
         slug,
         page,
         path,
-        name: metadata.display_name as string,
+        name: slug,
         summary: metadata.short_description as string,
         description: skill.description as string,
         body: markdown.slice(frontmatter[0].length).trimStart(),

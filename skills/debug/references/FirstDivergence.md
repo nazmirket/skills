@@ -23,4 +23,4 @@ Inspect the parsed record at the writer's input. If it already contains the numb
 
 ## Close the evidence loop
 
-After an authorized repair, rerun the original scenario as well as the reduced one. In the example, import and retrieve `0017` and `17` as distinct IDs through the normal entry points. Where a durable regression case is warranted, use [Test](../../test/SKILL.md#choose-the-check) to show that it catches the original failure and passes on the fix. If a faithful repro or discriminating probe remains unavailable, report the last confirmed event, what remains plausible and the evidence that would distinguish it.
+After an authorized repair, rerun the original scenario as well as the reduced one. In the example, import and retrieve `0017` and `17` as distinct IDs through the normal entry points. Where a durable regression case is warranted, use [test](../../test/SKILL.md#choose-the-check) to show that it catches the original failure and passes on the fix. If a faithful repro or discriminating probe remains unavailable, report the last confirmed event, what remains plausible and the evidence that would distinguish it.

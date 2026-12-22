@@ -251,16 +251,16 @@ class PackageWiringTest(unittest.TestCase):
         routed_skills = set()
         for label, link in guidance_links:
             target = (routing.parent / link).resolve()
-            self.assertEqual(label.lower(), target.parent.name, f"Wrong guidance link: {label} → {link}")
+            self.assertEqual(label, target.parent.name, f"Wrong guidance link: {label} → {link}")
             routed_skills.add(target)
         self.assertEqual(routed_skills, {SKILLS / name / "SKILL.md" for name in catalog})
         guide = (REPO / "docs/README.md").read_text(encoding="utf-8")
         self.assertEqual(set(re.findall(r"\.\./skills/([^/]+)/SKILL\.md", guide)), catalog)
-        display_names = set()
         for name in sorted(catalog):
             with self.subTest(skill=name):
                 skill = SKILLS / name
-                frontmatter = skill.joinpath("SKILL.md").read_text(encoding="utf-8").split("---", 2)[1]
+                _, frontmatter, body = skill.joinpath("SKILL.md").read_text(encoding="utf-8").split("---", 2)
+                self.assertEqual(body.strip().splitlines()[0], f"# {name}")
                 self.assertRegex(frontmatter, rf"(?m)^name: {re.escape(name)}$")
                 self.assertRegex(frontmatter, r'(?m)^description: "[^"\n]+"$')
                 metadata = skill.joinpath("agents/openai.yaml").read_text(encoding="utf-8")
@@ -272,8 +272,7 @@ class PackageWiringTest(unittest.TestCase):
                     value = json.loads(match.group(1))
                     self.assertTrue(value.strip())
                     if key == "display_name":
-                        self.assertNotIn(value, display_names)
-                        display_names.add(value)
+                        self.assertEqual(value, name)
 
     def test_local_markdown_links_have_exact_paths_and_valid_anchors(self):
         list_names = lru_cache(maxsize=None)(os.listdir)
@@ -296,6 +295,10 @@ class PackageWiringTest(unittest.TestCase):
             links[path] = set()
             with self.subTest(source=path.relative_to(SKILLS)):
                 self.assertNotRegex(prose, r"(?i)https?://")
+                for label in re.findall(r"\[([^\]]+)\]\([^)]*/SKILL\.md(?:#[^)]*)?\)", prose):
+                    name = re.split(r"['’]s ", label)[0]
+                    if name.lower() in EXPECTED_SKILLS:
+                        self.assertEqual(name, name.lower(), f"Use lowercase skill names in {label}")
             for target in markdown_links(prose):
                 with self.subTest(source=path.relative_to(SKILLS), target=target.geturl()):
                     self.assertFalse(target.scheme or target.netloc, "Skill references must be local")

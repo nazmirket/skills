@@ -28,7 +28,7 @@ claude plugin install mirket@mirket
 opencode plugin add github:nazmirket/skills
 ```
 
-Mirket uses `mirket-` skill IDs in OpenCode. See the [OpenCode setup and Design enforcement options](https://skills.mirket.dev/docs/#configure-mirket-in-opencode).
+OpenCode uses plain IDs such as `design` and `audit`. All 20 skills remain callable; 11 appear in the model’s default list. See the [OpenCode setup and design enforcement options](https://skills.mirket.dev/docs/#configure-mirket-in-opencode).
 
 Start a fresh session after installing. If your agent asks you to trust hooks, [review what they do](https://github.com/nazmirket/skills/blob/main/CONTRIBUTING.md#lifecycle-hooks) first. For Cursor, GitHub Copilot, and other hosts, see the [skills-only installation guide](https://skills.mirket.dev/docs/other-agents/).
 
@@ -37,7 +37,7 @@ Start a fresh session after installing. If your agent asks you to trust hooks, [
 Ask for the result you want, or name a skill directly:
 
 - “This test is failing. Find the cause and verify the fix.”
-- “Use Mirket Plan to outline this change and how we’ll verify it.”
+- “Use the plan skill to outline this change and how we’ll verify it.”
 
 The native plugins provide startup guidance. If the session hook is unavailable, use the [instructions](instructions/AGENTS.md) as a fallback, resolving the two skill paths against your installation. Avoid injecting both copies.
 

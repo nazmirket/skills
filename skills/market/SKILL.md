@@ -1,11 +1,11 @@
 ---
 name: market
-description: "Shape marketing strategy, positioning, brand voice, campaigns, sales copy, acquisition, retention and conversion measurement."
+description: "Plan positioning, campaigns, sales copy or conversion measurement."
 ---
 
-# Market
+# market
 
-Who should act, why now, and what proof supports the offer? Match the promise, next action and success measure to the audience and channel. Use established product and brand decisions. Flag assumptions that change the recommendation.
+Match the audience, promise and next action to evidence for the offer.
 
 | Requested result | First guide |
 | --- | --- |

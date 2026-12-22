@@ -12,7 +12,7 @@ Trace how callers reach the changed code through routes, imports, configuration 
 2. Extract or redirect one piece while the current entry points continue to work. Move one caller onto the shared path and compare its focused result to the baseline. Keep changes small enough to undo the last edit without unwinding unrelated work. If two copies of a rule must coexist briefly, preserve their behavior until callers switch.
 3. Move the other affected callers with their own checks. Remove redundant code only after checking that no supported caller still reaches it. Keep existing tests that protect distinct behavior. When replacing an implementation-coupled test, first show that the behavior it protects is covered through a supported boundary.
 
-Keep an authorized behavior fix separate so its evidence can explain the change. Use [Architect](../../architect/SKILL.md) for a lasting boundary decision or [Migrate](../../migrate/SKILL.md) when switching requires persistent-state compatibility or recovery work.
+Keep an authorized behavior fix separate so its evidence can explain the change. Use [architect](../../architect/SKILL.md) for a lasting boundary decision or [migrate](../../migrate/SKILL.md) when switching requires persistent-state compatibility or recovery work.
 
 ## Example: share the export job list rule
 

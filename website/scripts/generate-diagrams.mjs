@@ -60,12 +60,12 @@ function exampleArt() {
   const promptY = 80;
   const promptHeight = 40 + prompt.length * lineHeight;
   let y = promptY + promptHeight + 17;
-  const steps = example.steps.map(({label, role, detail}, index) => {
+  const steps = example.steps.map(({skill, role, detail}, index) => {
     const lines = wrap(detail, 83);
     const height = 34 + lines.length * lineHeight;
     const body = `<rect x="23" y="${y + 4}" width="18" height="18" fill="#3b1922"/>
   ${textLines([String(index + 1)], 32, y + 17, "label centered")}
-  ${textLines([`${label} / ${role}`], 53, y + 18, "card-title")}
+  ${textLines([`${skill} / ${role}`], 53, y + 18, "card-title")}
   ${textLines(lines, 53, y + 39)}`;
     y += height;
     return body;
@@ -74,7 +74,7 @@ function exampleArt() {
   const reportHeight = 40 + report.length * lineHeight;
   return {
     height: y + reportHeight + 19,
-    description: `You ask: ${example.prompt} ${example.steps.map(({label, detail}) => `${label}: ${detail}`).join(" ")} What you get back: ${example.report}`,
+    description: `You ask: ${example.prompt} ${example.steps.map(({skill, detail}) => `${skill}: ${detail}`).join(" ")} What you get back: ${example.report}`,
     art: `${card(19, promptY, innerWidth, promptHeight, "YOU ASK", prompt)}
   ${steps.join("\n")}
   ${card(19, y, innerWidth, reportHeight, "WHAT YOU GET BACK", report, true)}`,

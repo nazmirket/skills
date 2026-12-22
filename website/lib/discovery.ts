@@ -58,7 +58,7 @@ export function skillPageInfo(skill: Skill): PageInfo {
     title: `${skill.name} Skill for Coding Agents | Mirket`,
     description: skill.description.length <= 155
       ? skill.description
-      : `${summary} with Mirket ${skill.name} for Codex, Claude Code, and OpenCode.`,
+      : `${summary} with the ${skill.name} skill for Codex, Claude Code, and OpenCode.`,
     image: cardFile(`skill-${skill.slug}`),
     cardTitle: skill.name,
     cardLabel: "SKILL REFERENCE",

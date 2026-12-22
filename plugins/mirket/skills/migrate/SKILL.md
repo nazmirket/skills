@@ -1,17 +1,15 @@
 ---
 name: migrate
-description: "Plan, rehearse or execute schema changes, backfills and persistent-state migrations with compatibility or recovery risks."
+description: "Rehearse or execute schema changes, backfills and data migrations."
 ---
 
-# Migrate
-
-For routine reversible edits proceed directly. For migrations, define what must survive each step and how to prove it.
+# migrate
 
 ## Define the transition
 
 - Pin stores, versions and authorized environments. Inspect schemas, configuration and sanitized examples. Resolve mappings, conflicts and exclusions. Preserve identities, permissions, unknown fields and unrelated settings unless explicitly changing them.
 - Trace readers and writers, including jobs and older clients. Prefer one transition when interruption and recovery limits allow. Plan [concurrent transitions](references/ConcurrentTransitions.md) when versions overlap or writes continue. Account for volume, locks and availability.
-- Define [preservation and recovery](references/PreservationAndRecovery.md), checkpoints, stop conditions, irreversible steps and acceptance evidence. Coordinate shared cutover with [Deploy](../deploy/SKILL.md). Planning alone ends here. Rehearsal and execution each need applicable authority.
+- Define [preservation and recovery](references/PreservationAndRecovery.md), checkpoints, stop conditions, irreversible steps and acceptance evidence. Coordinate shared cutover with [deploy](../deploy/SKILL.md). Planning alone ends here. Rehearsal and execution each need applicable authority.
 
 ## Rehearse and execute
 

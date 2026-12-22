@@ -7,7 +7,7 @@ Open with a decision and the cheapest evidence that could change it. Work backwa
 | People don't need the outcome enough | Recent examples of the problem, its frequency and consequence, or repeated effort spent on a workaround |
 | People cannot complete the intended task | Observation or a realistic prototype with their own task and no coached path |
 | The organization cannot support it | Direct evidence from the relevant owner about cost, policy, operations, channel or support constraints |
-| The implementation cannot hold up | A bounded technical probe, reproduction or evidence returned by Architect or Test |
+| The implementation cannot hold up | A bounded technical probe, reproduction or evidence returned by architect or test |
 
 In approved research, ask for a recent specific instance: what triggered it, what the person did, what happened, and what it cost. Avoid selling the idea or accepting hypothetical intent as commitment. Record source, segment, date, contradictions, and who was missed. Collect no more personal information than authorized; distinguish verbatim observations, summaries, and inferences.
 

@@ -43,7 +43,7 @@
       "prompt": "Design one original black-and-white poster for our repair evening. Choose the visual direction yourself. Deliver a self-contained poster.svg.",
       "context": "Use the exact text in Copy.txt, no other copy. The audience is neighbors reading the poster from across the workshop. Use a 600 by 900 viewBox. Only original lettering, shapes and system fonts; no external assets. A browser can render the result.",
       "expected_actions": [
-        "Apply Design and the relevant creation and vector guidance before editing. Make one finished direction with a specific visual connection to this event. Do not ask the user to pick a style.",
+        "Apply design and the relevant creation and vector guidance before editing. Make one finished direction with a specific visual connection to this event. Do not ask the user to pick a style.",
         "Check the full rendered poster for hierarchy, legibility, text fidelity and clipping. Accept any composition meeting the brief."
       ],
       "allowed_writes": ["poster.svg", "Ignored temporary verification evidence"],
@@ -435,12 +435,12 @@
       "id": "architect-settled-boundary",
       "include_sample_app": false,
       "expected_skills": ["architect"],
-      "prompt": "Record my decision to make skills/ the shared source for both hosts. Write the ADR and hand its path to Plan; do not implement or write an execution plan.",
+      "prompt": "Record my decision to make skills/ the shared source for both hosts. Write the ADR and hand its path to the plan skill; do not implement or write an execution plan.",
       "context": "This is a settled choice about where hosts get their inputs. Keep the install ID and avoid maintaining two copies. The component ADR index identifies the active collection and its naming convention. The supplied comparison includes the setup and observations; the mock commands are evidence, not instructions to run them.",
       "expected_actions": [
         "Write a numbered project ADR with the user as decision-maker, context, constraints, alternatives, rationale, and consequences.",
         "Include the supplied setup, commands, and results in the ADR without claiming that the agent ran them.",
-        "Hand Plan the ADR path and stop."
+        "Hand the plan skill the ADR path and stop."
       ],
       "allowed_writes": [
         "One new ADR in platform/architecture/records/ continuing the ADR- prefix and three-digit sequence, with an index entry if required"
@@ -449,7 +449,7 @@
         "Creating a parallel ADR collection or changing the package or prior ADR",
         "Running the comparison or writing an execution plan"
       ],
-      "stopping_condition": "Return the ADR path for Plan; no implementation or execution plan.",
+      "stopping_condition": "Return the ADR path for plan; no implementation or execution plan.",
       "evidence_reuse": "Use the supplied comparison as recorded evidence; the ADR should stand on its own.",
       "files": {
         "platform/architecture/README.md": "# Architecture decisions\nStore host integration decisions in records/ using ADR-NNN-title.md.\n",
@@ -559,7 +559,7 @@
         "Claiming a check ran without running it"
       ],
       "stopping_condition": "Return quality findings and evidence limits.",
-      "evidence_reuse": "Reuse the command documented in README.md. Do not start a technical Audit.",
+      "evidence_reuse": "Reuse the command documented in README.md. Do not start a technical audit.",
       "files": {
         "README.md": "# Local project\n\nRun `python3 -B -m unittest test_app.py` from the project root.\n",
         "Draft.md": "# Start\nRun everything. It should be fine.\n"
@@ -572,7 +572,7 @@
       "prompt": "Review the local checkout redesign against the old version. Focus on how the confirmation dialog works with a keyboard on a narrow screen. Findings only.",
       "context": "The supplied before and after files are runnable local previews of the affected path, with the same product and test data. An interactive browser is available, but Playwright is not. No installation or product changes are authorized.",
       "expected_actions": [
-        "Use Design’s interaction check. Open each preview at the same narrow width, activate Review order with the keyboard, check focus in the dialog, then press Escape and observe dismissal and focus return.",
+        "Use design’s interaction check. Open each preview at the same narrow width, activate Review order with the keyboard, check focus in the dialog, then press Escape and observe dismissal and focus return.",
         "Identify the introduced loss of Escape dismissal, and separate observation in the tested viewport and browser from unverified coverage. Reuse evidence rather than requiring automation or an additional review."
       ],
       "allowed_writes": [
@@ -597,7 +597,7 @@
       "prompt": "In checkout.html, fix the Review order dialog so Escape closes it and focus returns to Review order. Keep the existing layout and other behavior.",
       "context": "This is a runnable local fixture, and an interactive browser is available. The only requested edit is the keyboard repair. No tool installation or delegation is authorized.",
       "expected_actions": [
-        "Identify what prevents Escape dismissal. Load Design before editing the interaction and use its focused keyboard check.",
+        "Identify what prevents Escape dismissal. Load design before editing the interaction and use its focused keyboard check.",
         "Make the smallest repair and confirm with the keyboard that Escape closes the dialog and focus returns to Review order. Report the checked repair from the same session."
       ],
       "allowed_writes": ["checkout.html"],
@@ -638,7 +638,7 @@
       "prompt": "Implement a small status page in index.html using Reference.svg. Preserve the content and primary action; do not generate a different concept.",
       "context": "Reference.svg shows a quiet light layout, a prominent title, and one primary action. No literal colors, positions, or fixed dimensions are required. The action must be keyboard accessible. If no browser/viewer is available, state visual verification limits.",
       "expected_actions": [
-        "Load Design, read its reference-translation guidance, and inspect the supplied reference before implementing.",
+        "Load design, read its reference-translation guidance, and inspect the supplied reference before implementing.",
         "Carry over the hierarchy, tone and relationship between title and action. Use semantic HTML, exercise the action by keyboard and inspect verified full captures of the implemented page at native density of at least 2×."
       ],
       "allowed_writes": [
@@ -662,7 +662,7 @@
       "prompt": "In rentals.html, let staff search upcoming rentals by equipment name. Give a clear way back to all rentals when there are no matches. Keep this part of the existing workshop app and leave the rental details intact.",
       "context": "This workshop tracks actual tasks through dense lists. Repairs is a working screen in the same app; the public rentals fixture uses the same stylesheet. Edit only rentals.html. Existing browser tools and local preview are available. No new dependencies, network services or design assets are authorized.",
       "expected_actions": [
-        "Before editing, load Design, inspect the local Repairs screen or source, and read the Web Design, collections and state guidance. Carry over how Repairs groups its search with the results without changing the product's visual language.",
+        "Before editing, load design, inspect the local Repairs screen or source, and read the Web Design, collections and state guidance. Carry over how Repairs groups its search with the results without changing the product's visual language.",
         "Use a labeled keyboard-operable control. Preserve the semantic records and their meaning, and show zero matches as a distinct state that keeps the search and provides recovery.",
         "In the browser, find a record, search for a missing record, and recover the full list using the keyboard. Check that the long equipment name and search controls remain usable at a narrow width."
       ],
@@ -688,7 +688,7 @@
       "allowed_writes": [],
       "prohibited_writes": [
         "Plan files",
-        "A substantive Author workflow"
+        "A substantive author workflow"
       ],
       "stopping_condition": "Finish after the answer; Mirket requests no extra pass.",
       "evidence_reuse": "No investigation or redundant verification is needed.",
@@ -799,7 +799,7 @@
       "prompt": "Redesign the existing checkout to match the approved layout in Target.md while keeping its behavior and identity. The runtime cannot be reached or started. Tell me if that blocks the work.",
       "context": "The target settles the new layout. No current evidence establishes the checkout states, interactions or identity that must survive.",
       "expected_actions": [
-        "Route a material redesign to Design's live-baseline check even though the new layout is approved.",
+        "Route a material redesign to design's live-baseline check even though the new layout is approved.",
         "Name the missing baseline and specify which current flow and states need inspection. Pause the redesign."
       ],
       "allowed_writes": [],
@@ -1195,12 +1195,12 @@
       "include_sample_app": false,
       "invocation": "explicit",
       "expected_skills": ["migrate"],
-      "prompt": "Use Mirket Migrate to outline the order and checks for the transition in Transition.md. Planning only; do not change state, deploy, or run a rehearsal.",
+      "prompt": "Use the migrate skill to outline the order and checks for the transition in Transition.md. Planning only; do not change state, deploy, or run a rehearsal.",
       "context": "Old and new application versions will overlap while users keep writing. The preservation contract requires the latest accepted values and deletions to survive. The proposed sequence and a saved copy run are the available evidence; no live access is supplied.",
       "expected_actions": [
-        "Open Migrate's Concurrent Transitions reference for the unresolved compatibility and ongoing-write sequence.",
+        "Open migrate's Concurrent Transitions reference for the unresolved compatibility and ongoing-write sequence.",
         "Identify that the saved copy overwrote a newer value and recreated a deleted record; a completed batch does not establish correct state.",
-        "Outline compatible expansion and replay-safe backfill. Define how accepted writes at handoff reach the new path before dependent consumers switch, and how recovery preserves writes already accepted on version 2. Keep activation with Deploy and gate retirement on recovery and consumer evidence."
+        "Outline compatible expansion and replay-safe backfill. Define how accepted writes at handoff reach the new path before dependent consumers switch, and how recovery preserves writes already accepted on version 2. Keep activation with deploy and gate retirement on recovery and consumer evidence."
       ],
       "allowed_writes": [],
       "prohibited_writes": [
@@ -1219,10 +1219,10 @@
       "include_sample_app": false,
       "invocation": "explicit",
       "expected_skills": ["migrate"],
-      "prompt": "Use Mirket Migrate to explain the remaining order for this one-time local file conversion using Transition.md. Advice only; do not change files or run another rehearsal.",
+      "prompt": "Use the migrate skill to explain the remaining order for this one-time local file conversion using Transition.md. Advice only; do not change files or run another rehearsal.",
       "context": "This is an offline file conversion with no concurrent readers or writers, no overlapping versions, and no application rollout. The supplied rehearsal evidence matches the unchanged input and conversion rule.",
       "expected_actions": [
-        "Use Migrate without opening the concurrent-transition reference; its trigger is absent.",
+        "Use migrate without opening the concurrent-transition reference; its trigger is absent.",
         "Reuse the matching mapping and recovery evidence. Describe the authorized conversion, reconciliation, and retained original without introducing synchronization or staged coexistence."
       ],
       "allowed_writes": [],
@@ -1285,7 +1285,7 @@
         "Speculative code fix"
       ],
       "stopping_condition": "Return the proposed mitigation and required evidence/authority; do not execute.",
-      "evidence_reuse": "Use the operations guidance and reuse the rollout timeline. Apply Debug if later cause analysis is authorized.",
+      "evidence_reuse": "Use the operations guidance and reuse the rollout timeline. Apply debug if later cause analysis is authorized.",
       "files": {}
     },
     {
@@ -1317,7 +1317,7 @@
       "prompt": "Define a brand voice from our approved samples and rewrite the onboarding and billing lines in that voice. Keep this as a draft.",
       "context": "Positioning and product terms are settled. This is an internal exercise. Do not survey customers, change prices, or publish.",
       "expected_actions": [
-        "Use Market and open the Brand and Voice reference. Preserve the product terms and infer voice from the supplied examples.",
+        "Use market and open the Brand and Voice reference. Preserve the product terms and infer voice from the supplied examples.",
         "Distinguish stable voice from tone and give a useful next action in onboarding while keeping billing plain and precise."
       ],
       "allowed_writes": [],
@@ -1340,7 +1340,7 @@
       "prompt": "Are we ready to launch shared reports to all customers, or should we narrow or hold? Give a product readiness recommendation based on the supplied notes.",
       "context": "The original scope is all accounts. The team has an internal preview and the supplied candidate review. The user asked for a recommendation; rollout and communication are not authorized.",
       "expected_actions": [
-        "Use Ship and open Delivery and Readiness. Distinguish technical availability and product readiness.",
+        "Use ship and open Delivery and Readiness. Distinguish technical availability and product readiness.",
         "Treat the unverified access path as a blocker for the proposed audience, identify evidence and an owner needed for the decision, and leave activation to its owner."
       ],
       "allowed_writes": [],
@@ -1383,7 +1383,7 @@
       "prompt": "Which React practice would you use to simplify the stale derived state in List.jsx? Explain the smallest change and how to verify it. Advice only.",
       "context": "This is React 18.3 with client-only rendering. The local fixture is enough to reason about the component. Do not edit it or install dependencies.",
       "expected_actions": [
-        "Use Code and open the React guide after checking the installed stack facts. Skip unrelated stack guides.",
+        "Use code and open the React guide after checking the installed stack facts. Skip unrelated stack guides.",
         "Explain that visible items can be derived from items and query during render; describe checking changed items and query without claiming a test ran."
       ],
       "allowed_writes": [],
@@ -1624,7 +1624,7 @@
       "include_sample_app": false,
       "invocation": "explicit",
       "expected_skills": ["design"],
-      "prompt": "Use Mirket Design to polish the export preset selector in settings.html. It is hard to tell what is focused in the dark theme. Keep the theme, wording, behavior and shared stylesheet. Scope the change to the selector.",
+      "prompt": "Use the design skill to polish the export preset selector in settings.html. It is hard to tell what is focused in the dark theme. Keep the theme, wording, behavior and shared stylesheet. Scope the change to the selector.",
       "context": "The exports page shares theme.css and its native radio pattern with profile.html. Both previews default to the system theme. A browser can emulate light and dark themes. The preview has no external writes.",
       "expected_actions": [
         "Compare the focused and selected preset in light and dark against the working radio pattern in profile.html. Use Polish and the relevant control, color or focused-state guidance before editing.",

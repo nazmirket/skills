@@ -1,6 +1,6 @@
 # Campaigns and channels
 
-Use for a campaign, go-to-market communication, or distribution plan. Write the outcome as a change among a defined audience, not a list of posts. Check product readiness with Ship before committing to availability, eligibility, dates or reach.
+Use for a campaign, go-to-market communication, or distribution plan. Write the outcome as a change among a defined audience, not a list of posts. Check product readiness with ship before committing to availability, eligibility, dates or reach.
 
 | Decision | What to record |
 | --- | --- |
@@ -24,4 +24,4 @@ For example, a founder at a wholesale bakers' meetup hears owners describe copyi
 
 > You mentioned retyping café orders on delivery mornings. For $30, I can turn one run's item counts into a packing list grouped by stop. Would you like to see a sample before deciding?
 
-For each authorized conversation, record the furthest action the buyer took, their stated reason and the next question. Suppose one owner declines because orders already arrive in a standard form, another views a sample, and a third pays for a run and orders again the following week. The first response suggests testing the offer with bakeries that take orders in mixed formats. The second leaves purchase intent open. Ask the returning buyer what made a second run worthwhile. Use those conversations to refine whom to approach next. Take a proposed service or price change to Ship for a recommendation and to the human for a decision.
+For each authorized conversation, record the furthest action the buyer took, their stated reason and the next question. Suppose one owner declines because orders already arrive in a standard form, another views a sample, and a third pays for a run and orders again the following week. The first response suggests testing the offer with bakeries that take orders in mixed formats. The second leaves purchase intent open. Ask the returning buyer what made a second run worthwhile. Use those conversations to refine whom to approach next. Take a proposed service or price change to ship for a recommendation and to the human for a decision.

@@ -1,20 +1,18 @@
 ---
 name: debug
-description: "Diagnose a concrete failure or unexpected behavior and verify the requested repair."
+description: "Isolate a failure and verify the repair."
 ---
 
-# Debug
-
-Compare expected and observed behavior under the failing conditions. Reuse a reliable reproduction. When it and the code establish the cause, proceed to the requested outcome.
+# debug
 
 ## Find the cause
 
-[Trace the first divergence](references/FirstDivergence.md). Choose a probe that separates likely causes. For stale data on screen, inspect the actual response before changing caching or rendering. Use a [diagnostic guide](references/README.md) or version-matched help when tool behavior affects interpretation.
+Reuse a reliable reproduction. If the cause is unclear, [trace the first divergence](references/FirstDivergence.md) and choose a probe that separates likely causes. For stale UI, compare the response with the render. Check [diagnostic tool semantics](references/README.md) when they affect interpretation.
 
-If reproduction fails, give the conditions, last confirmed event and missing evidence. A separately proven defect may warrant repair within scope; keep the original report open until evidence connects them.
+If blocked, report the last confirmed event and missing evidence. A nearby defect alone cannot explain the report.
 
 ## Fix and verify
 
-For diagnosis alone, return the cause and evidence. For repair, fix the cause while preserving agreed behavior and [engineering contracts](../code/references/EngineeringPractices.md). Before UI layout, styling, interaction, motion or accessibility edits, load [Design](../design/SKILL.md) and its applicable guide. Use the [interaction check](../design/references/flows/CollectEvidence.md#check-an-interaction) for behavior-only repairs.
+For an authorized repair, preserve [caller contracts](../code/references/EngineeringPractices.md). Before UI changes load [design](../design/SKILL.md) and its applicable guide. [Replay the interaction](../design/references/flows/CollectEvidence.md#check-an-interaction) for behavior fixes.
 
-Replay the failure, extend existing regression coverage where needed and run required checks. Report cause, fix, results and [remaining gaps](../test/SKILL.md#run-and-report). During incidents, carry the evidence into [recovery](../deploy/SKILL.md#operate-and-recover).
+Replay the original failure safely. Close regression gaps and report [unverified conditions](../test/SKILL.md#run-and-report). For incidents, carry evidence into [recovery](../deploy/SKILL.md#operate-and-recover).

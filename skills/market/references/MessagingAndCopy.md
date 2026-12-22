@@ -7,10 +7,10 @@ Begin with one audience, one decision, and where the message lands. Describe wha
 - Put proof near the claim. Keep scope and exclusions clear. For customer proof, distinguish an attributed result from a representative result and confirm permission before publication. Track sources together when claims recur across assets.
 - Read for meaning and rhythm. Cut filler. Check truncation, links, localized text, and tier, date or currency details where the message will appear.
 
-Return usable copy with alternatives only when they represent materially different messages. Leave unsupported claims out or mark what evidence would make them publishable. Pass visual hierarchy to Design when the presentation also needs work.
+Return usable copy with alternatives only when they represent materially different messages. Leave unsupported claims out or mark what evidence would make them publishable. Pass visual hierarchy to design when the presentation also needs work.
 
 ## Adapt an approved message
 
 Identify the particular audience, language and region. Check the approved local offer, price and currency, availability, exclusions and actual destination. Preserve product names, placeholders and commitments. Adapt idiom, tone, examples, imagery and search language to the audience. Use a fluent reviewer familiar with that market to check what a reader would infer.
 
-For example, a campaign promises same-day pickup at two pilot locations. Keep that eligibility visible in the ad, landing page and confirmation. A localized headline can use a familiar phrase for collection while preserving the two-location limit and the actual deadline. Preview the longest variant and follow its action in the intended locale. Record the approved wording, unresolved claims and reviewer. Give missing product capabilities to [Ship](../../ship/references/Localization.md).
+For example, a campaign promises same-day pickup at two pilot locations. Keep that eligibility visible in the ad, landing page and confirmation. A localized headline can use a familiar phrase for collection while preserving the two-location limit and the actual deadline. Preview the longest variant and follow its action in the intended locale. Record the approved wording, unresolved claims and reviewer. Give missing product capabilities to [ship](../../ship/references/Localization.md).

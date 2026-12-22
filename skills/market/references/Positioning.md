@@ -7,7 +7,7 @@ Position the offer against what a specific person would do otherwise, including 
 3. Try distinct frames that would change the promise or who hears it. Compare fit with audience language, available proof, team capacity, and what the frame excludes. A claim about being “fastest” needs a defensible benchmark; usefulness for a specific recurring task can be demonstrated without that claim.
 4. Produce a positioning statement: audience and trigger, category or frame, meaningful result, practical difference, proof, and who the offer does not fit. Keep that internal statement separate from public copy.
 
-Use existing customer language to check who would recognize the offer, what they would compare it to and which claim needs proof. If fresh evidence would change the recommendation, propose those questions for a comprehension or first-choice conversation. Conduct outreach only when authorized. Record observed responses and what they change. Search supplies external evidence. Give proposed changes to the product or its target to Ship for a recommendation.
+Use existing customer language to check who would recognize the offer, what they would compare it to and which claim needs proof. If fresh evidence would change the recommendation, propose those questions for a comprehension or first-choice conversation. Conduct outreach only when authorized. Record observed responses and what they change. The `search` skill supplies external evidence. Give proposed changes to the product or its target to ship for a recommendation.
 
 ## Support a buying decision
 

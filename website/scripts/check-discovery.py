@@ -105,6 +105,7 @@ def check_page(file):
         crumbs = next(node for node in nodes if node["@type"] == "BreadcrumbList")["itemListElement"]
         assert [item["position"] for item in crumbs] == list(range(1, len(crumbs) + 1))
         assert crumbs[-1]["item"] == url and len(crumbs) >= 2
+        assert crumbs[-1]["name"] == url.rstrip("/").split("/")[-1]
     return title, description, image
 
 

@@ -1,28 +1,24 @@
 ---
 name: deploy
-description: "Design CI/CD, assess rollout readiness, deploy, roll back, check service health and freshness, or recover from incidents."
+description: "Check CI/CD, rollouts, rollback, service health or incident recovery."
 ---
 
-# Deploy
+# deploy
 
-For CI/CD design or performance use [delivery pipelines](references/DeliveryPipelines.md). Consult [stack guides](references/README.md) for unresolved tool behavior. For health, alerts or incidents go to [operations](#operate-and-recover).
+For CI/CD see [delivery pipelines](references/DeliveryPipelines.md) and [stack guides](references/README.md). For incidents or health checks go to [operations](#operate-and-recover).
 
 ## Establish readiness
 
-1. Pin the [candidate](../execute/references/VersionedDistribution.md) or configuration, environment, account, region and current state. Resolve ambiguity before changes. Verify authority for the exact production candidate and target separately from publication.
-2. Reuse equivalent checks. Inspect relevant differences in dependencies, access, capacity and observability. Keep secrets out of evidence.
-3. Set thresholds, observation window and stop conditions. Stage exposure when impact or recovery cost warrants it. Verify recovery is usable and compatible with [state changes](../migrate/SKILL.md). For readiness alone, report the candidate, target, judgment and gaps.
+Pin the [tested candidate](../execute/references/VersionedDistribution.md), environment, account, region and baseline. Production activation needs authority for that candidate and target separate from publication. Readiness alone ends with a judgment and gaps.
+
+Check changed dependencies, capacity, access and monitoring. Define stop thresholds and observation window. Verify recovery against [state changes](../migrate/SKILL.md). Stage exposure when recovery is costly.
 
 ## Roll out and observe
 
-Promote the tested artifact. If the target rebuilds it, verify inputs and resulting behavior before directing traffic. Record the operation ID. After an uncertain outcome, inspect the operation and served state. Retry only when unapplied and safe.
+Promote the tested artifact. For rebuilds, verify inputs and behavior before traffic. Record the operation ID. Reconcile uncertain outcomes with served state before retrying.
 
-Verify the served identity, consumer paths and dependencies. Compare health with baseline over the agreed window. Continue a requested watch until its condition is met or blocked. Report activation separately from verified behavior, with target, identity and open risks.
-
-At a stop condition halt further exposure. Check preconditions for authorized rollback or forward repair and verify recovery. Preserve evidence and escalate if recovery exceeds authority or could damage state.
+Verify served identity and consumer paths. Compare health with baseline throughout the requested window. Report activation and observed behavior separately. At a stop threshold halt exposure and verify authorized rollback or forward repair. Escalate if recovery risks data loss or exceeds authority.
 
 ## Operate and recover
 
-For a simple check, verify the consumer path and freshness on the named service and target. Report the observed window and gaps. For conflicting signals, incidents or backup restoration use [health and recovery](references/operations/HealthAndRecovery.md).
-
-During authorized mitigation, preserve evidence and prefer reversible action. Use [rollout checks](#roll-out-and-observe) when switching software. Reconcile state before declaring recovery. Report recovered behavior, backlog or loss and who acts next. External messages require authority.
+Check freshness at the consumer. For incidents, conflicting signals or restores use [health and recovery](references/operations/HealthAndRecovery.md). Preserve evidence during mitigation. Reconcile state, backlog and loss before declaring recovery. External messages require authority.

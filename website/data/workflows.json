@@ -33,19 +33,16 @@
     "steps": [
       {
         "skill": "debug",
-        "label": "Debug",
         "role": "GUIDES DIAGNOSIS",
         "detail": "Reproduce the timeout and trace one database query per row."
       },
       {
         "skill": "code",
-        "label": "Code",
         "role": "SUPPLIES STACK GUIDANCE",
         "detail": "Use the SQL guide to shape a batched read that preserves row order and duplicates."
       },
       {
         "skill": "test",
-        "label": "Test",
         "role": "GUIDES VERIFICATION",
         "detail": "Rerun the same fixture. Verify the timeout is gone and compare the CSV byte for byte."
       }

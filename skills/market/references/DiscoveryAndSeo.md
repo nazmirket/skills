@@ -1,6 +1,6 @@
 # Discovery and SEO
 
-Distinguish a visibility failure from an offer or content failure. Decide whether the job is to discover what people search and share, improve eligibility to be found, or make the result more helpful once found. Use Search when outside evidence changes the list of topics or channels.
+Distinguish a visibility failure from an offer or content failure. Decide whether the job is to discover what people search and share, improve eligibility to be found, or make the result more helpful once found. Use search when outside evidence changes the list of topics or channels.
 
 - Match a topic to a real question and decision stage. Check actual search results, community discussions, and existing site evidence before assuming a keyword means an audience intent. Choose a format that answers the question well: comparison, guide, example, tool, or reference. Add original evidence where it improves the answer.
 - For an existing page, check the response, crawl access, index directives, canonical URL, redirects, internal links, rendered text and sitemap coverage. A crawler denied access to the page may never see its `noindex` directive. Distinguish eligibility, observed indexing and ranking. Verify that structured data describes the visible content.

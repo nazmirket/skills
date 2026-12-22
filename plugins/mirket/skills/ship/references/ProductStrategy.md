@@ -7,7 +7,7 @@ Express direction as a choice about whom to serve, what outcome to improve, and 
 - State the choice as a strategic bet: “Serve [segment] by improving [outcome] through [approach], while deferring [tradeoff].” Add evidence, owner, success signal, and a condition that would cause revisit or exit.
 - Separate stable direction from current experiments and delivery promises. Test the riskiest assumption with [Discovery](Discovery.md) before turning a broad direction into an expensive commitment.
 
-Return a decision brief, including the recommendation and the strongest case against it. Leave the decision to the human. Use Market once the job is to communicate the resulting value proposition externally.
+Return a decision brief, including the recommendation and the strongest case against it. Leave the decision to the human. Use market once the job is to communicate the resulting value proposition externally.
 
 ## Size a reachable opportunity
 

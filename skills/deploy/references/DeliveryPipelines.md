@@ -16,4 +16,4 @@ Use this guide to design, review, or improve a delivery pipeline across build, c
 
 ## Verify promotion and recovery
 
-Preserve the last known good artifact and the procedure that restores traffic. Pin expected checks and stop conditions before activation. Confirm what users actually receive, including a dependency or one end-to-end path; a successful pipeline job alone is not enough. For state changes verify compatibility with [Migrate](../../migrate/SKILL.md). Compare meaningful outcomes such as time to feedback, flake rate, throughput, and recovery time before calling a pipeline faster or safer.
+Preserve the last known good artifact and the procedure that restores traffic. Pin expected checks and stop conditions before activation. Confirm what users actually receive, including a dependency or one end-to-end path; a successful pipeline job alone is not enough. For state changes verify compatibility with [migrate](../../migrate/SKILL.md). Compare meaningful outcomes such as time to feedback, flake rate, throughput, and recovery time before calling a pipeline faster or safer.

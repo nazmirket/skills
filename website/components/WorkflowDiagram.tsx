@@ -45,10 +45,10 @@ function ExampleDiagram() {
         <p>{example.prompt}</p>
       </div>
       <ol className="trace-steps">
-        {example.steps.map(({skill, label, role, detail}) => <li key={skill}>
+        {example.steps.map(({skill, role, detail}) => <li key={skill}>
           <Link className="trace-skill" href={`/docs/skills/${skill}/`}>
             <span className="trace-glyph"><PixelIcon glyph={skill}/></span>
-            {label}
+            {skill}
           </Link>
           <span className="diagram-label">{role}</span>
           <p>{detail}</p>

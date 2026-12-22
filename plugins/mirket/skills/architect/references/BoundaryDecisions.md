@@ -1,6 +1,6 @@
 # Boundary decisions
 
-Use this guide when a choice changes what callers rely on, who owns a rule or state, or where trust, failures or deployments are isolated. Apply [Engineering Practices](../../code/references/EngineeringPractices.md) within each option. Use [Refactor](../../refactor/SKILL.md) when the contract stays settled and the work is internal structure.
+Use this guide when a choice changes what callers rely on, who owns a rule or state, or where trust, failures or deployments are isolated. Apply [Engineering Practices](../../code/references/EngineeringPractices.md) within each option. Use [refactor](../../refactor/SKILL.md) when the contract stays settled and the work is internal structure.
 
 ## Compare candidate contracts
 
@@ -12,17 +12,17 @@ If the options share an expensive assumption, challenge it before choosing betwe
 
 ## Compare exposure
 
-For each sensitive operation, name the actor, affected people, protected data or capability, and destinations, including logs, queues and caches where relevant. Ask which component can read, write or transfer it under normal operation and when authorization or a dependency is unavailable. For each option, locate the safeguard, explain what it denies or limits, and identify any additional credentials, copies or trust assumptions it creates. Name what would establish the safeguard when implemented. Record residual exposure and policy questions for the human using [Architect's design rules](../SKILL.md#model-threats-during-design).
+For each sensitive operation, name the actor, affected people, protected data or capability, and destinations, including logs, queues and caches where relevant. Ask which component can read, write or transfer it under normal operation and when authorization or a dependency is unavailable. For each option, locate the safeguard, explain what it denies or limits, and identify any additional credentials, copies or trust assumptions it creates. Name what would establish the safeguard when implemented. Record residual exposure and policy questions for the human using [architect's design rules](../SKILL.md#model-threats-during-design).
 
 ## Test the deciding assumption
 
 - Ask which unresolved fact would change the recommendation. Pick one discriminating case and write down the outcome that favors each option before gathering more evidence. If the fact cannot change the recommendation, stop the experiment there.
-- Start with evidence from the project, installed stack or matching observations. Where it is insufficient, use the [authorized prototype method](../../execute/references/Prototype.md) for a bounded test, [Migrate](../../migrate/SKILL.md) for state compatibility or [Deploy](../../deploy/SKILL.md#operate-and-recover) for recovery evidence. A small logic fixture can settle an ordering rule; it cannot establish store isolation, peak capacity or recovery time in a different environment.
+- Start with evidence from the project, installed stack or matching observations. Where it is insufficient, use the [authorized prototype method](../../execute/references/Prototype.md) for a bounded test, [migrate](../../migrate/SKILL.md) for state compatibility or [deploy](../../deploy/SKILL.md#operate-and-recover) for recovery evidence. A small logic fixture can settle an ordering rule; it cannot establish store isolation, peak capacity or recovery time in a different environment.
 - Record the revision, environment, case, expected and actual outcome, and limit on what it proves. If a necessary premise stays open, give the conditional recommendation, the deciding check and any decision the human needs to make. Keep proposed choices distinct from settled decisions.
 
 ## Write the record
 
-Follow [Architect's placement and status rules](../SKILL.md#record-the-decision) and the existing collection's format. When no format exists, use these fields:
+Follow [architect's placement and status rules](../SKILL.md#record-the-decision) and the existing collection's format. When no format exists, use these fields:
 
 | Field | What a future reader needs |
 | --- | --- |

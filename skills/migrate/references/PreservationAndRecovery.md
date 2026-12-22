@@ -1,6 +1,6 @@
 # Preservation and recovery
 
-Use this guide to make [Migrate's contract and recovery rules](../SKILL.md) testable. An authorized pause and one transition are sufficient when the work and recovery fit the interruption limit and consumers can switch together. If consumers overlap or writes continue, use the [compatibility sequence](ConcurrentTransitions.md) as well.
+Use this guide to make [migrate's contract and recovery rules](../SKILL.md) testable. An authorized pause and one transition are sufficient when the work and recovery fit the interruption limit and consumers can switch together. If consumers overlap or writes continue, use the [compatibility sequence](ConcurrentTransitions.md) as well.
 
 ## Specify what must survive
 
@@ -18,12 +18,12 @@ Record the last recoverable boundary, what accepted writes and effects each reco
 | Target switched, previous version still compatible | Switch back only if the previous version can read the current state or receive a verified replay of all accepted changes and handle completed external effects. Recheck the old path after the return. |
 | Target accepted state the old path cannot represent | Stop or constrain new exposure as agreed. Restore with verified catch-up if replay can preserve the required state and effects; otherwise use verified forward repair. An older backup or binary alone would discard accepted work. Escalate if neither recovery path can meet the contract or exceeds authority. |
 
-Rehearse the chosen path using comparable store behavior, permissions, state volume and failure conditions. Open the recovered state with a normal consumer and reconcile it; a backup listing is not a restore test. Before an irreversible step, check the actual recovery inputs, their coverage of accepted writes, and the time and access needed to use them. Follow [Deploy's recovery guidance](../../deploy/SKILL.md#operate-and-recover) when service recovery is in scope.
+Rehearse the chosen path using comparable store behavior, permissions, state volume and failure conditions. Open the recovered state with a normal consumer and reconcile it; a backup listing is not a restore test. Before an irreversible step, check the actual recovery inputs, their coverage of accepted writes, and the time and access needed to use them. Follow [deploy's recovery guidance](../../deploy/SKILL.md#operate-and-recover) when service recovery is in scope.
 
 ## Gate the switch and retirement
 
 - At cutover, pin the actual target and versions, verify the expected writer and reader positions, then require reconciliation at the agreed boundary. Record thresholds for state discrepancies, remaining work, time and service health that apply to this transition. Halt affected work on a failed invariant, expired budget or uncertain write outcome. Reconcile what committed before retrying or choosing recovery.
-- After switching, verify a normal consumer and any in-scope writes under the new authority. Record the observed window, recovery position and any outstanding jobs or consumers. Keep recovery inputs through the agreed period or acceptance condition. Drop old state, readers and synchronization only under [Migrate's retirement rules](../SKILL.md#rehearse-and-execute).
+- After switching, verify a normal consumer and any in-scope writes under the new authority. Record the observed window, recovery position and any outstanding jobs or consumers. Keep recovery inputs through the agreed period or acceptance condition. Drop old state, readers and synchronization only under [migrate's retirement rules](../SKILL.md#rehearse-and-execute).
 
 ## Worked example
 

@@ -30,13 +30,17 @@ Use OpenCode 2.4.1 or later.
 opencode plugin add github:nazmirket/skills
 ```
 
-The plugin registers 20 skills and supplies working instructions to root and child sessions, including on resume. It calls for Design before visual or interaction changes. Routine tasks can proceed directly. Your existing `AGENTS.md` and configured instructions still apply; no manual merge is needed.
+The plugin registers 20 skills and supplies working instructions to root and child sessions, including on resume. It calls for the `design` skill before visual or interaction changes. Routine tasks can proceed directly. Your existing `AGENTS.md` and configured instructions still apply; no manual merge is needed.
 
-Verify with `opencode plugin list` and `opencode api skill.list` against the same server and project. Check that `mirket` and its revision appear and that `mirket-design` and `mirket-execute` point to the packaged files. Ask the agent to load `mirket-design` with the native `skill` tool to test invocation. Mirket now uses the `mirket-` prefix by default. Update any explicit `@design` mentions or skill permission rules that targeted the old bare IDs. To upgrade or remove the Git installation, run `opencode plugin update github:nazmirket/skills` or `opencode plugin remove github:nazmirket/skills`.
+Check `opencode plugin list` and `opencode api skill.list` on the same server and project. Verify the plugin revision and the packaged paths for `design` and `execute`. Try loading `design` with the native `skill` tool.
+
+**Upgrading from prefixed IDs:** update mentions and permission rules such as `mirket-design` to `design`, or set `skillPrefix` to `"mirket"` for compatibility. Existing project skills keep their IDs. Check for collisions before relying on a skill or permission rule.
+
+To upgrade or remove the Git installation, run `opencode plugin update github:nazmirket/skills` or `opencode plugin remove github:nazmirket/skills`.
 
 #### Configure Mirket in OpenCode
 
-Use the object form of `plugins` in your global `~/.config/opencode/opencode.json(c)` or project `opencode.json(c)`. For example, use the same Mirket package specifier in your project's config to enforce Design loading for its UI directories:
+Use the object form of `plugins` in your global `~/.config/opencode/opencode.json(c)` or project `opencode.json(c)`. For example, use the same Mirket package specifier in your project's config to enforce design loading for its UI directories:
 
 ```jsonc
 {
@@ -54,12 +58,15 @@ Use the object form of `plugins` in your global `~/.config/opencode/opencode.jso
 
 | Option | Default | Effect |
 | --- | --- | --- |
-| `skillPrefix` | `"mirket"` | Sets the lowercase kebab-case prefix, e.g. `team-design`. `""` uses bare IDs. If a project skill takes the exact same ID, choose an unused prefix so the packaged skill can load. |
-| `instructions` | `true` | Adds the packaged routing and the configured IDs for Execute and Design. Set to `false` if you manage Mirket guidance separately. |
-| `designPaths` | `[]` | Lists files or directories relative to the project root. Native `edit` actions affecting them require the writing session to load packaged Design with `skill` and open a packaged Design guide with `read`. |
+| `skillPrefix` | `""` | Use plain IDs. To avoid a collision, choose a lowercase kebab-case prefix such as `"team"` for `team-design`. Display names stay plain. |
+| `advertise` | 11 skills | Choose which descriptions appear on every model step. Use `"all"`, an array of plain IDs such as `["audit", "design", "code"]`, or `[]` for explicit invocation only. |
+| `instructions` | `true` | Adds the packaged routing and the configured IDs for execute and design. Set to `false` if you manage Mirket guidance separately. |
+| `designPaths` | `[]` | Lists files or directories relative to the project root. Native `edit` actions affecting them require the writing session to load packaged design with `skill` and open a packaged design guide with `read`. |
 | `rootDelegation` | `false` | Follow host delegation settings. Set to `true` to restrict native subagent calls to verified root sessions. |
 
-Choose paths where Design should be required. The path rule applies to every native edit there, including literal edits. The gate checks for a completed load and a completed read of a Markdown guide inside Design's `references/`; indexes do not count. Selecting and applying the guide for the current change and verifying the result in use remain agent instructions. Project permissions still control the edit. Each writing session, including a child, needs its own evidence in context. External editors and shell writes fall outside the native `edit` permission.
+OpenCode lists `architect`, `audit`, `debug`, `deploy`, `design`, `execute`, `market`, `migrate`, `search`, `ship` and `test` by default. Routine coding, planning and writing can proceed directly. To use any registered skill, ask for it by ID, for example “Load `plan` with the skill tool.” The list controls discovery only. Permissions, startup guidance and path checks apply independently.
+
+Choose paths where the design skill should be required. The path rule applies to every native edit there, including literal edits. The gate checks for a completed load and a completed read of a Markdown guide inside design's `references/`; indexes do not count. Selecting and applying the guide for the current change and verifying the result in use remain agent instructions. Project permissions still control the edit. Each writing session, including a child, needs its own evidence in context. External editors and shell writes fall outside the native `edit` permission.
 
 **Upgrading from the previous root-only default:** set `rootDelegation: true` explicitly if you rely on Mirket's restriction. With that option, a missing ancestry record blocks delegation. Permission options still apply with `instructions: false`. Without either permission option, Mirket registers no permission hook and OpenCode decides which actions are allowed.
 
@@ -71,13 +78,13 @@ If your host asks you to trust hooks, [review what they do](../CONTRIBUTING.md#l
 
 ## Purpose
 
-Use Mirket when you want the agent to follow a repeatable workflow: diagnose a bug before fixing it, plan a substantial change, design an interface, or review a result. You can ask for an outcome in plain language or name a skill directly: “Use Mirket Debug to reproduce this failure and find its cause.”
+Use Mirket when you want the agent to follow a repeatable workflow: diagnose a bug before fixing it, plan a substantial change, design an interface, or review a result. You can ask for an outcome in plain language or name a skill directly: “Use the debug skill to reproduce this failure and find its cause.”
 
 Codex and Claude Code receive startup guidance through `SessionStart`. If the hook is unavailable, use the [Codex](../instructions/AGENTS.md) or [Claude Code](../instructions/CLAUDE.md) template as a fallback. Replace the relative skill paths with installed paths. Avoid copying startup guidance into a global file when the hook already provides it.
 
 ## Philosophy
 
-- **The root agent owns the task.** It delivers and verifies the result, including delegated work. Skills supply methods, references and checks that the agent can combine. For a broken dialog, use Debug to find the cause and Design to guide and verify the interaction repair. Routine work can proceed directly.
+- **The root agent owns the task.** It delivers and verifies the result, including delegated work. Skills supply methods, references and checks that the agent can combine. For a broken dialog, use `debug` to find the cause and `design` to guide and verify the interaction repair. Routine work can proceed directly.
 - **Keep consequential choices with the human.** A request to do work and approval of a written plan are separate. Ask for decisions that affect the outcome; proceed with routine choices within the agreed scope.
 - **Verify claims with evidence.** Inspect the actual change, run checks that match the risk, and say what could not be verified. A review or hook reminder does not prove that the work was checked.
 - **Leave enough context to resume.** A concise chat handoff is usually sufficient. When durable records are in scope, use project conventions first. The [workspace examples](../skills/execute/references/Workspace.md) provide defaults for projects that need them.
@@ -88,19 +95,19 @@ A skill is a Markdown workflow with a trigger, guidance, and sometimes more deta
 
 | What you need | Skills |
 | --- | --- |
-| Coordinate guidance, resolve findings and verify a deliverable | [Execute](../skills/execute/SKILL.md) for work that crosses several boundaries |
-| Understand the project and its environment | [Adapt](../skills/adapt/SKILL.md), [Preflight](../skills/preflight/SKILL.md) |
-| Learn what is happening outside the project | [Search](../skills/search/SKILL.md) for community activity, emerging projects, competitors, and historical context |
-| Decide what to build and learn from launch outcomes | [Ship](../skills/ship/SKILL.md) for discovery, strategy, priorities, requirements, and product readiness |
-| Define a message and get it to the right people | [Market](../skills/market/SKILL.md) for positioning, brand voice, campaigns, conversion, and measurement |
-| Compare options and plan the work | [Equip](../skills/equip/SKILL.md), [Architect](../skills/architect/SKILL.md), [Plan](../skills/plan/SKILL.md) |
-| Make or improve something | [Design](../skills/design/SKILL.md), [Author](../skills/author/SKILL.md), [Debug](../skills/debug/SKILL.md), [Refactor](../skills/refactor/SKILL.md) |
-| Apply coding practices for the current stack | [Code](../skills/code/SKILL.md), with [stack and CLI guides](../skills/code/references/README.md) and [shared engineering practices](../skills/code/references/EngineeringPractices.md) |
-| Check the result and tidy up | [Test](../skills/test/SKILL.md), [Audit](../skills/audit/SKILL.md), [Design critique](../skills/design/references/flows/Critique.md) for visual and interaction review, [Author](../skills/author/SKILL.md) for writing review, [Clean](../skills/clean/SKILL.md) |
-| Review security and privacy or model design threats | [Audit](../skills/audit/SKILL.md#security-and-privacy-review) for findings, [Architect](../skills/architect/SKILL.md#model-threats-during-design) for design decisions |
-| Change persistent state | [Migrate](../skills/migrate/SKILL.md) |
-| Release, roll out, and operate | [Versioned distribution](../skills/execute/references/VersionedDistribution.md) for preparation and publication; [Deploy](../skills/deploy/SKILL.md) for activation and [service health and recovery](../skills/deploy/SKILL.md#operate-and-recover) |
-| Coordinate, hand off, pause, or resume work | [Plan](../skills/plan/SKILL.md#coordinate-workers) for assignments and integration checks; [Brief](../skills/brief/SKILL.md) for handoffs and continuity |
+| Coordinate guidance, resolve findings and verify a deliverable | [execute](../skills/execute/SKILL.md) for work that crosses several boundaries |
+| Understand the project and its environment | [adapt](../skills/adapt/SKILL.md), [preflight](../skills/preflight/SKILL.md) |
+| Learn what is happening outside the project | [search](../skills/search/SKILL.md) for community activity, emerging projects, competitors, and historical context |
+| Decide what to build and learn from launch outcomes | [ship](../skills/ship/SKILL.md) for discovery, strategy, priorities, requirements, and product readiness |
+| Define a message and get it to the right people | [market](../skills/market/SKILL.md) for positioning, brand voice, campaigns, conversion, and measurement |
+| Compare options and plan the work | [equip](../skills/equip/SKILL.md), [architect](../skills/architect/SKILL.md), [plan](../skills/plan/SKILL.md) |
+| Make or improve something | [design](../skills/design/SKILL.md), [author](../skills/author/SKILL.md), [debug](../skills/debug/SKILL.md), [refactor](../skills/refactor/SKILL.md) |
+| Apply coding practices for the current stack | [code](../skills/code/SKILL.md), with [stack and CLI guides](../skills/code/references/README.md) and [shared engineering practices](../skills/code/references/EngineeringPractices.md) |
+| Check the result and tidy up | [test](../skills/test/SKILL.md), [audit](../skills/audit/SKILL.md), [design critique](../skills/design/references/flows/Critique.md) for visual and interaction review, [author](../skills/author/SKILL.md) for writing review, [clean](../skills/clean/SKILL.md) |
+| Review security and privacy or model design threats | [audit](../skills/audit/SKILL.md#security-and-privacy-review) for findings, [architect](../skills/architect/SKILL.md#model-threats-during-design) for design decisions |
+| Change persistent state | [migrate](../skills/migrate/SKILL.md) |
+| Release, roll out, and operate | [Versioned distribution](../skills/execute/references/VersionedDistribution.md) for preparation and publication; [deploy](../skills/deploy/SKILL.md) for activation and [service health and recovery](../skills/deploy/SKILL.md#operate-and-recover) |
+| Coordinate, hand off, pause, or resume work | [plan](../skills/plan/SKILL.md#coordinate-workers) for assignments and integration checks; [brief](../skills/brief/SKILL.md) for handoffs and continuity |
 
 For web interface work, use [Web Design's decision table](../skills/design/references/formats/WebDesign.md#open-the-guides-that-apply) to find the guides for the decisions, states and controls being changed. For an existing interface that feels generic or unfinished, use [Polish](../skills/design/references/flows/Polish.md) to preserve the product while improving the real task. For a known behavior repair, go to the [interaction check](../skills/design/references/flows/CollectEvidence.md#check-an-interaction) and the affected pattern. See [Design Sources](DesignSources.md) for the upstream materials behind the packaged guidance.
 
@@ -112,18 +119,18 @@ Use the guidance and evidence that fit the requested result. A task may need sev
 
 | Outcome | Guidance | Evidence |
 | --- | --- | --- |
-| Decide what is worth building or whether a shipped feature helped | Use Ship to inform the human decision | User problem, observed outcomes and options |
-| Prepare positioning and launch communications | Market | Approved offer, audience, claims and distribution plan |
-| Establish a technical approach and sequence substantial work | Architect and Plan | Boundaries, constraints, authority, acceptance and recovery criteria |
-| Implement settled requirements | Code for implementation decisions, Design for visual or interaction changes, Execute for integration across deliverables | Working behavior, focused checks and any required review |
-| Assess security and privacy or model design threats | Audit for review, Architect for design | Trust and data boundaries, evidence about safeguards, open risks and decisions |
-| Harden an authorized target | Address Audit findings and verify the fix | Verified safeguards and preserved legitimate access |
-| Change schemas, data formats or persistent configuration | Migrate | Preserved meaning and access, compatible consumers, reconciled state and recovery |
+| Decide what is worth building or whether a shipped feature helped | Use ship to inform the human decision | User problem, observed outcomes and options |
+| Prepare positioning and launch communications | market | Approved offer, audience, claims and distribution plan |
+| Establish a technical approach and sequence substantial work | architect and plan | Boundaries, constraints, authority, acceptance and recovery criteria |
+| Implement settled requirements | code for implementation decisions, design for visual or interaction changes, execute for integration across deliverables | Working behavior, focused checks and any required review |
+| Assess security and privacy or model design threats | audit for review, architect for design | Trust and data boundaries, evidence about safeguards, open risks and decisions |
+| Harden an authorized target | Address audit findings and verify the fix | Verified safeguards and preserved legitimate access |
+| Change schemas, data formats or persistent configuration | migrate | Preserved meaning and access, compatible consumers, reconciled state and recovery |
 | Prepare or publish a version | Versioned distribution | Exact artifact, packaging and upgrade checks, notes, and distribution state |
-| Roll that artifact into an environment | Deploy | Target, rollout and served-path verification, rollback or forward recovery |
-| Maintain health and respond to failure | Deploy’s operations branch | Current signals, capture and freshness where relevant, recovery and runbook |
+| Roll that artifact into an environment | deploy | Target, rollout and served-path verification, rollback or forward recovery |
+| Maintain health and respond to failure | deploy’s operations branch | Current signals, capture and freshness where relevant, recovery and runbook |
 
-For example, a version adding a new persisted field may need Migrate to rehearse compatibility and reconciliation before Deploy switches consumers. A documentation edit can go directly through implementation and focused checks. Preparation is not publication, and publication is not proof of deployment. Existing execution authorization remains valid; new production targets or data-sharing decisions need their own authority.
+For example, a version adding a new persisted field may need migrate to rehearse compatibility and reconciliation before deploy switches consumers. A documentation edit can go directly through implementation and focused checks. Preparation is not publication, and publication is not proof of deployment. Existing execution authorization remains valid; new production targets or data-sharing decisions need their own authority.
 
 ## Architecture
 
@@ -154,7 +161,7 @@ Add nazmirket/skills as a Claude Code plugin marketplace, install mirket@mirket,
 Paste this into OpenCode to install Mirket.
 
 ```text opencode-setup
-Check that OpenCode is 2.4.1 or later. Run opencode plugin add github:nazmirket/skills. Verify Mirket is active with opencode plugin list and check skill IDs with opencode api skill.list. Use the skill tool to load mirket-design and tell me which installed path OpenCode used.
+Check that OpenCode is 2.4.1 or later. Run opencode plugin add github:nazmirket/skills. Verify Mirket is active with opencode plugin list and check skill IDs with opencode api skill.list. Use the skill tool to load design and tell me which installed path OpenCode used.
 ```
 
 ## Common questions
@@ -165,19 +172,19 @@ Mirket adds reusable Markdown workflows to your existing coding agent. Each skil
 
 ### How do I use a Mirket skill?
 
-Ask for the result you want, or name the skill directly. For example, “Use Mirket Debug to reproduce this failure and find its cause.” The agent can also choose a skill based on its description. Use the [skill catalog](#skills) to find the right starting point.
+Ask for the result you want, or name the skill directly. For example, “Use the debug skill to reproduce this failure and find its cause.” The agent can also choose a skill based on its description. Use the [skill catalog](#skills) to find the right starting point.
 
 ### Is Mirket free to use at work?
 
 Yes. Mirket is free to use, modify, and redistribute, including commercially, under the [MIT License](../LICENSE). Access to your agent and model provider is separate.
 
-### What is the difference between Test and Audit?
+### What is the difference between test and audit?
 
-[Test](../skills/test/SKILL.md) checks whether behavior meets expectations and records the evidence. [Audit](../skills/audit/SKILL.md) reviews a change, plan, or system for defects and risks. A test result can be evidence in an audit.
+[test](../skills/test/SKILL.md) checks whether behavior meets expectations and records the evidence. [audit](../skills/audit/SKILL.md) reviews a change, plan, or system for defects and risks. A test result can be evidence in an audit.
 
 ### How do publication, deployment and operation differ?
 
-Follow the [versioned distribution guide](../skills/execute/references/VersionedDistribution.md) to identify, check, and distribute the artifact when authorized. Use [Deploy](../skills/deploy/SKILL.md) to activate that artifact in a specific environment and verify served behavior. Its [operations branch](../skills/deploy/SKILL.md#operate-and-recover) covers ongoing health, incidents, and recovery. Use [Migrate](../skills/migrate/SKILL.md) for persistent state and [Audit](../skills/audit/SKILL.md#security-and-privacy-review) for security and privacy findings when needed.
+Follow the [versioned distribution guide](../skills/execute/references/VersionedDistribution.md) to identify, check, and distribute the artifact when authorized. Use [deploy](../skills/deploy/SKILL.md) to activate that artifact in a specific environment and verify served behavior. Its [operations branch](../skills/deploy/SKILL.md#operate-and-recover) covers ongoing health, incidents, and recovery. Use [migrate](../skills/migrate/SKILL.md) for persistent state and [audit](../skills/audit/SKILL.md#security-and-privacy-review) for security and privacy findings when needed.
 
 ### How do I verify an update is actually in use?
 

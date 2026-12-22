@@ -1,6 +1,6 @@
 # Design references and sources
 
-Mirket's [Design skill](../skills/design/SKILL.md) contains original, offline guidance. This record links the upstream snapshots to the decisions they informed. Use an approved project reference for intent and project conventions, and check specifications and browser support for standards or platform behavior. A practitioner technique is a starting point to test on the actual task and content. Source-specific style rules, scripts and templates are not part of the installed workflow.
+Mirket's [design skill](../skills/design/SKILL.md) contains original, offline guidance. This record links the upstream snapshots to the decisions they informed. Use an approved project reference for intent and project conventions, and check specifications and browser support for standards or platform behavior. A practitioner technique is a starting point to test on the actual task and content. Source-specific style rules, scripts and templates are not part of the installed workflow.
 
 ## Sources for polishing existing UI
 

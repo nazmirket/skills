@@ -32,7 +32,7 @@
   "clean": {
     "cardDescription": "Cleaning up or committing? Checks what can go and protects unrelated work.",
     "when": "You’re tidying up or reviewing what should go into an authorized commit.",
-    "adds": "Checks which files are verified leftovers and which changes belong in the delivery. It protects unrelated work and keeps private scratch files out of the commit.",
+    "adds": "Checks which changes belong in the commit and whether callers or instructions still rely on something the change removed. It protects unrelated work and private scratch files.",
     "prompt": "Use the clean skill to review this staged patch. Flag generated files, stale links, and any unrelated edits that should stay out of the commit."
   },
   "code": {
@@ -67,8 +67,8 @@
   },
   "execute": {
     "cardDescription": "Bringing several changes together? Checks the result where someone will use it.",
-    "when": "You’re combining work, resolving review findings, choosing a model from evidence, or preparing a release.",
-    "adds": "Keeps the agent on the simplest path that meets the request. It checks what matters and reports the result without narrating every step.",
+    "when": "You need guidance missing from the visible skill list, or you’re combining work, resolving findings, choosing a model or preparing a release.",
+    "adds": "Points to the relevant specialist and checks the combined result where someone will use it. It distinguishes what the tests covered from what still needs verification.",
     "prompt": "Use the execute skill to check the CSV export fix from the download button through the saved file. Report any gap between the screen and the export."
   },
   "market": {

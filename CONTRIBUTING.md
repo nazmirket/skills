@@ -12,6 +12,12 @@ The [other-agent guide](docs/OtherAgents.md) uses `npx skills add`, which copies
 
 Write original guidance from project requirements, research and observed behavior. Package procedures that say when a pattern fits, what fails, and how to verify the result. Link core procedures directly from their skill entry points and use indexes for formats or tools chosen as needed. All links in skill guidance must resolve inside the catalog. Markdown under a skill's `references/` is packaged recursively; keep drafts and raw evidence in `.work/`. The design skill can also install on its own, so keep its references, fixtures and capture helper inside its folder. Record upstream research and what it informed in [Design Sources](docs/DesignSources.md) or [Engineering Sources](docs/EngineeringSources.md). Check version-sensitive advice against the installed stack or primary sources during authoring. Preserve applicable license notices. The root license is included in the plugin package.
 
+### Review a skill
+
+Try a request that needs the skill and a similar one that should go elsewhere or be answered directly. Can the description distinguish them? Follow the shortest route from the skill to the decision. Keep each guide within two links of its own entry point, including shared methods in `execute`. Keep direct links from `execute` to specialists omitted from the default OpenCode list.
+
+Check a difficult case against the actual instructions. Identify the observation that changes the decision, a plausible mistake and a way to verify the result. Add a worked example when it teaches that distinction. Keep specialist detail in the guide. If a behavioral case requires a judgment the instructions never explain, reconcile the expectation and the procedure before treating it as a regression.
+
 ## Markdown filenames
 
 Use PascalCase for ordinary Markdown files, such as `ReviewLoop.md`. Keep the numeric prefix on numbered records, such as `0006-MarketplacePackage.md`. Preserve conventional names such as `README.md`, `CONTRIBUTING.md`, `SKILL.md`, `AGENTS.md`, and `CLAUDE.md`. Skill directory names and site routes stay lowercase.

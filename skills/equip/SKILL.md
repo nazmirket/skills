@@ -1,6 +1,6 @@
 ---
 name: equip
-description: "Compare tools, dependencies or formats in a pilot."
+description: "Choose tools, dependencies or formats, assess switching costs or plan a pilot."
 ---
 
 # equip
@@ -9,4 +9,4 @@ description: "Compare tools, dependencies or formats in a pilot."
 
 ## Recommend the next step
 
-When the choice hinges on an unknown, [define a pilot](references/FitScenarios.md#define-a-pilot) with a success threshold. Use [comparable measurements](../execute/references/MeasuredImprovement.md) for speed claims. Identify what would change the recommendation. [Verify authorized setup](../preflight/SKILL.md) in the target environment.
+Recommend keeping, adjusting or replacing the current approach. A hard requirement can settle the choice: a flat CSV alone cannot preserve a workbook’s formulas and sheets. When the choice hinges on an unknown, [define a pilot](references/FitScenarios.md#define-a-pilot) with a success threshold. Use [comparable measurements](../execute/references/MeasuredImprovement.md) for speed claims. [Verify authorized setup](../preflight/SKILL.md) in the target environment.

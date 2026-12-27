@@ -8,4 +8,4 @@ Set a useful artboard and view box. Use intentional paths, fills, strokes and jo
 
 ## Choose what scales
 
-Choose whether strokes and spacing should scale with the form or stay visually stable at the target size. Simplify small silhouettes when full-size details merge. Keep groups and elements meaningful so editing one part doesn't require reconstructing the whole image.
+Compare the smallest and largest intended renderings. On a transit map, stop markers can grow until they cover adjacent stops, while thin route lines can disappear at thumbnail size. Decide which strokes and gaps should scale with the drawing. Check the closest pair of stops in both exports. Group related paths so a route can be edited independently.

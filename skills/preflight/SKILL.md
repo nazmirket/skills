@@ -1,15 +1,15 @@
 ---
 name: preflight
-description: "Diagnose missing capabilities in the target runtime."
+description: "Check environment readiness, diagnose missing capabilities or verify setup."
 ---
 
 # preflight
 
-[Probe the governing environment](references/EnvironmentReadiness.md) with a representative operation. Check which configuration, runtime and dependencies it actually uses. Distinguish missing, incompatible and unknown capabilities without exposing secrets.
+[Probe the target environment](references/EnvironmentReadiness.md) with a representative operation. Check effective configuration, runtime and dependencies without exposing secrets. If access is unavailable, state what the records establish and which probe remains open.
 
 ## Use equivalent evidence
 
-A local browser on the same build can verify [keyboard behavior](../design/references/flows/CollectEvidence.md#check-an-interaction) while CI execution remains unverified. Keep unmet criteria open.
+An alternative must preserve the conditions the claim depends on. A local browser may verify [keyboard behavior](../design/references/flows/CollectEvidence.md#check-an-interaction) on the same build while CI remains unverified. Hand off the environment, input and expected observation.
 
 ## Verify setup
 

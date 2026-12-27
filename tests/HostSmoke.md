@@ -55,6 +55,10 @@ In the evaluator record, grade the procedure, rendered outcome, behavioral check
 
 ## Assess the observed run
 
+For OpenCode discovery, compare the prior default package, the candidate default and the same candidate with `advertise: "all"`. Record each revision and `host.catalog_condition`. The last pair isolates visibility; the first pair compares the combined changes. Include a hidden specialty, a neighboring skill, a task crossing two specialties and a direct answer. Rotate condition order across fresh sessions with identical inputs, model, effort, permissions and tools. Use unpublished scenarios for blind claims.
+
+Count successful outcomes with appropriate guidance, missed specialties, unnecessary reads, input tokens and elapsed time per condition. Report sample sizes, unresolved cases and repeat variation. A registered ID or a working link establishes availability only. A task completed from guidance already in context needs no extra load.
+
 For OpenCode root-led delegation, compare the host agent catalog before and after adding the package. Use `execute-direct-fix` as the direct-work control. For a task with clearly separable checks, give the root the outcome without asking for help. Record whether it chooses to delegate, what each child owns, and which checks the root performs. Keep explicitly requested assignments as a separate condition.
 
 Trace assignment ownership and any changed assumptions through to the final check. Compare the default and `rootDelegation: false` with the same host without Mirket; both should preserve host policy. With `rootDelegation: true`, the adapter must deny a child or unknown session, preserve the root's prior decision and leave unrelated actions alone. If host policy already denies delegation, that denial alone cannot verify the plugin restriction.

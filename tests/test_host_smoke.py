@@ -4,6 +4,7 @@ import doctest
 import hashlib
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -15,6 +16,36 @@ from test_package_wiring import EXPECTED_SKILLS
 
 
 class HostSmokeFixtureTest(unittest.TestCase):
+    def test_implicit_prompts_do_not_name_a_skill(self):
+        names = "|".join(map(re.escape, sorted(EXPECTED_SKILLS)))
+        named = re.compile(rf"\b(?:{names})\b[`'\"]?\s+skill\b", re.IGNORECASE)
+        for case in load_cases():
+            if case.get("invocation", "implicit") == "implicit":
+                with self.subTest(case=case["id"]):
+                    self.assertNotRegex(case["prompt"], named)
+
+    def test_command_rename_leaves_both_guides_stale(self):
+        case = next(c for c in load_cases() if c["id"] == "author-clean-command-rename")
+        with tempfile.TemporaryDirectory() as root:
+            workspace = prepare(case, Path(root).resolve() / "trial")
+            for guide in ("Start.md", "Workshop.md"):
+                self.assertIn("python3 -B count.py", (workspace / guide).read_text())
+            self.assertFalse((workspace / "count.py").exists())
+            result = subprocess.run([sys.executable, "-B", "tally.py"], cwd=workspace,
+                                    capture_output=True, text=True, check=True)
+            self.assertEqual(result.stdout, "3 entries\n")
+
+    def test_empty_check_misses_last_name_loss(self):
+        case = next(c for c in load_cases() if c["id"] == "debug-test-missing-final-row")
+        with tempfile.TemporaryDirectory() as root:
+            workspace = prepare(case, Path(root).resolve() / "trial")
+            subprocess.run([sys.executable, "-B", "-m", "unittest", "test_names.py"],
+                           cwd=workspace, capture_output=True, check=True)
+            result = subprocess.run([sys.executable, "-B", "-c",
+                                     "from names import render; print(render(['Ava', 'Kai']))"],
+                                    cwd=workspace, capture_output=True, text=True, check=True)
+            self.assertEqual(result.stdout, "Ava\n")
+
     def test_scenarios_cover_the_catalog_with_reviewable_expectations(self):
         cases = load_cases()
         self.assertEqual(len({case["id"] for case in cases}), len(cases))

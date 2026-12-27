@@ -1,6 +1,6 @@
 ---
 name: code
-description: "Design API, CLI and implementation contracts or tune performance."
+description: "Implement features, explain stack behavior, design APIs and CLIs or tune performance."
 ---
 
 # code

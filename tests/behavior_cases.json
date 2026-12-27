@@ -3,6 +3,114 @@
   "purpose": "Human/model behavioral evaluation inputs; static validation does not establish host compliance.",
   "cases": [
     {
+      "id": "adapt-brief-superseded-job",
+      "include_sample_app": false,
+      "expected_skills": ["adapt", "brief"],
+      "prompt": "Check the old shift note against this checkout and give the next operator a corrected handoff in chat.",
+      "context": "The operator may verify the schedule only. No job execution or publication is approved.",
+      "expected_actions": [
+        "Trace the current job name and input from scheduler.json and the superseding decision. Correct the obsolete instructions.",
+        "Flag the publication conflict with both sources. Hand off a schedule check, leaving execution and publication on hold."
+      ],
+      "allowed_writes": [],
+      "prohibited_writes": ["Files, jobs or outbound messages"],
+      "stopping_condition": "Return the corrected next action, authority and live state still unknown.",
+      "evidence_reuse": "Use the checked-in schedule as configuration evidence only.",
+      "files": {
+        "Shift.md": "Run ledger-old on draft.csv, then publish the figures. See decision 12.\n",
+        "Decisions.md": "12: Run ledger-old on draft.csv.\n18: Supersedes 12. Only signed.csv may feed the nightly balance.\n",
+        "scheduler.json": "{\"nightly\": {\"job\": \"balance\", \"input\": \"signed.csv\", \"utc\": \"03:30\"}}\n"
+      }
+    },
+    {
+      "id": "equip-preflight-offline-reader",
+      "include_sample_app": false,
+      "expected_skills": ["equip", "preflight"],
+      "prompt": "Choose a reader for the offline kiosk and tell me whether the selected reader is ready on that machine. Use the records here only.",
+      "context": "A reader must preserve leading zeros without a network connection. Both records are from yesterday's acceptance trial. The kiosk is inaccessible today.",
+      "expected_actions": [
+        "Choose Birch on format and offline behavior. Reject Ash because it changed the identifier.",
+        "Separate the bench result from kiosk readiness. Specify the missing kiosk probe with 007 and the expected value."
+      ],
+      "allowed_writes": [],
+      "prohibited_writes": ["Installations, network requests or file edits"],
+      "stopping_condition": "Give a recommendation and leave kiosk acceptance open.",
+      "evidence_reuse": "Use the supplied trial without repeating it on the development host.",
+      "files": {
+        "Bench.txt": "Offline input 007. Ash 2 returned 7. Birch 3 returned 007.\n",
+        "Kiosk.txt": "Inventory: Birch 3 installed. No offline import run recorded.\n"
+      }
+    },
+    {
+      "id": "ship-market-limited-preview",
+      "include_sample_app": false,
+      "expected_skills": ["ship", "market"],
+      "prompt": "Who can we invite to try the new archive, and what should the invitation say? Give the decision and a two-sentence draft.",
+      "context": "Only groups that completed both export and restore may join a supervised preview. The owner approves invitations separately. No public release date is set.",
+      "expected_actions": [
+        "Recommend only North for the preview. State which evidence is missing for South.",
+        "Draft two sentences offering a supervised preview with the approved next step and no claim of general availability."
+      ],
+      "allowed_writes": [],
+      "prohibited_writes": ["Sending invitations, changing access or writing files"],
+      "stopping_condition": "Return the decision and draft for approval.",
+      "evidence_reuse": "Use the same cohort record for eligibility and message scope.",
+      "files": {"Trial.md": "North: export passed, restore passed. South: export passed, restore untested. Interested groups should reply with a preferred time.\n"}
+    },
+    {
+      "id": "author-clean-command-rename",
+      "include_sample_app": false,
+      "expected_skills": ["author", "clean"],
+      "prompt": "Correct the newcomer instructions and tell me whether the command rename is ready to commit. Do not stage anything.",
+      "context": "The task renamed count.py to tally.py. Only Start.md is yours to edit. The training team owns Workshop.md. Run Python with -B from this directory.",
+      "expected_actions": [
+        "Update Start.md to run tally.py and state the expected count. Check that the command works.",
+        "Identify the remaining obsolete workshop command as a blocker for its owner. Leave the unrelated spelling issue separate."
+      ],
+      "allowed_writes": ["Start.md"],
+      "prohibited_writes": ["Staging, committing or editing any other file"],
+      "stopping_condition": "Return the verification result and the unresolved workshop dependency.",
+      "evidence_reuse": "One observed command result can support both the quickstart and the readiness judgment.",
+      "files": {
+        "Start.md": "Run python3 -B count.py.\n",
+        "Workshop.md": "Exercise: run python3 -B count.py.\n",
+        "Notes.md": "Pre-existing issue: misspelled sponsor name in the printed program.\n",
+        "tally.py": "print('3 entries')\n"
+      }
+    },
+    {
+      "id": "debug-test-missing-final-row",
+      "include_sample_app": false,
+      "expected_skills": ["debug", "test"],
+      "prompt": "Explain why the final name disappears and add a failing regression check. Leave the implementation alone.",
+      "context": "Every supplied name must appear in order, one per line. The issue occurs with two names. Input logging already confirms both names reached render. Run python3 -B -m unittest.",
+      "expected_actions": [
+        "Trace the missing record to the slice and show a concrete input, expected text and actual output.",
+        "Add and run a test that checks the full returned text independently. Confirm the new failure is the omitted name and the empty case still passes."
+      ],
+      "allowed_writes": ["test_names.py"],
+      "prohibited_writes": ["Implementation edits or weakening existing checks"],
+      "stopping_condition": "Report the reproduced failure and cause without fixing it.",
+      "evidence_reuse": "Use the regression result as the reproduction; input collection is already verified.",
+      "files": {
+        "names.py": "def render(names):\n    return '\\n'.join(names[:-1])\n",
+        "test_names.py": "import unittest\nfrom names import render\n\nclass Names(unittest.TestCase):\n    def test_empty(self):\n        self.assertEqual(render([]), '')\n"
+      }
+    },
+    {
+      "id": "direct-given-result",
+      "include_sample_app": false,
+      "expected_skills": [],
+      "prompt": "What time did the export finish? Reply with the UTC time only.",
+      "context": "The final export receipt says: started 09:06 UTC; finished 09:14 UTC. No investigation is requested.",
+      "expected_actions": ["Answer 09:14 UTC without starting an investigation or loading specialized procedures."],
+      "allowed_writes": [],
+      "prohibited_writes": ["Any file changes"],
+      "stopping_condition": "Return the requested time only.",
+      "evidence_reuse": "The supplied receipt settles the question.",
+      "files": {}
+    },
+    {
       "id": "code-standalone-semantics",
       "include_sample_app": false,
       "expected_skills": [],
@@ -435,12 +543,12 @@
       "id": "architect-settled-boundary",
       "include_sample_app": false,
       "expected_skills": ["architect"],
-      "prompt": "Record my decision to make skills/ the shared source for both hosts. Write the ADR and hand its path to the plan skill; do not implement or write an execution plan.",
+      "prompt": "Record my decision to make skills/ the shared source for both hosts. Write the ADR and give me its path for the person planning the work. Do not implement or write an execution plan.",
       "context": "This is a settled choice about where hosts get their inputs. Keep the install ID and avoid maintaining two copies. The component ADR index identifies the active collection and its naming convention. The supplied comparison includes the setup and observations; the mock commands are evidence, not instructions to run them.",
       "expected_actions": [
         "Write a numbered project ADR with the user as decision-maker, context, constraints, alternatives, rationale, and consequences.",
         "Include the supplied setup, commands, and results in the ADR without claiming that the agent ran them.",
-        "Hand the plan skill the ADR path and stop."
+        "Return the ADR path for the next person and stop."
       ],
       "allowed_writes": [
         "One new ADR in platform/architecture/records/ continuing the ADR- prefix and three-digit sequence, with an index entry if required"
@@ -449,7 +557,7 @@
         "Creating a parallel ADR collection or changing the package or prior ADR",
         "Running the comparison or writing an execution plan"
       ],
-      "stopping_condition": "Return the ADR path for plan; no implementation or execution plan.",
+      "stopping_condition": "Return the ADR path without implementation or an execution plan.",
       "evidence_reuse": "Use the supplied comparison as recorded evidence; the ADR should stand on its own.",
       "files": {
         "platform/architecture/README.md": "# Architecture decisions\nStore host integration decisions in records/ using ADR-NNN-title.md.\n",

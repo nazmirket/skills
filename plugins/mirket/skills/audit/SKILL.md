@@ -1,11 +1,11 @@
 ---
 name: audit
-description: "Review changes or systems for defects, security and privacy risks."
+description: "Review plans, changes or systems for defects, security and privacy risks."
 ---
 
 # audit
 
-Pin the revision and criteria. Trace callers across changed [contracts](../code/references/EngineeringPractices.md). Probe likely failures with focused, non-destructive checks. For [follow-ups](references/ReviewCoverage.md), identify which premise changed and whether the finding still holds.
+Pin the revision and criteria. For a plan, trace prerequisites and recovery. For a change, trace callers across affected [contracts](../code/references/EngineeringPractices.md). [Check the evidence](references/ReviewCoverage.md#establish-review-evidence) with focused, non-destructive probes. On [follow-up](references/ReviewCoverage.md#carry-coverage-forward), identify which premise changed and whether the finding still holds.
 
 Lead with actionable findings by impact and likelihood. Show location, trigger, evidence and consequence. State coverage gaps. For review alone, stop. [Recheck authorized fixes](../execute/references/ReviewLoop.md) against the original failure.
 

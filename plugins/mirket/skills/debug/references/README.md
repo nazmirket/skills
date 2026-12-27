@@ -13,7 +13,7 @@ Start with the failure and the next observation that could change the diagnosis.
 | Did Vite accept a hot update, perform a full reload, or miss a change? Did its resolver or dependency optimizer affect the result? | [Vite](Vite.md) |
 | Did another bundler's resolver, transform, or build change behavior or become slow? | [webpack](Webpack.md), [esbuild](Esbuild.md) |
 
-- Start with the browser request or trace when a user interaction is slow. Use a framework profiler when evidence points to component updates, and a build tool when the problem is startup, rebuild, or emitted output.
+- For a slow interaction, compare input, response and first useful paint. A late response points toward the request path. If fresh data arrives promptly but old rows persist, inspect state updates and rendering. Use the build tool for startup, rebuild or emitted output issues.
 - For network symptoms, compare an affected client with a known working path. Prefer existing logs, connection checks and approved captures. A port state, successful handshake or single capture point does not prove application health.
 - For production incidents, investigate the cause and return evidence to [deploy](../../deploy/SKILL.md), which owns mitigation and recovery. Use [test](../../test/SKILL.md) when a performance claim needs a separate comparison. Use [preflight](../../preflight/SKILL.md) for setup blockers; a missing tool does not authorize installing it or widening access.
 

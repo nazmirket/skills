@@ -94,6 +94,20 @@ test('default IDs and display names match the plain catalog', async () => {
   assert.deepEqual(lookups, []);
 });
 
+test('default startup leads through execute to every unadvertised specialist', async () => {
+  for (const skillPrefix of ['', 'team']) {
+    const { skills, system } = await host([], { skillPrefix });
+    const execute = skills.get(skillPrefix ? 'team-execute' : 'execute');
+    const [startup] = await system();
+    assert.ok(startup.includes('`' + execute.id + '`'));
+    const routes = new Set([...execute.content.matchAll(/\]\(\.\.\/([a-z-]+)\/SKILL\.md(?:#[^)]+)?\)/g)]
+      .map(match => match[1]));
+    for (const skill of skills.values()) {
+      if (!skill.autoinvoke) assert.ok(routes.has(skill.name), `Missing route to ${skill.id}`);
+    }
+  }
+});
+
 test('discovery changes visibility without removing callable skills', async () => {
   const visible = skills => [...skills.values()].filter(skill => skill.autoinvoke).map(skill => skill.id).sort();
   const defaults = await host();

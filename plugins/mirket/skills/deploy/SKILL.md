@@ -5,7 +5,7 @@ description: "Check CI/CD, rollouts, rollback, service health or incident recove
 
 # deploy
 
-For CI/CD see [delivery pipelines](references/DeliveryPipelines.md) and [stack guides](references/README.md). For incidents or health checks go to [operations](#operate-and-recover).
+For a failing build or promotion rule, start with [delivery pipelines](references/DeliveryPipelines.md). For a specific tool, use its [stack guide](references/README.md). For live symptoms, go to [operations](#operate-and-recover).
 
 ## Establish readiness
 

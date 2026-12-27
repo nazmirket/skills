@@ -1,6 +1,6 @@
 ---
 name: market
-description: "Plan positioning, campaigns, sales copy or conversion measurement."
+description: "Shape brand voice, positioning, campaigns and sales copy or measure acquisition and conversion."
 ---
 
 # market

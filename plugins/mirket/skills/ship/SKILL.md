@@ -1,6 +1,6 @@
 ---
 name: ship
-description: "Assess product strategy, requirements, pricing or launch readiness."
+description: "Assess product strategy, demand, priorities, requirements, pricing, launch readiness or outcomes."
 ---
 
 # ship

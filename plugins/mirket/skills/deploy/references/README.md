@@ -18,7 +18,7 @@ Identify the installed version, execution environment, and tool responsible for 
 Use [Delivery Pipeline Practices](DeliveryPipelines.md) for CI/CD design, throughput, or promotion problems that cut across tools.
 
 - For a container build, start with its builder guide. Open Kubernetes for unresolved questions about cluster workload behavior or rollout. For Argo CD, a sync can succeed before the workload or user path is ready.
-- For an HTTP issue, start with the server or proxy the request actually reaches. Add the managed platform guide when it owns traffic, certificates, or promotion.
+- For an HTTP issue, start with the server or proxy the request actually reaches. If the origin serves the candidate but the public route serves yesterday’s build, compare the same path, host and variant at the [edge](EdgeDelivery.md) before rebuilding. Add the platform guide when it owns traffic, certificates or promotion.
 - When a Prometheus expression is the open question, read Prometheus alone. A recorded Kubernetes readiness result or a Grafana panel that mirrors the same series does not require a guide.
 - Treat provider guides as routers to the actual service and its documented limits. GCS covers object storage; do not assume Cloud Run, GKE, or an unrelated cloud service follows the same model.
 

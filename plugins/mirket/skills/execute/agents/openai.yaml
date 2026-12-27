@@ -1,3 +1,3 @@
 interface:
   display_name: "execute"
-  short_description: "Integrate changes, resolve findings and verify delivery"
+  short_description: "Find guidance, integrate work and verify releases"

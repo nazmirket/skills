@@ -21,8 +21,8 @@ Route by the requested result. Handle known edits, answers and checks directly. 
 | --- | --- |
 | Integrate changes or resolve findings | [execute](../SKILL.md) for [delivery checks](VerifyDelivery.md) and [rechecks](ReviewLoop.md). |
 | Implement a feature, optimize code or explain stack behavior | [code](../../code/SKILL.md) for caller contracts and implementation. |
-| Draft or review a document, product instructions or bug ticket | [author](../../author/SKILL.md) for the reader's next action. |
-| Position an offer, write sales copy or measure conversion | [market](../../market/SKILL.md) for messaging, distribution and measurement. |
+| Write, review or convert documentation, reports or bug tickets | [author](../../author/SKILL.md) for the reader's next action. |
+| Define brand voice, position an offer, write sales copy or measure acquisition | [market](../../market/SKILL.md) for messaging, distribution and conversion. |
 | Create, refine or critique a visual artifact or interface | [design](../../design/SKILL.md) and the applicable guide before visual implementation, layout, styling, interaction, motion or accessibility changes. |
 | Explain or repair an observed failure | [debug](../../debug/SKILL.md) for cause and evidence; repair and replay when requested. |
 | Simplify structure while preserving behavior | [refactor](../../refactor/SKILL.md) for equivalent caller outcomes. |
@@ -37,12 +37,24 @@ Route by the requested result. Handle known edits, answers and checks directly. 
 | Prepare or publish a versioned release | [execute](../SKILL.md) for [artifact identity and distribution](VersionedDistribution.md). |
 | Design CI/CD, deploy, roll back or assess service health | [deploy](../../deploy/SKILL.md) for rollout and [recovery](../../deploy/SKILL.md#operate-and-recover). |
 | Hand off, pause or resume | [brief](../../brief/SKILL.md) for the next action, authority and evidence. |
-| Remove leftovers or check commit scope | [clean](../../clean/SKILL.md) to isolate authorized changes. |
+| Remove leftovers or check commit readiness | [clean](../../clean/SKILL.md) to check affected consumers and isolate authorized changes. |
 
 ## Work across skills
 
-- “Why is export slow?” Trace the delay. “Time this export” calls for a measurement. “Speed it up” needs the baseline, a change at the bottleneck and the same workload with equivalent output.
-- For a broken dialog, diagnose the cause, then apply design and the [interaction check](../../design/references/flows/CollectEvidence.md#check-an-interaction) before editing. One keyboard replay can verify both dismissal and focus return.
+Choose by the decision still open. Stop when the requested result is established.
+
+| Situation | How the request changes the route |
+| --- | --- |
+| An unfamiliar import job | Trace its current rules with `adapt`. Check an external format claim with `search`. Explain a specific rejected file with `debug`. |
+| Replacing a queue | Use `architect` to decide who owns retries, `equip` to compare libraries, or `preflight` to check the selected driver in the runner. |
+| Changing an API | Implement a new contract with `code`. Simplify internals under a fixed contract with `refactor`. Use `audit` to find risks or `test` to prove a particular outcome. |
+| Introducing a trial | Assess eligibility and product readiness with `ship`, explain the offer with `market`, or check setup instructions with `author`. |
+| Releasing an update | Sequence dependencies with `plan`. Verify the assembled candidate with `execute`. Check what users actually receive with `deploy`. Transfer the verified state with `brief`. |
+
+### Combine checks
+
+- “Why is export slow?” [Trace the delay](../../debug/SKILL.md). “Time this export” calls for a [measurement](MeasuredImprovement.md). “Speed it up” needs the baseline, a change at the bottleneck and the same workload with equivalent output.
+- For a broken dialog, diagnose the cause, then apply [design](../../design/SKILL.md) and the [interaction check](../../design/references/flows/CollectEvidence.md#check-an-interaction) before editing. One keyboard replay can verify both dismissal and focus return.
 - For a [prototype](Prototype.md), test the open question. A visual comparison can settle layout without deciding production architecture or authorizing rollout.
 
 ## Authorized hardening

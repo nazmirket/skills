@@ -7,7 +7,7 @@ Begin with one audience, one decision, and where the message lands. Describe wha
 - Put proof near the claim. Keep scope and exclusions clear. For customer proof, distinguish an attributed result from a representative result and confirm permission before publication. Track sources together when claims recur across assets.
 - Read for meaning and rhythm. Cut filler. Check truncation, links, localized text, and tier, date or currency details where the message will appear.
 
-Return usable copy with alternatives only when they represent materially different messages. Leave unsupported claims out or mark what evidence would make them publishable. Pass visual hierarchy to design when the presentation also needs work.
+Return usable copy with alternatives only when they represent materially different messages. Leave unsupported claims out or mark what evidence would make them publishable. Use [design](../../design/SKILL.md) when the visual hierarchy also needs work.
 
 ## Adapt an approved message
 

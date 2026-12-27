@@ -5,7 +5,7 @@ description: "Compare system boundaries, model threats or write an ADR."
 
 # architect
 
-Trace one operation across owners. Compare [alternatives](references/BoundaryDecisions.md) on the constraint that separates them. Test the assumption most likely to reverse the choice. Explain what the chosen design costs and which commitments need approval.
+Trace one operation across owners. If ownership and contracts are settled, use [code](../code/SKILL.md) for implementation or [record the decision](#record-the-decision) when requested. For an open choice, compare [alternatives](references/BoundaryDecisions.md) on the deciding constraint. Test the assumption most likely to reverse the choice. Explain costs and commitments needing approval.
 
 In [diagrams](../design/references/formats/DiagramDesign.md), label consequential reads, writes and transfers with their source. Distinguish observed, proposed and unknown paths.
 

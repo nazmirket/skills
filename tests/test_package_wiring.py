@@ -212,14 +212,16 @@ class PackageWiringTest(unittest.TestCase):
         procedures = {
             "adapt": {"adapt/references/TraceProjectBehavior.md"},
             "architect": {"architect/references/BoundaryDecisions.md"},
-            "audit": {"audit/references/SecurityReview.md", "code/references/EngineeringPractices.md"},
+            "audit": {"audit/references/ReviewCoverage.md", "audit/references/SecurityReview.md", "code/references/EngineeringPractices.md"},
+            "brief": {"adapt/references/TraceProjectBehavior.md"},
+            "clean": {"execute/references/VerifyDelivery.md"},
             "code": {"code/references/ModuleInterfaces.md", "code/references/EngineeringPractices.md"},
             "debug": {"debug/references/FirstDivergence.md", "code/references/EngineeringPractices.md"},
             "deploy": {"deploy/references/operations/HealthAndRecovery.md"},
             "design": {"design/references/flows/CollectEvidence.md", "design/references/flows/Polish.md",
                        "design/references/concepts/InterfaceFinish.md", "design/references/formats/WebDesign.md"},
             "equip": {"equip/references/FitScenarios.md"},
-            "execute": {"execute/references/TaskRouting.md", "execute/references/VerifyDelivery.md", "execute/references/VersionedDistribution.md",
+            "execute": {"execute/references/Routing.md", "execute/references/TaskRouting.md", "execute/references/VerifyDelivery.md", "execute/references/VersionedDistribution.md",
                         "code/references/EngineeringPractices.md"},
             "migrate": {"migrate/references/PreservationAndRecovery.md"},
             "plan": {"plan/references/TestableSlices.md", "execute/references/TaskRouting.md"},
@@ -309,22 +311,17 @@ class PackageWiringTest(unittest.TestCase):
                                         f"Referenced resource missing from marketplace package: {destination}")
                         links[path].add(destination)
 
-        # A valid link between two disconnected guides doesn't make either discoverable.
-        # Execute also hosts shared methods reached from another skill's entry point.
+        # A reader should reach each guide directly or via one local index or procedure.
         for entry_point in sorted(SKILLS.glob("*/SKILL.md")):
             skill = entry_point.parent
-            pending = list(SKILLS.glob("*/SKILL.md")) if skill.name == "execute" else [entry_point]
-            boundary = SKILLS if skill.name == "execute" else skill
-            reached = set()
-            while pending:
-                current = pending.pop()
-                if current not in reached:
-                    reached.add(current)
-                    pending.extend(p for p in links.get(current, ()) if boundary in p.parents)
+            direct = {p for p in links[entry_point] if skill in p.parents}
+            reached = direct.union(*(links.get(p, set()) for p in direct))
             resources = set((skill / "references").rglob("*.md"))
+            self.assertFalse(resources - reached, f"More than two links from {skill.name}: {sorted(resources - reached)}")
             if skill.name == "design":
-                resources.update((skill / "assets/content-stress.json", skill / "scripts/full-page.mjs"))
-            self.assertFalse(resources - reached, f"Unreachable from {skill.name}: {sorted(resources - reached)}")
+                assets = {skill / "assets/content-stress.json", skill / "scripts/full-page.mjs"}
+                linked = reached.union(*(links[p] for p in resources))
+                self.assertFalse(assets - linked, f"Unreachable design assets: {sorted(assets - linked)}")
 
 
 if __name__ == "__main__":

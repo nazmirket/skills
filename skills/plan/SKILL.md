@@ -1,17 +1,17 @@
 ---
 name: plan
-description: "Sequence risky work, coordinate workers or check progress."
+description: "Plan multi-step work, coordinate workers or check dependencies and progress."
 ---
 
 # plan
 
 ## Build the plan
 
-Order [testable slices](references/TestableSlices.md) by dependency. Pair each with an acceptance check. Surface decisions that change scope or authority. Include [recovery](../migrate/SKILL.md), [rollout limits](../deploy/SKILL.md#establish-readiness) or [independent review](../audit/SKILL.md#independent-review) where relevant. Planning alone stays read-only.
+Order [testable slices](references/TestableSlices.md) by dependency. Pair each with an acceptance check. Include [recovery](../migrate/SKILL.md), [rollout limits](../deploy/SKILL.md#establish-readiness) or [independent review](../audit/SKILL.md#independent-review) where relevant. For planning alone, stop before implementation. Continue work already authorized within scope.
 
 ## Save only what needs to last
 
-Use chat unless persistence is requested or needed for coordination. Follow the tracker or [workspace defaults](../execute/references/Workspace.md#numbered-records). Record material decisions, explicit approvals and open checks. Preserve the agreement on resume.
+Use chat unless saving is requested or required. Follow the tracker or [workspace defaults](../execute/references/Workspace.md#numbered-records). Distinguish proposals from approvals. Record open checks and decisions that change scope or authority.
 
 ## Coordinate workers
 

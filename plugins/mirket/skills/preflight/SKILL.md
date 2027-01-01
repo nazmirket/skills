@@ -1,11 +1,11 @@
 ---
 name: preflight
-description: "Check environment readiness, diagnose missing capabilities or verify setup."
+description: "Check runtime readiness and missing capabilities."
 ---
 
 # preflight
 
-[Probe the target environment](references/EnvironmentReadiness.md) with a representative operation. Check effective configuration, runtime and dependencies without exposing secrets. If access is unavailable, state what the records establish and which probe remains open.
+Use the smallest [target environment probe](references/EnvironmentReadiness.md) that exercises the required capability. A successful operation can settle readiness. On failure check effective configuration, runtime and dependencies without exposing secrets. If access is unavailable, state what the records establish and which probe remains open.
 
 ## Use equivalent evidence
 

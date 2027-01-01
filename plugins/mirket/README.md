@@ -28,7 +28,7 @@ claude plugin install mirket@mirket
 opencode plugin add github:nazmirket/skills
 ```
 
-OpenCode uses plain IDs such as `design` and `audit`. All 20 skills remain callable; 11 appear in the model’s default list. See the [OpenCode setup and design enforcement options](https://skills.mirket.dev/docs/#configure-mirket-in-opencode).
+OpenCode lists all 20 skills by default, with plain IDs such as `design` and `audit`. See the [OpenCode setup and design enforcement options](https://skills.mirket.dev/docs/#configure-mirket-in-opencode).
 
 Start a fresh session after installing. If your agent asks you to trust hooks, [review what they do](https://github.com/nazmirket/skills/blob/main/CONTRIBUTING.md#lifecycle-hooks) first. For Cursor, GitHub Copilot, and other hosts, see the [skills-only installation guide](https://skills.mirket.dev/docs/other-agents/).
 

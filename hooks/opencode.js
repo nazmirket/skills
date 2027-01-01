@@ -7,16 +7,13 @@ const designDirectory = join(skillsDirectory, "design");
 const designReferences = join(designDirectory, "references");
 const instructionsPath = fileURLToPath(new URL("../instructions/AGENTS.md", import.meta.url));
 
-// Every advertised description is sent on each model step. Other skills remain callable by ID.
-const defaultSkills = ["architect", "audit", "debug", "deploy", "design", "execute", "market", "migrate", "search", "ship", "test"];
-
 function validDesignPath(path) {
   return typeof path === "string" && path.trim() && !isAbsolute(path) &&
     !path.split(/[\\/]/).includes("..") && resolve("/", path) !== resolve("/");
 }
 
 function readOptions({
-  skillPrefix = "", advertise = defaultSkills, instructions = true, rootDelegation = false, designPaths = [],
+  skillPrefix = "", advertise = "all", instructions = true, rootDelegation = false, designPaths = [],
 } = {}) {
   if (typeof skillPrefix !== "string" || (skillPrefix !== "" && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(skillPrefix))) {
     throw new Error("Mirket option skillPrefix must be empty or lowercase kebab-case.");
@@ -94,21 +91,97 @@ async function editsDesignPath(resources, directory, roots) {
 // Later transforms can replace an ID after our registration callback runs.
 async function registeredSkills(skill) {
   try {
-    return (await skill.list()).data;
+    return new Map((await skill.list()).data.map(entry => [entry.id, entry]));
   } catch {
     return undefined;
   }
 }
 
 function routeProblem(entries, id, slug) {
-  const selected = entries?.find(entry => entry.id === id);
+  const selected = entries?.get(id);
   if (!selected) return `Packaged skill ${id} unavailable. Check the active skill registry.`;
   if (selected.path !== join(skillsDirectory, slug, "SKILL.md")) {
     return `Another skill uses ${id}. Choose an unused Mirket skillPrefix.`;
   }
 }
 
-function contextHook(skill, skillID, guidance, { designPaths, rootDelegation }) {
+// Only shorten exact Mirket rows in the host's own inventory. The registry alone
+// cannot tell which skills this agent is allowed to see.
+function compactInventory(system, entries, catalog) {
+  for (const part of system) {
+    const sources = part.metadata?.experimental?.instructions;
+    if (part.type !== "text" || !Array.isArray(sources)) continue;
+    const source = sources.find(item => item.key === "core/skill-guidance")?.text;
+    if (typeof source !== "string" || typeof part.text !== "string") continue;
+    const inventory = /<available_skills>\n([\s\S]*?)<\/available_skills>/.exec(source)?.[1];
+    if (!inventory) continue;
+    const visible = new Set();
+    for (const match of inventory.matchAll(/<id>([^<\n]+)<\/id>/g)) visible.add(match[1]);
+    if (!visible.size) continue;
+    // A previous formatter may already have shortened the generated inventory.
+    if (!part.text.includes(source) || part.text.indexOf(source) !== part.text.lastIndexOf(source)) return visible;
+    const compact = inventory.replace(/^  <skill>\n    <id>([a-z0-9-]+)<\/id>\n    <name>([^<\n]+)<\/name>\n    <description>([^<\n]+)<\/description>\n  <\/skill>$/gm,
+      (row, id, name, description) => {
+        const own = catalog.get(name);
+        if (own?.id !== id || own.description !== description || entries?.get(id)?.path !== own.path) return row;
+        return `${id}${id === name ? "" : ` (${name})`}: ${description}`;
+      });
+    if (compact !== inventory) part.text = part.text.replace(source, () => source.replace(inventory, () => compact));
+    return visible;
+  }
+}
+
+function sampledFiles(footer, base) {
+  const native = "Relative paths in this skill (e.g., scripts/, reference/) are relative to this base directory.\nNote: file list is sampled.\n\n<skill_files>\n";
+  const end = "\n</skill_files>\n</skill_content>";
+  if (/^Sampled files \(relative to base\):\n(?:\.\/[^<>\n]+\n)+<\/skill_content>$/.test(footer)) return footer;
+  if (!footer.startsWith(native) || !footer.endsWith(end)) return;
+  const files = footer.slice(native.length, -end.length).split("\n");
+  const prefix = `<file>${base}${sep}`;
+  if (!files.every(line => line.startsWith(prefix) && /^<file>[^<>]+<\/file>$/.test(line))) return;
+  const paths = files.map(line => `.${sep}${line.slice(prefix.length, -"</file>".length)}`);
+  return `Sampled files (relative to base):\n${paths.join("\n")}\n</skill_content>`;
+}
+
+function compactResults(messages, catalog, route) {
+  const previous = new Map();
+  for (const message of messages) {
+    if (message.role !== "tool" || !Array.isArray(message.content)) continue;
+    for (const part of message.content) {
+      if (part.type !== "tool-result" || part.name !== "skill" || part.result?.type !== "text") continue;
+      const text = part.result.value;
+      if (typeof text !== "string") continue;
+      const name = /^<skill_content name="([a-z0-9-]+)">\n/.exec(text)?.[1];
+      const own = catalog.get(name);
+      if (!own) continue;
+      const { base, header, body, directory, prefix } = own;
+      if (!text.startsWith(prefix)) continue;
+      if (previous.get(name) === text) {
+        part.result.value = `Identical ${name} skill above.`;
+        continue;
+      }
+      const footer = sampledFiles(text.slice(prefix.length), base);
+      if (!footer) continue;
+      previous.set(name, text);
+      const routed = body.replace(/\[([^\]\n]+)\]\(\.\.\/([a-z-]+)\/SKILL\.md(#[^)]+)?\)/g,
+        (_, label, slug, section = "") => {
+          const id = route(slug);
+          if (!id) return `${label} (skill unavailable)`;
+          return `${label === slug ? "" : label + " "}\`${id}\`${section}`;
+        });
+      part.result.value = header + routed + directory + footer;
+    }
+  }
+}
+
+function contextHook(skill, skillID, guidance, skills, { designPaths, rootDelegation }) {
+  const catalog = new Map(skills.map(entry => {
+    const base = dirname(entry.path);
+    const header = `<skill_content name="${entry.name}">\n# Skill: ${entry.name}\n\n`;
+    const body = entry.content.trimEnd();
+    const directory = `\n\nBase directory for this skill: ${base}\n`;
+    return [entry.name, { ...entry, base, header, body, directory, prefix: header + body + directory }];
+  }));
   const template = guidance.trim();
   const rules = [];
   if (designPaths.length) rules.push(
@@ -118,12 +191,22 @@ function contextHook(skill, skillID, guidance, { designPaths, rootDelegation }) 
   if (rootDelegation) rules.push("Only the root can delegate. Children report results and blockers to the root.");
   const suffix = rules.length ? `\n\n${rules.join("\n\n")}` : "";
 
-  return async ({ system }) => {
-    const entries = await registeredSkills(skill);
+  return async ({ system, messages = [], tools }) => {
+    const enabled = !tools || !!tools.skill;
+    const entries = enabled ? await registeredSkills(skill) : undefined;
+    const visible = enabled ? compactInventory(system, entries, catalog) : undefined;
+    const problemFor = (slug) => {
+      const id = skillID(slug);
+      if (!enabled) return "Skill tool unavailable.";
+      const problem = routeProblem(entries, id, slug);
+      if (problem) return problem;
+      if (visible && entries.get(id).autoinvoke && !visible.has(id)) return "Skill hidden for this agent.";
+    };
+    compactResults(messages, catalog, slug => problemFor(slug) ? undefined : skillID(slug));
     const text = template.replace(/`skills\/(execute|design)\/SKILL\.md`/g, (_, slug) => {
       const id = skillID(slug);
-      const problem = routeProblem(entries, id, slug);
-      return problem ? `the packaged ${slug} skill only if available (${problem})` : `\`${id}\``;
+      const problem = problemFor(slug);
+      return problem ? `the packaged ${slug} skill (${problem} Hold work requiring it.)` : `\`${id}\``;
     }) + suffix;
     if (!system.some(part => part.type === "text" && part.text === text)) {
       system.push({ type: "text", text });
@@ -149,7 +232,9 @@ async function designEditDenial({ session, location, skill }, sessionID, designI
       if (name === "skill" && state.input?.id === designID && state.metadata?.directory === designDirectory) loaded = true;
       if (!guide && name === "read" && typeof state.input?.path === "string") {
         const path = resolve(location.directory, state.input.path);
-        if (path.startsWith(designReferences + sep) && path.endsWith(".md") && basename(path) !== "README.md") {
+        // A successful range read can contain just the heading or no file lines.
+        if (path.startsWith(designReferences + sep) && path.endsWith(".md") && basename(path) !== "README.md" &&
+            Array.isArray(state.content) && state.content.some(part => part.type === "text" && /^\d+:[ \t]*[^\s#]/m.test(part.text))) {
           guide = await stat(path).then(file => file.isFile(), () => false);
         }
       }
@@ -158,7 +243,7 @@ async function designEditDenial({ session, location, skill }, sessionID, designI
   }
   if (!loaded) return routeProblem(await registeredSkills(skill), designID, "design") ??
     `Load the packaged \`${designID}\` with the skill tool before editing this design path.`;
-  return "Use the read tool to open the applicable packaged design guide before editing this path. A reference index alone does not count.";
+  return "Use the read tool to open the applicable packaged design guide before editing this path. Include the relevant guidance; an index or heading alone does not count.";
 }
 
 export default {
@@ -181,7 +266,7 @@ export default {
     });
 
     if (instructions) {
-      await session.hook("context", contextHook(skill, skillID, guidance, options));
+      await session.hook("context", contextHook(skill, skillID, guidance, catalog, options));
     }
 
     if (rootDelegation || designPaths.length) {

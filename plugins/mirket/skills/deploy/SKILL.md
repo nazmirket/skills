@@ -1,6 +1,6 @@
 ---
 name: deploy
-description: "Check CI/CD, rollouts, rollback, service health or incident recovery."
+description: "CI/CD, rollouts, service health and recovery."
 ---
 
 # deploy
@@ -17,7 +17,7 @@ Check changed dependencies, capacity, access and monitoring. Define stop thresho
 
 Promote the tested artifact. For rebuilds, verify inputs and behavior before traffic. Record the operation ID. Reconcile uncertain outcomes with served state before retrying.
 
-Verify served identity and consumer paths. Compare health with baseline throughout the requested window. Report activation and observed behavior separately. At a stop threshold halt exposure and verify authorized rollback or forward repair. Escalate if recovery risks data loss or exceeds authority.
+Verify served identity and consumer paths. Confirm traffic reached the changed version before interpreting error rates. Compare health with baseline throughout the requested window. Report activation and observed behavior separately. At a stop threshold halt exposure and verify authorized rollback or forward repair. Escalate if recovery risks data loss or exceeds authority.
 
 ## Operate and recover
 

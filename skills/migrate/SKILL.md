@@ -1,6 +1,6 @@
 ---
 name: migrate
-description: "Plan, rehearse or run schema changes, backfills and data migrations."
+description: "Schema changes, backfills and data migrations."
 ---
 
 # migrate
@@ -15,4 +15,4 @@ description: "Plan, rehearse or run schema changes, backfills and data migration
 
 1. Reuse rehearsal evidence matching the transformation, source contract and failure conditions. Test remaining risks on representative sanitized copies. Preview where feasible. Demonstrate restoration or forward repair against the contract before changing the target.
 2. Validate inputs and conflicts before writing. Before irreversible steps, verify actual recovery inputs cover required state and accepted writes. Transform deterministically. Record checkpoints without sensitive data and reconcile them with current state before retrying. Halt affected work on invariant failure or uncertain effects.
-3. Reconcile results against independent expectations. Exercise normal consumers when acceptance depends on them. Report deviations, exclusions, failures, remaining consumers, recovery options and open criteria. Keep [recovery evidence](../execute/references/Workspace.md) through the agreed interval. Retire legacy state only with authority after its last consumer leaves and recovery and retention criteria pass.
+3. Reconcile results against independent expectations. Equal row counts can hide a missing key and a duplicate. Compare identities and meaningful values. Exercise normal consumers when acceptance depends on them. Report deviations, exclusions, failures, remaining consumers, recovery options and open criteria. Keep [recovery evidence](../execute/references/Workspace.md) through the agreed interval. Retire legacy state only with authority after its last consumer leaves and recovery and retention criteria pass.

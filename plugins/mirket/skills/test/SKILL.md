@@ -1,6 +1,6 @@
 ---
 name: test
-description: "Design regression checks, interpret failures or benchmark performance."
+description: "Regression tests, coverage and benchmarks."
 ---
 
 # test
@@ -15,4 +15,4 @@ Run known checks directly. Reuse evidence matching the revision, inputs and envi
 
 ## Run and report
 
-A passing retry leaves the original failure unexplained. Preserve both outcomes and [investigate](../debug/SKILL.md) within scope. Report reproducible discrepancies and unverified criteria.
+Check exit status, selected cases, skips and the expected effect. Zero matching tests leave the claim open. Run affected checks first, then required gates on the final candidate. A passing retry leaves the original failure unexplained. Keep both outcomes and [investigate](../debug/SKILL.md) within scope. Report discrepancies and unverified criteria.

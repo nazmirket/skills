@@ -1,11 +1,11 @@
 ---
 name: author
-description: "Write, review or convert documentation, reports, product copy and bug tickets."
+description: "Write or review docs, reports, copy and bug tickets."
 ---
 
 # author
 
-Write for the reader’s next decision. Lead with the answer or first action. Give prerequisites before each step and show how to recognize success. Preserve commitments and qualify uncertainty.
+Write for the reader’s next decision. Lead with the answer or first action. Give prerequisites before each step and show how to recognize success. Preserve commitments and qualify uncertainty. Omit internal work notes. For exact outputs, return only the requested format.
 
 Check links, calculations and instructions in the delivered format. For a quickstart, safely try the documented command from the stated directory with only the listed prerequisites. Compare actual and promised output. Flag untried steps.
 

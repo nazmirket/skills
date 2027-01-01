@@ -61,9 +61,10 @@ async function host(entries = [], options, location = { directory: '/project/nes
       hook: (name, fn) => { assert.equal(name, 'context'); contextHooks.push(fn); },
     },
   });
-  async function system(sessionID = 'root', previous = []) {
+  async function system(sessionID = 'root', previous = [], messages = [], tools = { skill: {} }) {
     const ambient = { type: 'text', text: 'Existing project instructions' };
-    const event = { sessionID, system: [ambient, ...previous.map(text => ({ type: 'text', text }))] };
+    const event = { sessionID, tools, messages, system: [ambient, ...previous.map(part =>
+      typeof part === 'string' ? { type: 'text', text: part } : part)] };
     for (const hook of contextHooks) await hook(event);
     assert.equal(event.system[0], ambient);
     return event.system.slice(1).map(part => part.text);
@@ -94,26 +95,134 @@ test('default IDs and display names match the plain catalog', async () => {
   assert.deepEqual(lookups, []);
 });
 
-test('default startup leads through execute to every unadvertised specialist', async () => {
+const previousList = ['architect', 'audit', 'debug', 'deploy', 'design', 'execute', 'market', 'migrate', 'search', 'ship', 'test'];
+
+test('execute still leads to the other specialists with the previous discovery list', async () => {
   for (const skillPrefix of ['', 'team']) {
-    const { skills, system } = await host([], { skillPrefix });
+    const { skills, system } = await host([], { skillPrefix, advertise: previousList });
     const execute = skills.get(skillPrefix ? 'team-execute' : 'execute');
     const [startup] = await system();
     assert.ok(startup.includes('`' + execute.id + '`'));
     const routes = new Set([...execute.content.matchAll(/\]\(\.\.\/([a-z-]+)\/SKILL\.md(?:#[^)]+)?\)/g)]
       .map(match => match[1]));
     for (const skill of skills.values()) {
-      if (!skill.autoinvoke) assert.ok(routes.has(skill.name), `Missing route to ${skill.id}`);
+      if (skill.autoinvoke) continue;
+      assert.ok(routes.has(skill.name), `Missing route to ${skill.id}`);
     }
   }
+});
+
+function inventory(entries) {
+  const rows = entries.map(({ id, name, description }) =>
+    `  <skill>\n    <id>${id}</id>\n    <name>${name}</name>\n    <description>${description}</description>\n  </skill>\n`);
+  const text = `Load a matching skill.\n<available_skills>\n${rows.join('')}</available_skills>`;
+  const instructions = [{ key: 'core/skill-guidance', text }];
+  return { type: 'text', text: `before\n${text}\nafter`, metadata: { experimental: { instructions } } };
+}
+
+test('all twenty direct routes fit inside the previous eleven native rows', async () => {
+  const { skills, system } = await host();
+  const part = inventory([...skills.values()]);
+  const [text] = await system('root', [part]);
+  for (const { id, description } of skills.values()) {
+    assert.ok(text.includes(`\n${id}: ${description}\n`));
+  }
+  assert.ok(text.length < inventory(previousList.map(id => skills.get(id))).text.length);
+  assert.match(text, /^before\nLoad a matching skill\./);
+  assert.ok(text.endsWith('</available_skills>\nafter'));
+  assert.equal((await system('root', [part]))[0], text);
+});
+
+test('compaction respects filtering, foreign skills, project instructions and unknown layouts', async () => {
+  const { skills, system } = await host([], { skillPrefix: 'team' });
+  const plan = skills.get('team-plan');
+  const source = () => inventory([...skills.values()].filter(s => s.id !== 'team-design' && s.id !== 'team-code'));
+  const project = source().text;
+  const other = source();
+  other.text = other.text.replace('<id>', '<newField>keep</newField><id>');
+  const original = other.text;
+  skills.set(plan.id, { ...plan, path: '/other/plan/SKILL.md' });
+  const own = nativeResult(skills.get('team-execute'));
+  const [text, untouched, instructions] = await system('root', [source(), project], [{ role: 'tool', content: [own] }]);
+  assert.match(text, /team-preflight \(preflight\):/);
+  assert.match(text, /<id>team-plan<\/id>/);
+  assert.equal(untouched, project);
+  assert.doesNotMatch(text + instructions + own.result.value, /team-design|team-code/);
+  assert.doesNotMatch(own.result.value, /team-plan/);
+  assert.equal((await system('root', [other]))[0], original);
+  const [unavailable] = await system('root', [], [], {});
+  assert.doesNotMatch(unavailable, /`team-execute`|`team-design`/);
+  assert.match(unavailable, /Skill tool unavailable\. Hold work requiring it/);
+  skills.set(plan.id, plan);
+  assert.match((await system('root', [source()]))[0], /team-plan \(plan\):/);
+});
+
+test('a prior formatter keeps its inventory and the original permission filter still governs routes', async () => {
+  const { skills, system } = await host([], { skillPrefix: 'team' });
+  const part = inventory([skills.get('team-execute'), skills.get('team-code')]);
+  const compact = '<available_skills>\nteam-code: Implement\nteam-execute: Route\n</available_skills>';
+  part.text = compact;
+  const result = nativeResult(skills.get('team-execute'));
+  result.result.value = result.result.value.replace(/Relative paths[\s\S]*?<\/skill_files>/,
+    'Sampled files (relative to base):\n./agents/openai.yaml');
+  const [text, guidance] = await system('root', [part], [{ role: 'tool', content: [result] }]);
+  assert.equal(text, compact);
+  assert.match(result.result.value, /`team-code`/);
+  assert.doesNotMatch(result.result.value + guidance, /team-author|team-design/);
+});
+
+function nativeResult(entry, base = join(entry.path, '..')) {
+  const value = `<skill_content name="${entry.name}">\n# Skill: ${entry.name}\n\n${entry.content.trimEnd()}\n\n` +
+    `Base directory for this skill: ${base}\nRelative paths in this skill (e.g., scripts/, reference/) are relative to this base directory.\n` +
+    `Note: file list is sampled.\n\n<skill_files>\n<file>${base}/agents/openai.yaml</file>\n</skill_files>\n</skill_content>`;
+  return { type: 'tool-result', name: 'skill', result: { type: 'text', value } };
+}
+
+test('only exact packaged results get compact paths and registry-checked specialist IDs', async () => {
+  const { skills, system } = await host([], { skillPrefix: 'team' });
+  const entry = skills.get('team-execute');
+  const own = nativeResult(entry);
+  const other = nativeResult(entry, '/project/execute');
+  const changed = nativeResult(entry);
+  changed.result.value = changed.result.value.replace('## Find', '## Custom');
+  const future = nativeResult(entry);
+  future.result.value = future.result.value.replace('</skill_files>', '<extra>preserve</extra>\n</skill_files>');
+  const rest = [other, changed, future, { ...nativeResult(entry), name: 'read' }];
+  const original = structuredClone(rest);
+  const messages = [{ role: 'tool', content: [own, ...rest] }];
+  skills.delete('team-code');
+  await system('root', [], messages);
+  const { value } = own.result;
+  assert.match(value, /`team-refactor`/);
+  assert.doesNotMatch(value, /`team-code`|\.\.\/code\/SKILL.md/);
+  assert.match(value, /references\/TaskRouting.md/);
+  assert.ok(value.includes(`Base directory for this skill: ${join(entry.path, '..')}`));
+  assert.match(value, /\.\/agents\/openai.yaml/);
+  assert.ok(value.length < nativeResult(entry).result.value.length);
+  await system('root', [], messages);
+  assert.equal(own.result.value, value);
+  assert.deepEqual(rest, original);
+});
+
+test('duplicate skill results collapse only within the current request and only with identical evidence', async () => {
+  const { skills, system } = await host();
+  const result = () => nativeResult(skills.get('design'));
+  const changed = result();
+  changed.result.value = changed.result.value.replace('agents/openai.yaml', 'references/formats/WebDesign.md');
+  const content = [result(), result(), changed];
+  await system('root', [], [{ role: 'tool', content }]);
+  assert.match(content[0].result.value, /# design/);
+  assert.match(content[1].result.value, /Identical design/);
+  assert.match(content[2].result.value, /\.\/references\/formats\/WebDesign.md/);
+  const fresh = result();
+  await system('root', [], [{ role: 'tool', content: [fresh] }]);
+  assert.equal(fresh.result.value, content[0].result.value);
 });
 
 test('discovery changes visibility without removing callable skills', async () => {
   const visible = skills => [...skills.values()].filter(skill => skill.autoinvoke).map(skill => skill.id).sort();
   const defaults = await host();
-  assert.deepEqual(visible(defaults.skills), [
-    'architect', 'audit', 'debug', 'deploy', 'design', 'execute', 'market', 'migrate', 'search', 'ship', 'test',
-  ]);
+  assert.deepEqual(visible(defaults.skills), catalog);
   assert.deepEqual(visible((await host([], { advertise: 'all' })).skills), catalog);
   const custom = await host([], { skillPrefix: 'team', advertise: ['plan', 'code'] });
   assert.equal(custom.skills.get('team-plan').name, 'plan');
@@ -227,13 +336,16 @@ test('configured design paths require packaged design and a guide read in the wr
   const skillLoad = ({ id = 'team-design', directory = designDirectory, status = 'completed' } = {}) =>
     ({ type: 'tool', name: 'skill', state: { status, input: { id }, metadata: { directory } } });
   const guide = `${designDirectory}/references/formats/WebDesign.md`;
-  const read = (path, status = 'completed') => ({ type: 'tool', name: 'read', state: { status, input: { path } } });
+  const read = (path, status = 'completed', text = '3: For an existing interface, start from the running surface.') =>
+    ({ type: 'tool', name: 'read', state: { status, input: { path }, content: [{ type: 'text', text }] } });
   const setTranscript = (...content) => transcripts.set('root', [{ type: 'assistant', content }]);
   for (const load of [{ id: 'design' }, { directory: '/project/skills/design' }, { status: 'error' }]) {
     setTranscript(skillLoad(load), read(guide));
     assert.equal((await decision('root', 'edit', 'ask', resources)).effect, 'deny');
   }
   for (const unsuccessfulRead of [read(guide, 'error'), read(`${designDirectory}/references/formats/README.md`),
+    read(guide, 'completed', 'Read file WebDesign.md, lines 1-2\n1: # Web design\n2: \n[Output truncated]'),
+    read(guide, 'completed', ''),
     read(`${designDirectory}/references/`), read(`${designDirectory}/references/missing.md`),
     read('/project/skills/design/references/formats/WebDesign.md')]) {
     setTranscript(skillLoad(), unsuccessfulRead);

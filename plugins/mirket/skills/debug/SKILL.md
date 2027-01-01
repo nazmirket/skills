@@ -1,6 +1,6 @@
 ---
 name: debug
-description: "Isolate a failure and verify the repair."
+description: "Diagnose failures and verify fixes."
 ---
 
 # debug
@@ -9,7 +9,7 @@ description: "Isolate a failure and verify the repair."
 
 Reuse a reliable reproduction. If the cause is unclear, [trace the first divergence](references/FirstDivergence.md) and choose a probe that separates likely causes. For stale UI, compare the response with the render. Check [diagnostic tool semantics](references/README.md) when they affect interpretation.
 
-When resuming, keep ruled-out causes with the observations that excluded them. Revisit one only if its premise changed. Continue from the last confirmed event; if blocked, name the missing observation. A nearby defect alone cannot explain the report.
+Keep ruled-out causes with the evidence that excluded them. If a probe fails to distinguish causes, change the probe. After repeated misses, recheck the input, environment and last confirmed event before another edit. On resume, revisit only changed premises. If blocked, name the missing observation.
 
 ## Fix and verify
 

@@ -1,6 +1,8 @@
 # Find guidance for the work
 
-Route by the requested result. Handle known edits, answers and checks directly. When several rows fit, start with the one that resolves the uncertainty blocking progress. Add guidance for a distinct decision or requirement. Reuse evidence across skills.
+Choose by the requested result. Follow explicit requests and required gates first. Handle known edits, answers and checks directly. Start with the decision blocking progress. Consult one matching section; links are alternatives unless required. Reuse evidence across skills.
+
+For example, “draft a ticket for this failed import” ends with a ticket. “Fix it” requires diagnosis and replay. If the user then requests the repair, reuse the ticket's reproduction after checking that the input and version still match. If a skill is denied, respect the restriction. Continue independent work and flag any unmet requirement.
 
 ## Understand and decide
 

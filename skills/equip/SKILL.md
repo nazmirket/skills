@@ -1,11 +1,11 @@
 ---
 name: equip
-description: "Choose tools, dependencies or formats, assess switching costs or plan a pilot."
+description: "Choose tools, dependencies or formats."
 ---
 
 # equip
 
-[Compare fit](references/FitScenarios.md#compare-fit) against the existing approach on a representative workload. Include migration, compatibility, upkeep and rollback costs. Ask before replacing a required tool or changing cost, access or sharing commitments.
+Reject options that fail a hard requirement before spending time on a pilot. [Compare fit](references/FitScenarios.md#compare-fit) against the existing approach on a representative workload. Include migration, compatibility, upkeep and rollback costs. Ask before replacing a required tool or changing cost, access or sharing commitments.
 
 ## Recommend the next step
 

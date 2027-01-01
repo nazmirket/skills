@@ -1,6 +1,6 @@
 ---
 name: brief
-description: "Prepare or refresh a handoff, pause work or resume a task."
+description: "Hand off, pause or resume work."
 ---
 
 # brief
@@ -13,4 +13,4 @@ Save only when requested or required. Use the designated location or a [numbered
 
 ## Pause or resume
 
-On pause, start no new work. Stop task-owned workers where safe and supported. Report running operations and a resume point in chat, then wait. Before resuming, verify task identity, state and authority.
+On pause, start no new work. Stop task-owned workers where safe and supported. Report running operations and a resume point in chat, then wait. Before resuming, verify task identity, state and authority. Reconcile in-flight writes and continue from the first unmet check.

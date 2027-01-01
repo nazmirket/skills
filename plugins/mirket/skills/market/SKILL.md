@@ -1,11 +1,11 @@
 ---
 name: market
-description: "Shape brand voice, positioning, campaigns and sales copy or measure acquisition and conversion."
+description: "Brand, positioning, campaigns, sales copy and conversion."
 ---
 
 # market
 
-Match the audience, promise and next action to evidence for the offer.
+Match the audience, promise and next action to evidence for the offer. Check every claim against the terms the audience will actually receive, including exclusions and rollout limits.
 
 | Requested result | First guide |
 | --- | --- |

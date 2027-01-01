@@ -1,11 +1,11 @@
 ---
 name: architect
-description: "Compare system boundaries, model threats or write an ADR."
+description: "System boundaries, threat models and ADRs."
 ---
 
 # architect
 
-Trace one operation across owners. If ownership and contracts are settled, use [code](../code/SKILL.md) for implementation or [record the decision](#record-the-decision) when requested. For an open choice, compare [alternatives](references/BoundaryDecisions.md) on the deciding constraint. Test the assumption most likely to reverse the choice. Explain costs and commitments needing approval.
+Trace one operation across owners. If ownership and contracts are settled, use [code](../code/SKILL.md) for implementation or [record the decision](#record-the-decision) when requested. For an open choice, compare [alternatives](references/BoundaryDecisions.md) against the current approach on the deciding constraint. Test the assumption most likely to reverse the choice. Explain costs and commitments needing approval.
 
 In [diagrams](../design/references/formats/DiagramDesign.md), label consequential reads, writes and transfers with their source. Distinguish observed, proposed and unknown paths.
 

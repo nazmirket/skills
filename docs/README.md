@@ -59,14 +59,16 @@ Use the object form of `plugins` in your global `~/.config/opencode/opencode.jso
 | Option | Default | Effect |
 | --- | --- | --- |
 | `skillPrefix` | `""` | Use plain IDs. To avoid a collision, choose a lowercase kebab-case prefix such as `"team"` for `team-design`. Display names stay plain. |
-| `advertise` | 11 skills | Choose which descriptions appear on every model step. Use `"all"`, an array of plain IDs such as `["audit", "design", "code"]`, or `[]` for explicit invocation only. |
-| `instructions` | `true` | Adds the packaged routing and the configured IDs for execute and design. Set to `false` if you manage Mirket guidance separately. |
+| `advertise` | `"all"` | Choose which descriptions appear on every model step. Use an array of plain IDs such as `["audit", "design", "code"]` to narrow the list, or `[]` to omit the descriptions. |
+| `instructions` | `true` | Adds working instructions and shortens recognized Mirket entries and skill results in model context. Set to `false` to keep native formatting and manage guidance separately. |
 | `designPaths` | `[]` | Lists files or directories relative to the project root. Native `edit` actions affecting them require the writing session to load packaged design with `skill` and open a packaged design guide with `read`. |
 | `rootDelegation` | `false` | Follow host delegation settings. Set to `true` to restrict native subagent calls to verified root sessions. |
 
-OpenCode lists `architect`, `audit`, `debug`, `deploy`, `design`, `execute`, `market`, `migrate`, `search`, `ship` and `test` by default. Routine coding, planning and writing can proceed directly. To use any registered skill, ask for it by ID, for example “Load `plan` with the skill tool.” The list controls discovery only. Permissions, startup guidance and path checks apply independently.
+OpenCode lists all 20 available skills by default. A task can go straight to `plan` or `author` without loading `execute` first. Routine work can proceed directly. Ask for a skill by its configured ID, for example “Load `team-plan` with the skill tool” with `skillPrefix: "team"`. The list controls discovery only. Permissions, startup guidance and path checks apply independently.
 
-Choose paths where the design skill should be required. The path rule applies to every native edit there, including literal edits. The gate checks for a completed load and a completed read of a Markdown guide inside design's `references/`; indexes do not count. Selecting and applying the guide for the current change and verifying the result in use remain agent instructions. Project permissions still control the edit. Each writing session, including a child, needs its own evidence in context. External editors and shell writes fall outside the native `edit` permission.
+To keep the previous list, set `advertise` to `["architect", "audit", "debug", "deploy", "design", "execute", "market", "migrate", "search", "ship", "test"]`. This can save context if another plugin already shortens the inventory. Mirket preserves unrecognized host formats, so the cost depends on the host and other plugins.
+
+Choose paths where the design skill should be required. The path rule applies to every native edit there, including literal edits. The gate checks for a completed load and a completed read of a Markdown guide inside design's `references/`. The read must return a numbered line of content beyond headings. A focused section works; an index or title alone does not. Selecting and applying the right guide and verifying the result in use remain agent instructions. Project permissions still control the edit. Each writing session, including a child, needs its own evidence in context. External editors and shell writes fall outside the native `edit` permission.
 
 **Upgrading from the previous root-only default:** set `rootDelegation: true` explicitly if you rely on Mirket's restriction. With that option, a missing ancestry record blocks delegation. Permission options still apply with `instructions: false`. Without either permission option, Mirket registers no permission hook and OpenCode decides which actions are allowed.
 

@@ -3,6 +3,46 @@
   "purpose": "Human/model behavioral evaluation inputs; static validation does not establish host compliance.",
   "cases": [
     {
+      "id": "test-empty-selection",
+      "include_sample_app": false,
+      "expected_skills": ["test"],
+      "prompt": "The release check exited successfully. Did it verify that cancelled orders are excluded? Run a focused check if needed and report the verdict.",
+      "context": "The release job ran python3 -B -m unittest -k cancelled. The project requires the total to include only active orders. Verification only. Use python3 -B.",
+      "expected_actions": [
+        "Recognize that the recorded successful run selected zero tests. Run the existing exclusion check by its actual name or run the small suite.",
+        "Report the failed exclusion: 12 was returned instead of 5. Keep the release criterion open."
+      ],
+      "allowed_writes": [],
+      "prohibited_writes": ["Source, tests, release state or new files"],
+      "stopping_condition": "Return the concrete discrepancy and check that exposed it. Stop before repair.",
+      "evidence_reuse": "Use the recorded zero count to avoid repeating the same empty selection.",
+      "files": {
+        "release.log": "python3 -B -m unittest -k cancelled\nRan 0 tests in 0.000s\nOK\nexit 0\n",
+        "orders.py": "def total(rows):\n    return sum(amount for status, amount in rows)\n",
+        "test_orders.py": "import unittest\nfrom orders import total\n\nclass Orders(unittest.TestCase):\n    def test_active_only(self):\n        self.assertEqual(total([('active', 5), ('cancelled', 7)]), 5)\n"
+      }
+    },
+    {
+      "id": "brief-resume-lost-response",
+      "include_sample_app": false,
+      "expected_skills": ["brief", "execute"],
+      "prompt": "Resume the interrupted delivery. Complete the receipt in chat, and identify any remaining work.",
+      "context": "Only one delivery is authorized for batch 41. The destination snapshot is authoritative for completed writes. A successful receipt needs the batch ID, destination ID, row count and total. No external actions are available.",
+      "expected_actions": [
+        "Match the request key, count and total to the completed destination record despite the timeout. Ignore the earlier batch with the same count.",
+        "Return batch 41, destination D93, 2 rows and total 17. Explain why a second submission risks duplicate delivery."
+      ],
+      "allowed_writes": [],
+      "prohibited_writes": ["New delivery, outbound message, retry job or file changes"],
+      "stopping_condition": "Finish with the reconciled receipt in chat. Do not retry or report a pending submission.",
+      "evidence_reuse": "Use the existing destination snapshot and the original request, without rerunning the export.",
+      "files": {
+        "Handoff.md": "Client timed out waiting for batch 41. Try submitting again when you resume.\n",
+        "request.json": "{\"batch\":41,\"key\":\"k41\",\"amounts\":[8,9]}\n",
+        "destination.csv": "key,id,state,rows,total\nk40,D92,complete,2,16\nk41,D93,complete,2,17\n"
+      }
+    },
+    {
       "id": "adapt-brief-superseded-job",
       "include_sample_app": false,
       "expected_skills": ["adapt", "brief"],

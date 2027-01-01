@@ -1,11 +1,11 @@
 ---
 name: code
-description: "Implement features, explain stack behavior, design APIs and CLIs or tune performance."
+description: "Implement features, APIs and CLIs; explain or optimize stack behavior."
 ---
 
 # code
 
-Answer self-contained language questions directly. For changes, trace one caller and preserve unrelated outputs, errors and side effects. When uncertain, prove one path through the real boundary before extending it.
+Answer self-contained questions directly. For changes, trace a caller and identify the expected result. Prove a risky assumption on one path before extending it. Choose a guide only where needed.
 
 - [Engineering practices](references/EngineeringPractices.md): which invariant could break? For [writes](references/EngineeringPractices.md#protect-transactional-state), what can a caller safely retry after a lost response?
 - [Module interfaces](references/ModuleInterfaces.md): do multiple callers coordinate the same sequence?
@@ -14,3 +14,5 @@ Answer self-contained language questions directly. For changes, trace one caller
 - [Stack guides](references/README.md): verify version-sensitive behavior against the installed stack.
 
 Before UI changes, load [design](../design/SKILL.md) and its relevant guide.
+
+Exercise the change through the caller. Check an affected failure case and preserve unrelated outputs, errors and side effects. Report what remains unverified.

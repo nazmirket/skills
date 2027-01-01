@@ -14,7 +14,7 @@ Write original guidance from project requirements, research and observed behavio
 
 ### Review a skill
 
-Try a request that needs the skill and a similar one that should go elsewhere or be answered directly. Can the description distinguish them? Follow the shortest route from the skill to the decision. Keep each guide within two links of its own entry point, including shared methods in `execute`. Keep direct links from `execute` to specialists omitted from the default OpenCode list.
+Try a request that needs the skill and a similar one that should go elsewhere or be answered directly. Can the description distinguish them? Follow the shortest route from the skill to the decision. Keep each guide within two links of its own entry point, including shared methods in `execute`. Preserve direct links from `execute` for installations using the earlier, narrower OpenCode list.
 
 Check a difficult case against the actual instructions. Identify the observation that changes the decision, a plausible mistake and a way to verify the result. Add a worked example when it teaches that distinction. Keep specialist detail in the guide. If a behavioral case requires a judgment the instructions never explain, reconcile the expectation and the procedure before treating it as a regression.
 
@@ -28,7 +28,7 @@ Use PascalCase for ordinary Markdown files, such as `ReviewLoop.md`. Keep the nu
 python3 -B -m unittest discover -s tests
 ```
 
-These tests cover hook logic and package wiring. Run `node --test tests/opencode.test.mjs` for the OpenCode adapter contract. Use the [host smoke checks](tests/HostSmoke.md) for installed skill discovery, hook activation, and representative routing. Report host checks separately from the local test results.
+These tests cover hook logic and package wiring. Run `node --test tests/opencode.test.mjs` for the OpenCode adapter contract. With OpenCode 2.7 installed, run `python3 -B tests/opencode_smoke.py` for [scripted host checks](tests/HostSmoke.md#scripted-opencode-check). Use the [host smoke guide](tests/HostSmoke.md) for installed skill discovery, hook activation, and representative routing. Report host checks separately from the local test results.
 
 For changes to design’s capture helper, run `node --test tests/design_capture.cjs` with an available Playwright and its Chromium browser. It checks full document coverage, horizontal overflow, quirks-mode viewport sizing and rejection of cropped or low-density evidence.
 

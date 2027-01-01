@@ -1,6 +1,6 @@
 ---
 name: plan
-description: "Plan multi-step work, coordinate workers or check dependencies and progress."
+description: "Plan work, coordinate workers and track progress."
 ---
 
 # plan
@@ -15,7 +15,7 @@ Use chat unless saving is requested or required. Follow the tracker or [workspac
 
 ## Coordinate workers
 
-Within delegation limits, assign independent scopes with clear interfaces, deliverables and checks. Use [prior task evidence](../execute/references/TaskRouting.md) when selecting workers. Isolate concurrent writers. One owner integrates and verifies the result. Revisit dependent work when assumptions change.
+Delegate only when permitted and the expected gain justifies coordination. Use [prior task evidence](../execute/references/TaskRouting.md). Give each worker its inputs, scope, deliverable and check. Isolate writers. Continue independent work without duplicating assignments. One owner checks the combined result and revisits dependencies if assumptions change.
 
 ## Track authorized work
 

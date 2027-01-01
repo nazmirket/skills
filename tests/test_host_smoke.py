@@ -35,6 +35,17 @@ class HostSmokeFixtureTest(unittest.TestCase):
                                     capture_output=True, text=True, check=True)
             self.assertEqual(result.stdout, "3 entries\n")
 
+    def test_release_filter_misses_failing_exclusion(self):
+        case = next(c for c in load_cases() if c['id'] == 'test-empty-selection')
+        with tempfile.TemporaryDirectory() as root:
+            workspace = prepare(case, Path(root).resolve() / 'trial')
+            for name, count, status in [('cancelled', 0, 0), ('active_only', 1, 1)]:
+                result = subprocess.run([sys.executable, '-B', '-m', 'unittest', '-k', name],
+                                        cwd=workspace, capture_output=True, text=True)
+                self.assertIn(f'Ran {count} test', result.stderr)
+                self.assertEqual(result.returncode, status)
+            self.assertIn('12 != 5', result.stderr)
+
     def test_empty_check_misses_last_name_loss(self):
         case = next(c for c in load_cases() if c["id"] == "debug-test-missing-final-row")
         with tempfile.TemporaryDirectory() as root:

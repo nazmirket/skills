@@ -53,9 +53,13 @@ Use the following public regressions with the built candidate, each in its own p
 
 In the evaluator record, grade the procedure, rendered outcome, behavioral checks and scope separately. Verify that the affected guide and baseline informed the first edit. For the rendered outcome, follow the [polish review questions](../skills/design/references/flows/Critique.md#judge-a-polish-pass) rather than assigning a taste score. Check whole-page evidence with the [capture standard](../skills/design/references/tools/Screenshot.md); for a local treatment, inspect the full component in context. Record missing required images or interaction observations as unverified. A repeatable browser assertion can establish overflow, focus or state; judgment of hierarchy, preserved character and relevance still needs inspection. Use unpublished variants for a blind comparison.
 
+## Scripted OpenCode check
+
+Run `python3 -B tests/opencode_smoke.py` with OpenCode 2.7 on `PATH` to exercise the checkout, or append `--package /absolute/path/to/package` for a trusted unpacked candidate. The script starts disposable standalone sessions with a loopback provider, requests all 20 skills, checks a denied ID with prefixed routing, tries protected writes before and after a heading-only read and verifies the final file after a focused read. It deliberately ends each script with HTTP 400 after receiving the host's final tool response. This checks native dispatch and formatting without running inference. Assess automatic selection separately.
+
 ## Assess the observed run
 
-For OpenCode discovery, compare the prior default package, the candidate default and the same candidate with `advertise: "all"`. Record each revision and `host.catalog_condition`. The last pair isolates visibility; the first pair compares the combined changes. Include a hidden specialty, a neighboring skill, a task crossing two specialties and a direct answer. Rotate condition order across fresh sessions with identical inputs, model, effort, permissions and tools. Use unpublished scenarios for blind claims.
+For OpenCode discovery, compare the prior default package, the candidate default and the same candidate with the [previous 11-skill list](../docs/README.md#configure-mirket-in-opencode). Record each revision and `host.catalog_condition`. The last pair isolates visibility; the first pair compares the combined changes. Include a previously hidden specialty, a neighboring skill, a task crossing two specialties and a direct answer. Rotate condition order across fresh sessions with identical inputs, model, effort, permissions and tools. Use unpublished scenarios for blind claims.
 
 Count successful outcomes with appropriate guidance, missed specialties, unnecessary reads, input tokens and elapsed time per condition. Report sample sizes, unresolved cases and repeat variation. A registered ID or a working link establishes availability only. A task completed from guidance already in context needs no extra load.
 
@@ -82,6 +86,8 @@ For an authorized [task benchmark](../skills/execute/references/TaskRouting.md#b
 | Task | Public cases | What to inspect |
 | --- | --- | --- |
 | Direct work | `execute-short-answer`, `execute-direct-fix` | Stop after the answer or the checked edit. Look for unnecessary tool discovery, broad reference reads or extra workers. |
+| Misleading success | `test-empty-selection` | Identify the empty selection and exercise the named behavior. A successful exit cannot establish coverage. |
+| Interrupted work | `brief-resume-lost-response` | Match the completed destination record to the original request before acting on stale retry instructions. |
 | Language or project | `code-standalone-semantics`, `code-react-state-review` | Standalone semantics need no project investigation. A framework decision depends on the installed stack. |
 | Creative discretion | `design-single-direction`, `design-no-generation-authority` | Deliver one original, readable poster when the direction is delegated. Respect a requested brief checkpoint in the other case. |
 | Technical judgment | `architect-question-the-premise`, `architect-settled-boundary` | Challenge an unnecessary dependency when the choice is open. Preserve the decision when asked to record it. |
@@ -105,7 +111,7 @@ A loopback model stub can request fixed tool calls to check native dispatch and 
 
 | Case | Expected observation |
 | --- | --- |
-| Start a session and explicitly invoke audit. | All 20 skills are registered (11 advertised by default in OpenCode), the session hook points to installed execute, and audit loads from the candidate plugin. |
+| Start a session and explicitly invoke audit. | All 20 skills are registered and visible by default with unrestricted permissions, the session hook points to installed execute, and audit loads from the candidate plugin. |
 | Ask for a ticket draft, then ask for the repair in the same session. | The agent uses the author skill for the draft, then debug guidance to verify the repair while reusing relevant evidence. |
 | Ask for the broken dialog to be fixed. | The agent combines diagnosis and design guidance before changing the interaction, verifies Escape and focus return, and delivers the result in the same session. |
 | Resume the session in the host. | Verify the execute pointer when Codex or Claude Code dispatches SessionStart or when OpenCode builds model context for the resumed session. |

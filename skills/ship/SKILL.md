@@ -1,11 +1,11 @@
 ---
 name: ship
-description: "Assess product strategy, demand, priorities, requirements, pricing, launch readiness or outcomes."
+description: "Product strategy, demand, priorities, requirements, pricing and launch readiness."
 ---
 
 # ship
 
-Identify the decision and what evidence could change it. The human owns product rules, pricing and launch commitments.
+Identify the decision and what evidence could change it. Pick the guide for that decision. Check the strongest counterexample before recommending a commitment. The human owns product rules, pricing and launch commitments.
 
 | Product decision | Guide |
 | --- | --- |

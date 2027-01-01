@@ -1,6 +1,6 @@
 ---
 name: clean
-description: "Remove task leftovers, check commit readiness or isolate authorized changes."
+description: "Task cleanup and commit readiness."
 ---
 
 # clean
@@ -17,4 +17,4 @@ Hold the commit if the change breaks a consumer. Identify the owner and the chec
 
 ## Before an authorized commit
 
-Isolate authorized hunks. Check the exact commit contents for unrelated edits, private records and recovery copies. Preserve other staged work. Stop if overlapping edits prevent safe isolation.
+Isolate authorized hunks. Check the exact commit contents for unrelated edits, private records and recovery copies. Preserve other staged work. Stop if overlapping edits prevent safe isolation. After committing, verify the recorded diff and remaining worktree state.

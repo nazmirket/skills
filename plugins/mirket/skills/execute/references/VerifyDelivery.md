@@ -1,6 +1,6 @@
 # Verify delivery
 
-Use for a substantial change, delegated implementation, or any result that depends on a specific artifact or environment. For a known small edit, run its focused check directly. Select the checks that prove the requested outcome and satisfy the project's required gates.
+For a small known edit, run its focused check directly. For a substantial or delegated change, identify the requested outcomes, the independent expectation for each and any mandatory gates. One observation can cover several claims. Check the highest-risk assumption before expensive dependent work.
 
 ## Match evidence to the claim
 
@@ -12,6 +12,8 @@ Use for a substantial change, delegated implementation, or any result that depen
 | Assigned work is integrated | Inspect what landed, recheck changed premises, and test the interaction between separately verified parts. | The individual reports are green but the assembled pieces disagree on the interface. |
 
 ## Reuse evidence deliberately
+
+Run independent checks together when safe. Sequence producers before consumers: finish generating an artifact before validating its contents. Keep timings isolated. Capture exit status before filtering logs. Verify that the expected case ran; an empty selection or stale artifact can survive a successful command.
 
 1. Name the artifact or revision, environment, input state and expected result. Identify acceptance criteria not covered by the most convenient check. Use [test](../../test/SKILL.md) to choose additional coverage and [Design evidence](../../design/references/flows/CollectEvidence.md) for visual or interaction claims.
 2. Reuse a result when the relevant source, configuration, dependencies, fixture and environment still match. If one changed, replay the affected check, inspect its actual outcome and confirm that it exercised the expected case. Report skipped checks and failed first attempts where they affect the verdict.
